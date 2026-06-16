@@ -1,4 +1,5 @@
 ﻿@inherits LayoutComponentBase
+@inject NavigationManager Nav
 
 <div class="gisweb-layout">
 
@@ -34,14 +35,15 @@
                 <NavLink href="/contact">Contact</NavLink>
                 <NavLink href="/carte" class="btn-nav-map">🗺️ Ouvrir la carte</NavLink>
 
-                
-                <!-- 🔒 CADENAS Admin -->
+              <!-- Dans la barre de navigation -->
                 <a class="btn-lock" @onclick="UnlockAdmin" title="Administration" style="cursor:pointer;">
                     @(isAuthenticated ? "🔓" : "🔒")
                 </a>
+
                 @if (isAuthenticated)
                 {
-                    <NavLink href="/Admin/home" class="btn-nav-Admin">⚙️ Admin</NavLink>
+                    @* On pointe vers le PORTAL (iframe) pour garder ton menu GisYweb visible *@
+                    <NavLink href="/admin-portal" class="btn-nav-admin">⚙️ Admin</NavLink>
                 }
             </nav>
         </div>
@@ -96,13 +98,17 @@
                            @onkeydown="HandleKeyDown"
                            placeholder="••••••••"
                            autofocus />
-                    <button class="btn-toggle-password" @onclick="TogglePasswordVisibility" type="button">@(showPassword ? "🙈" : "👁️")</button>
+                    <button class="btn-toggle-password" @onclick="TogglePasswordVisibility" type="button">
+                        @(showPassword ? "🙈" : "👁️")
+                    </button>
                 </div>
                 @if (!string.IsNullOrEmpty(loginError))
                 {
                     <div class="login-error">@loginError</div>
                 }
-                <button class="btn-login-submit" @onclick="TryLogin" disabled="@isLoggingIn">@(isLoggingIn ? "Vérification..." : "🔓 Déverrouiller")</button>
+                <button class="btn-login-submit" @onclick="TryLogin" disabled="@isLoggingIn">
+                    @(isLoggingIn ? "Vérification..." : "🔓 Déverrouiller")
+                </button>
                 <p class="login-hint">Contactez l'Administrateur système pour obtenir l'accès.</p>
             </div>
         </div>
@@ -112,7 +118,7 @@
 @code {
     private bool collapseNavMenu = true;
     private bool showLoginModal = false;
-    private bool isAuthenticated = false;
+    private bool isAuthenticated = false; // État de la connexion
     private bool isLoggingIn = false;
     private bool showPassword = false;
     private string passwordInput = "";
@@ -120,21 +126,64 @@
 
     private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
     private void CloseNavMenu() => collapseNavMenu = true;
-    private void UnlockAdmin() { showLoginModal = true; StateHasChanged(); }
-    private void CloseLogin() { showLoginModal = false; StateHasChanged(); }
+
+    // 🔐 LA MÉTHODE QUI GÈRE LE CADENAS
+    private void UnlockAdmin() 
+    { 
+        if (isAuthenticated) 
+        {
+            // Si on est déjà connecté : on se déconnecte
+            isAuthenticated = false; 
+            showLoginModal = false;
+            passwordInput = "";
+            
+            // On force le retour à l'accueil public (pour sortir de l'admin)
+            Nav.NavigateTo("/"); 
+            StateHasChanged();
+        }
+        else 
+        {
+            // Si on est déconnecté : on ouvre la fenêtre de login
+            loginError = "";
+            showLoginModal = true; 
+            StateHasChanged();
+        }
+    }
+
+    private void CloseLogin() { showLoginModal = false; }
     private void TogglePasswordVisibility() => showPassword = !showPassword;
 
-    private async void HandleKeyDown(KeyboardEventArgs e) { if (e.Key == "Enter") await TryLogin(); }
+    private async Task HandleKeyDown(KeyboardEventArgs e) 
+    { 
+        if (e.Key == "Enter") await TryLogin(); 
+    }
 
     private async Task TryLogin()
     {
-        loginError = ""; isLoggingIn = true; StateHasChanged();
-        await Task.Delay(600);
-        if (passwordInput == "11" || passwordInput == "Admin")
+        if (string.IsNullOrWhiteSpace(passwordInput)) return;
+
+        loginError = "";
+        isLoggingIn = true;
+        StateHasChanged();
+
+        await Task.Delay(500); // Petit effet de chargement
+
+        if (passwordInput == "11" || passwordInput == "admin")
         {
-            isAuthenticated = true; showLoginModal = false; passwordInput = "";
+            isAuthenticated = true;
+            showLoginModal = false;
+            passwordInput = "";
+            
+            // On envoie l'utilisateur vers le portail admin
+            Nav.NavigateTo("/admin-portal");
         }
-        else { loginError = "⛔ Mot de passe incorrect."; passwordInput = ""; }
-        isLoggingIn = false; StateHasChanged();
+        else
+        {
+            loginError = "⛔ Mot de passe incorrect.";
+            passwordInput = "";
+        }
+
+        isLoggingIn = false;
+        StateHasChanged();
     }
 }

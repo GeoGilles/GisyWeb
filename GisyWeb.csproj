@@ -7,6 +7,53 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Admin\Carto5Data\Carto5_FRA_Admin.db" />
+    <None Remove="Admin\Carto5Data\Carto5_GLO_Admin.db" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<Content Include="Admin\Carto5Data\Carto5_FRA_Admin.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\Carto5_GLO_Admin.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\CIR_SAT_Admin.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\GCH_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\GIS_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\GSE_SAT_Admin.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\GSR_SAT_Admin.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\IIT_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\M012_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\MRG_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\SAGE_SAT_Admin.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\SIAS_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Admin\Carto5Data\SMG_SAT_ADMIN.db">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.17" />
   </ItemGroup>
 

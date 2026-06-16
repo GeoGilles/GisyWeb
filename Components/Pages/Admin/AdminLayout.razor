@@ -22,9 +22,13 @@
             <NavLink href="/Admin/access/project" class="nav-item"><i class="bi bi-geo-alt me-2"></i> Accès Projets</NavLink>
         </nav>
 
-        <div class="admin-sidebar-footer">
-            <a href="/" class="btn-return-site">← Retour au site public</a>
-        </div>
+        <!-- Dans AdminLayout.razor -->
+<div class="admin-sidebar-footer">
+    <!-- Le target="_top" force le navigateur à sortir de l'iframe -->
+    <a href="/" target="_top" class="btn-return-site">
+        <i class="bi bi-arrow-left-circle me-1"></i> Quitter l'administration
+    </a>
+</div>
     </aside>
 
     <main class="admin-main">

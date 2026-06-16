@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GisyWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5cc30327dfadbefb93a8a5f749d6912c65fcd7a0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4c657e61783530ca0273e3216838502976a4c229")]
 [assembly: System.Reflection.AssemblyProductAttribute("GisyWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GisyWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

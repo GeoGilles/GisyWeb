@@ -1788,3 +1788,49 @@ h1:focus {
         margin-left: 0;
     }
 }
+/* --- Conteneur global de la zone image --- */
+.software-hero-image {
+    flex: 1;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column; /* Aligne l'image et le texte verticalement */
+    align-items: center; /* Centre horizontalement */
+    justify-content: center;
+}
+
+/* --- Le Cadre Or (La boîte) --- */
+.infra-frame {
+    width: 100%;
+    max-width: 650px; /* Tu peux ajuster cette largeur pour réduire l'image */
+    border: 3px solid #e6b422; /* Ton Or */
+    border-radius: 12px;
+    padding: 5px; /* Petit espace entre le cadre et l'image */
+    background: rgba(26, 60, 42, 0.5); /* Fond vert très sombre pour le cadre */
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    line-height: 0; /* Évite un petit décalage en bas de l'image */
+    overflow: hidden;
+}
+
+/* --- L'image à l'intérieur (C'est elle qui commande maintenant) --- */
+.software-mockup {
+    width: 100% !important; /* Force l'image à prendre toute la largeur du cadre */
+    height: auto !important; /* Garde les proportions */
+    display: block;
+    border-radius: 8px; /* Un peu moins que le cadre pour l'esthétique */
+    transition: transform 0.4s ease;
+}
+
+    .software-mockup:hover {
+        transform: scale(1.03); /* Zoom léger uniquement sur l'image */
+    }
+
+/* --- Le texte sous le cadre --- */
+.manifesto-caption {
+    width: 100%;
+    max-width: 650px; /* Même largeur que le cadre pour être aligné */
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid #e6b422;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+}

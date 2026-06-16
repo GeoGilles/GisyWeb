@@ -1,0 +1,22 @@
+﻿@page "/admin-portal"
+@* On récupère l'état depuis le Layout parent si possible, 
+   mais comme c'est une page à part, on peut aussi utiliser un service d'état. 
+   Pour l'instant, on va juste s'assurer que si on arrive ici, on a le look voulu. *@
+
+<PageTitle>Portail Système - GisYweb</PageTitle>
+
+<style>
+    ::deep .gw-footer { display: none !important; }
+
+    .admin-iframe-container {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 64px);
+        border: none;
+        background: #f4f6f8;
+    }
+</style>
+
+<iframe src="/admin/home" class="admin-iframe-container"></iframe>

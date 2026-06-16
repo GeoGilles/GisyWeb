@@ -1119,11 +1119,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Gisyweb_Carto5\\Gisyweb\\GisyWeb.csproj",
+      "projectUniqueName": "D:\\Carto5Project\\Carto5.Web\\GisyWeb.csproj",
       "projectName": "GisyWeb",
-      "projectPath": "D:\\Gisyweb_Carto5\\Gisyweb\\GisyWeb.csproj",
+      "projectPath": "D:\\Carto5Project\\Carto5.Web\\GisyWeb.csproj",
       "packagesPath": "C:\\Users\\Utilisateur\\.nuget\\packages\\",
-      "outputPath": "D:\\Gisyweb_Carto5\\Gisyweb\\obj\\",
+      "outputPath": "D:\\Carto5Project\\Carto5.Web\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
