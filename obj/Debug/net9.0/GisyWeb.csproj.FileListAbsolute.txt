@@ -159,8 +159,8 @@ D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\Admin\Carto5Data\MRG_SAT_ADMIN.db
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\Admin\Carto5Data\SAGE_SAT_Admin.db
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\Admin\Carto5Data\SIAS_SAT_ADMIN.db
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\Admin\Carto5Data\SMG_SAT_ADMIN.db
-D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\GisyWeb.staticwebassets.endpoints.json
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\GisyWeb.staticwebassets.runtime.json
+D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\GisyWeb.staticwebassets.endpoints.json
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\GisyWeb.exe
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\GisyWeb.deps.json
 D:\Carto5Project\Carto5.Web\bin\Debug\net9.0\GisyWeb.runtimeconfig.json
