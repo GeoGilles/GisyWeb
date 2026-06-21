@@ -1,6 +1,6 @@
-using GisyWeb.Components;
-using Microsoft.EntityFrameworkCore; // N�cessaire pour UseSqlite
-using GisyWeb.Services;      // Ajuste si ton namespace est diff�rent
+﻿using GisyWeb.Components;
+using Microsoft.EntityFrameworkCore; // Nécessaire pour UseSqlite
+using GisyWeb.Services;      // Ajuste si ton namespace est différent
 using GisyWeb.Infrastructure.Services; // Pour AdminService et UiOrchestrator
 using GisyWeb.Infrastructure.AdminDb; // Pour ton AdminDbContext
 
@@ -25,6 +25,40 @@ builder.Services.AddScoped<SystemContextService>();
 builder.Services.AddScoped<AdminUserService>();
 builder.Services.AddScoped<AdminService>();
 builder.Services.AddScoped<UiOrchestratorService>();
+
+
+// 🕵️‍♂️ MOUCHARD : Trouver la DB utilisée
+var config = builder.Configuration.GetConnectionString("Carto5FraAdmin");
+Console.WriteLine("====================================================================");
+Console.WriteLine($"🔍 CHAÎNE DE CONNEXION UTILISÉE : {config}");
+Console.WriteLine("====================================================================");
+
+// Obtenir le chemin absolu à partir de la chaîne
+var connectionString = config;
+var startIndex = connectionString.IndexOf("Data Source=") + 12;
+var endIndex = connectionString.IndexOf(";", startIndex);
+if (endIndex == -1) endIndex = connectionString.Length;
+var dbPath = connectionString.Substring(startIndex, endIndex - startIndex).Trim();
+
+// Si le chemin est relatif, on le combine avec le dossier d'exécution
+if (!Path.IsPathRooted(dbPath))
+{
+    dbPath = Path.Combine(Directory.GetCurrentDirectory(), dbPath);
+}
+
+Console.WriteLine($"📂 CHEMIN ABSOLU RÉSOLU : {dbPath}");
+Console.WriteLine($"✅ FICHIER EXISTE ? {File.Exists(dbPath)}");
+if (File.Exists(dbPath))
+{
+    // Vérifier si la colonne existe
+    using var conn = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={dbPath}");
+    conn.Open();
+    var cmd = conn.CreateCommand();
+    cmd.CommandText = "SELECT COUNT(*) FROM pragma_table_info('CARTO5_LAYER_ORDER') WHERE name='GroupId'";
+    var count = Convert.ToInt32(cmd.ExecuteScalar());
+    Console.WriteLine($"🔎 COLONNE GroupId EXISTE ? {count > 0}");
+}
+Console.WriteLine("====================================================================");
 
 
 var app = builder.Build();
@@ -53,7 +87,7 @@ app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
-// Ignorer les erreurs de certificat en d�veloppement
+// Ignorer les erreurs de certificat en développement
 if (app.Environment.IsDevelopment())
 {
     System.Net.ServicePointManager.ServerCertificateValidationCallback +=
