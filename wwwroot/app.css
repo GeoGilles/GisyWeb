@@ -5,7 +5,7 @@ html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background: #fafaf7; /* Fond général du site */
+    background: #fafaf7;
 }
 
 a, .btn-link {
@@ -55,12 +55,10 @@ h1:focus {
 /* =========================================================
    STYLES DE LA PAGE D'ACCUEIL (Home)
    ========================================================= */
-
 .home-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-/* ---- HERO (Bannière) ---- */
 .hero {
     background: linear-gradient(135deg, #1a3c2a 0%, #2d7a48 50%, #6ecf8a 100%);
     padding: 100px 24px;
@@ -136,7 +134,6 @@ h1:focus {
         background: rgba(255,255,255,0.1);
     }
 
-/* ---- SERVICES (Les 3 cartes) ---- */
 .services {
     padding: 80px 24px;
     text-align: center;
@@ -191,7 +188,6 @@ h1:focus {
     line-height: 1.6;
 }
 
-/* ---- CTA (Call to action final) ---- */
 .cta {
     background: linear-gradient(135deg, #e6b422, #d4a017);
     padding: 80px 24px;
@@ -221,7 +217,6 @@ h1:focus {
             background: #235c3a;
         }
 
-/* ---- RESPONSIVE MOBILE ---- */
 @media (max-width: 768px) {
     .hero h1 {
         font-size: 2.5rem;
@@ -239,16 +234,15 @@ h1:focus {
         text-align: center;
     }
 }
+
 /* =========================================================
    PAGE CARTO5 (Présentation Logiciel)
    ========================================================= */
-
 .carto5-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
     background: #fafaf7;
 }
 
-/* ---- SOFTWARE HERO ---- */
 .software-hero {
     display: flex;
     align-items: center;
@@ -314,7 +308,6 @@ h1:focus {
     color: rgba(255,255,255,0.5);
 }
 
-/* ---- FEATURES GRID ---- */
 .features {
     padding: 80px 5%;
     background: #fff;
@@ -372,7 +365,6 @@ h1:focus {
     line-height: 1.5;
 }
 
-/* ---- TECH STACK ---- */
 .tech-stack {
     padding: 60px 5%;
     background: #1a3c2a;
@@ -404,10 +396,8 @@ h1:focus {
     }
 
 /* =========================================================
-   FORCER LES COULEURS DE LA NAVBAR (Menu du haut)
+   FORCER LES COULEURS DE LA NAVBAR
    ========================================================= */
-
-/* On force tous les liens du menu à être blanc/or et non bleus */
 .gw-nav-links a {
     color: rgba(255, 255, 255, 0.9) !important;
     text-decoration: none !important;
@@ -422,7 +412,6 @@ h1:focus {
         color: #e6b422 !important;
     }
 
-    /* Le bouton spécial "Ouvrir la carte" en Or */
     .gw-nav-links a.btn-nav-map {
         background: #e6b422 !important;
         color: #1a3c2a !important;
@@ -438,13 +427,11 @@ h1:focus {
 /* =========================================================
    PAGE EXPERTISE (/services)
    ========================================================= */
-
 .expertise-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
     background: #fafaf7;
 }
 
-/* ---- EN-TÊTE ---- */
 .expertise-hero {
     background: #1a3c2a;
     color: #fff;
@@ -470,7 +457,6 @@ h1:focus {
         margin: 0 auto;
     }
 
-/* ---- LISTE DES EXPERTISES ---- */
 .expertise-content {
     max-width: 1000px;
     margin: 0 auto;
@@ -490,7 +476,6 @@ h1:focus {
     box-shadow: 0 4px 20px rgba(0,0,0,0.05);
 }
 
-    /* Inverse l'ordre de la 2e carte (texte à droite, image à gauche) sur PC */
     .expertise-row.reverse {
         flex-direction: row-reverse;
     }
@@ -531,7 +516,6 @@ h1:focus {
         font-weight: 500;
     }
 
-        /* Les petits crochets (checkmarks) dorés pour la liste */
         .exp-text ul li::before {
             content: '+';
             position: absolute;
@@ -554,7 +538,6 @@ h1:focus {
     box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
 }
 
-/* ---- CTA FIN ---- */
 .expertise-cta {
     text-align: center;
     padding: 60px 20px;
@@ -567,10 +550,9 @@ h1:focus {
         margin-bottom: 20px;
     }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
     .expertise-row, .expertise-row.reverse {
-        flex-direction: column; /* Empile tout verticalement sur mobile */
+        flex-direction: column;
     }
 
     .exp-image {
@@ -582,19 +564,17 @@ h1:focus {
 /* =========================================================
    PAGE CONTACT (/contact)
    ========================================================= */
-
 .contact-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
     background: #fafaf7;
     padding-bottom: 100px;
 }
 
-/* ---- EN-TÊTE ---- */
 .contact-hero {
     background: linear-gradient(135deg, #1a3c2a, #2d7a48);
     color: #fff;
     text-align: center;
-    padding: 80px 20px 100px; /* Plus de padding en bas pour l'effet de chevauchement */
+    padding: 80px 20px 100px;
 }
 
     .contact-hero h1 {
@@ -612,18 +592,16 @@ h1:focus {
         opacity: 0.9;
     }
 
-/* ---- CONTENEUR PRINCIPAL ---- */
 .contact-container {
     display: flex;
     max-width: 1100px;
-    margin: -60px auto 0; /* Remonte les boîtes SUR la zone verte */
+    margin: -60px auto 0;
     gap: 30px;
     padding: 0 20px;
     position: relative;
     z-index: 10;
 }
 
-/* ---- PANNEAU GAUCHE (INFOS) ---- */
 .contact-info {
     flex: 1;
     background: #1a3c2a;
@@ -676,7 +654,6 @@ h1:focus {
             color: #e6b422;
         }
 
-/* ---- PANNEAU DROIT (FORMULAIRE) ---- */
 .contact-form-wrapper {
     flex: 2;
     background: #fff;
@@ -692,7 +669,6 @@ h1:focus {
         margin-bottom: 25px;
     }
 
-/* Styles du formulaire */
 .gw-form .form-group {
     margin-bottom: 20px;
 }
@@ -714,7 +690,7 @@ h1:focus {
     font-family: inherit;
     background: #fafaf7;
     transition: all 0.2s;
-    box-sizing: border-box; /* Garde la largeur à 100% avec le padding */
+    box-sizing: border-box;
 }
 
     .gw-form input:focus, .gw-form select:focus, .gw-form textarea:focus {
@@ -732,23 +708,21 @@ h1:focus {
     font-size: 1.1rem;
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
     .contact-container {
         flex-direction: column;
         margin-top: -20px;
     }
 }
+
 /* =========================================================
    PAGE FORMATIONS (/formations)
    ========================================================= */
-
 .formations-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
     background: #fafaf7;
 }
 
-/* ---- EN-TÊTE ACADÉMIE ---- */
 .formations-hero {
     background: linear-gradient(135deg, #235c3a, #1a3c2a);
     color: #fff;
@@ -787,7 +761,6 @@ h1:focus {
         line-height: 1.6;
     }
 
-/* ---- GRILLE DES PROGRAMMES ---- */
 .programs-section {
     padding: 80px 20px;
     max-width: 1200px;
@@ -848,15 +821,14 @@ h1:focus {
     color: #6b4c30;
     font-size: 0.95rem;
     line-height: 1.5;
-    flex: 1; /* Pousse le contenu vers le bas si on ajoute des boutons plus tard */
+    flex: 1;
 }
 
-/* Carte mise en évidence (Thématiques Spécifiques) */
 .highlight-card {
     background: linear-gradient(135deg, #1a3c2a, #235c3a);
     color: #fff;
     border: none;
-    grid-column: 1 / -1; /* Prend toute la largeur de la grille */
+    grid-column: 1 / -1;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -878,7 +850,6 @@ h1:focus {
     }
 }
 
-/* ---- MÉTIERS ET RESSOURCES ---- */
 .resources-section {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
@@ -922,7 +893,6 @@ h1:focus {
         color: #e6b422;
     }
 
-/* ---- CTA GROUPE CARTO ---- */
 .groupe-carto-cta {
     background: #e6b422;
     color: #1a3c2a;
@@ -945,14 +915,12 @@ h1:focus {
 /* =========================================================
    PAGE ARTICLE / MÉTIERS (/metiers)
    ========================================================= */
-
 .article-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
     background: #fafaf7;
     padding-bottom: 80px;
 }
 
-/* ---- EN-TÊTE ARTICLE ---- */
 .article-hero {
     background: linear-gradient(135deg, #1a3c2a, #235c3a);
     color: #fff;
@@ -994,7 +962,6 @@ h1:focus {
     padding-top: 15px;
 }
 
-/* ---- CONTENU ARTICLE ---- */
 .article-content {
     max-width: 1000px;
     margin: -40px auto 0;
@@ -1006,7 +973,6 @@ h1:focus {
     z-index: 10;
 }
 
-/* Intro avec Lettrine */
 .intro-section {
     font-size: 1.15rem;
     line-height: 1.8;
@@ -1025,7 +991,6 @@ h1:focus {
     font-family: 'Georgia', serif;
 }
 
-/* Grille des secteurs (Maçonnerie) */
 .sectors-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -1090,7 +1055,6 @@ h1:focus {
     text-align: center;
 }
 
-/* Conclusion */
 .conclusion-section {
     background: #1a3c2a;
     color: #fff;
@@ -1135,130 +1099,16 @@ h1:focus {
         grid-template-columns: 1fr;
     }
 }
-/* =========================================================
-   MENU DÉROULANT (DROPDOWN)
-   ========================================================= */
-
-/* Le conteneur du dropdown */
-.gw-dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-/* Le bouton principal "Académie ▼" */
-.gw-dropbtn {
-    background: transparent;
-    color: rgba(255, 255, 255, 0.9);
-    border: none;
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 6px 0;
-    cursor: pointer;
-    font-family: inherit;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s;
-}
-
-/* Au survol du bouton principal */
-.gw-dropdown:hover .gw-dropbtn {
-    color: #e6b422; /* Devient Or */
-}
-
-/* La boîte cachée qui contient les liens */
-.gw-dropdown-content {
-    display: none;
-    position: absolute;
-    background-color: #ffffff; /* 🌟 CHANGÉ : Fond blanc pur ! */
-    min-width: 260px;
-    box-shadow: 0px 12px 30px rgba(0,0,0,0.2); /* Belle ombre pour le détacher du vert */
-    z-index: 3000;
-    border-radius: 0 0 8px 8px;
-    border-top: 3px solid #e6b422;
-    top: 100%;
-    left: 0;
-    overflow: hidden;
-}
-
-    /* Les liens à l'intérieur du dropdown */
-    .gw-dropdown-content a {
-        color: #1a3c2a !important; /* 🌟 CHANGÉ : Texte vert foncé */
-        padding: 12px 20px !important;
-        text-decoration: none;
-        display: block;
-        border-bottom: 1px solid #f0f0f0 !important; /* Ligne de séparation très douce */
-        font-size: 0.95rem !important;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-        .gw-dropdown-content a:last-child {
-            border-bottom: none !important;
-        }
-
-        /* Au survol d'un lien dans le dropdown */
-        .gw-dropdown-content a:hover {
-            background-color: #fafaf7; /* 🌟 CHANGÉ : Fond légèrement teinté au survol */
-            color: #d4a017 !important; /* Texte devient Or */
-            padding-left: 25px !important; /* Petit effet de glissement */
-        }
-
-        /* Le lien "ACTIF" dans le menu déroulant (la page où l'on se trouve) */
-        .gw-dropdown-content a.active {
-            color: #d4a017 !important; /* Le texte devient Or */
-            background-color: #fafaf7; /* Léger fond gris très pâle pour montrer qu'on y est */
-            font-weight: 800; /* On le met un peu plus gras */
-            border-left: 3px solid #d4a017; /* Une petite barre dorée à gauche, très pro ! */
-        }
-
-
-/* AFFICHER LE MENU QUAND ON PASSE LA SOURIS */
-.gw-dropdown:hover .gw-dropdown-content {
-    display: block;
-    animation: fadeInDown 0.2s ease-out; /* Apparition fluide */
-}
-
-/* Petite animation d'apparition */
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* COMPORTEMENT SUR CELLULAIRE */
-@media (max-width: 768px) {
-    .gw-dropdown-content {
-        position: relative; /* S'intègre dans le flux normal sur mobile */
-        box-shadow: none;
-        background-color: rgba(0,0,0,0.1); /* Fond un peu plus foncé pour différencier */
-        border-top: none;
-        border-radius: 4px;
-        margin-top: 10px;
-        min-width: 100%;
-    }
-
-    /* Sur mobile, on garde le menu ouvert pour qu'ils voient les sous-menus */
-    .gw-dropdown-content {
-        display: block;
-    }
-}
 
 /* =========================================================
    PAGE RÉPERTOIRE DES MÉTIERS (/liste-metiers)
    ========================================================= */
-
 .repertoire-page {
     font-family: 'Segoe UI', system-ui, sans-serif;
     background: #fafaf7;
     min-height: 100vh;
 }
 
-/* ---- EN-TÊTE & RECHERCHE ---- */
 .repertoire-hero {
     background: linear-gradient(135deg, #1a3c2a, #235c3a);
     color: #fff;
@@ -1282,7 +1132,6 @@ h1:focus {
         margin-bottom: 40px;
     }
 
-/* La barre de recherche */
 .search-box {
     max-width: 600px;
     margin: 0 auto;
@@ -1313,7 +1162,6 @@ h1:focus {
         box-shadow: 0 10px 40px rgba(230, 180, 34, 0.4);
     }
 
-/* ---- CONTENEUR DES CARTES ---- */
 .metiers-container {
     max-width: 1200px;
     margin: -50px auto 80px;
@@ -1336,7 +1184,6 @@ h1:focus {
     gap: 30px;
 }
 
-/* ---- CARTE MÉTIER ---- */
 .metier-card {
     background: #fff;
     border-radius: 12px;
@@ -1399,7 +1246,6 @@ h1:focus {
     margin: 0;
 }
 
-/* Section "Utilisation géomatique" en surbrillance */
 .metier-section.highlight {
     background: #fafaf7;
     padding: 15px;
@@ -1407,7 +1253,6 @@ h1:focus {
     border-left: 4px solid #e6b422;
 }
 
-/* Aucun résultat */
 .no-results {
     text-align: center;
     padding: 80px 20px;
@@ -1429,13 +1274,11 @@ h1:focus {
     .result-count {
         color: #1a3c2a;
     }
-    /* Sur mobile, le texte descend sur le fond blanc */
 }
 
 /* =========================================================
    🔒 BOUTON CADENAS & LOGIN
    ========================================================= */
-
 .btn-lock {
     background: transparent;
     border: 1px solid rgba(255,255,255,0.3);
@@ -1462,7 +1305,6 @@ h1:focus {
     font-size: 0.85rem !important;
 }
 
-/* Overlay du login */
 .login-overlay {
     position: fixed;
     inset: 0;
@@ -1485,7 +1327,6 @@ h1:focus {
     }
 }
 
-/* Modal de login */
 .login-modal {
     background: #fff;
     border-radius: 16px;
@@ -1631,16 +1472,14 @@ h1:focus {
 }
 
 /* =========================================================
-   🎛️ Admin LAYOUT - BARRE LATÉRALE & STRUCTURE
+   🎛️ Admin LAYOUT
    ========================================================= */
-
 .admin-layout {
     display: flex;
     min-height: 100vh;
     background-color: #f4f6f8;
 }
 
-/* BARRE LATÉRALE */
 .admin-sidebar {
     width: 280px;
     background: linear-gradient(135deg, #1e2a3a 0%, #0f1724 100%);
@@ -1699,7 +1538,6 @@ h1:focus {
         width: 20px;
     }
 
-/* ZONE PRINCIPALE */
 .admin-main {
     flex: 1;
     margin-left: 280px;
@@ -1707,7 +1545,6 @@ h1:focus {
     flex-direction: column;
 }
 
-/* TOP BAR */
 .admin-topbar {
     background: white;
     padding: 1rem 2rem;
@@ -1755,13 +1592,11 @@ h1:focus {
         color: white;
     }
 
-/* CONTENU */
 .admin-content {
     padding: 2rem;
     flex: 1;
 }
 
-/* BOUTON RETOUR */
 .btn-return-site {
     display: block;
     padding: 1rem 1.5rem;
@@ -1776,7 +1611,6 @@ h1:focus {
         color: white;
     }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
     .admin-sidebar {
         transform: translateX(-100%);
@@ -1788,49 +1622,212 @@ h1:focus {
         margin-left: 0;
     }
 }
-/* --- Conteneur global de la zone image --- */
+
+/* =========================================================
+   IMAGE CARTO5
+   ========================================================= */
 .software-hero-image {
     flex: 1;
     min-width: 350px;
     display: flex;
-    flex-direction: column; /* Aligne l'image et le texte verticalement */
-    align-items: center; /* Centre horizontalement */
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
 }
 
-/* --- Le Cadre Or (La boîte) --- */
 .infra-frame {
     width: 100%;
-    max-width: 650px; /* Tu peux ajuster cette largeur pour réduire l'image */
-    border: 3px solid #e6b422; /* Ton Or */
+    max-width: 650px;
+    border: 3px solid #e6b422;
     border-radius: 12px;
-    padding: 5px; /* Petit espace entre le cadre et l'image */
-    background: rgba(26, 60, 42, 0.5); /* Fond vert très sombre pour le cadre */
+    padding: 5px;
+    background: rgba(26, 60, 42, 0.5);
     box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-    line-height: 0; /* Évite un petit décalage en bas de l'image */
+    line-height: 0;
     overflow: hidden;
 }
 
-/* --- L'image à l'intérieur (C'est elle qui commande maintenant) --- */
 .software-mockup {
-    width: 100% !important; /* Force l'image à prendre toute la largeur du cadre */
-    height: auto !important; /* Garde les proportions */
+    width: 100% !important;
+    height: auto !important;
     display: block;
-    border-radius: 8px; /* Un peu moins que le cadre pour l'esthétique */
+    border-radius: 8px;
     transition: transform 0.4s ease;
 }
 
     .software-mockup:hover {
-        transform: scale(1.03); /* Zoom léger uniquement sur l'image */
+        transform: scale(1.03);
     }
 
-/* --- Le texte sous le cadre --- */
 .manifesto-caption {
     width: 100%;
-    max-width: 650px; /* Même largeur que le cadre pour être aligné */
+    max-width: 650px;
     background: rgba(255, 255, 255, 0.05);
     border-left: 4px solid #e6b422;
     padding: 15px;
     margin-top: 20px;
     text-align: left;
+}
+
+/* =========================================================
+   🎓 MENU DÉROULANT ACADÉMIE (CORRIGÉ)
+   ========================================================= */
+.gw-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.gw-dropbtn {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.2s;
+}
+
+.gw-dropdown:hover .gw-dropbtn {
+    color: #e6b422;
+}
+
+.gw-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 500px;
+    box-shadow: 0px 12px 30px rgba(0,0,0,0.25);
+    z-index: 3000;
+    border-radius: 8px;
+    border-top: 3px solid #e6b422;
+    top: 100%;
+    left: 0;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.gw-dropdown:hover .gw-dropdown-content {
+    display: flex;
+    animation: fadeInDown 0.2s ease-out;
+}
+
+.gw-dropdown-section {
+    flex: 1;
+    padding: 8px 12px;
+}
+
+.gw-dropdown-title {
+    display: block;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    border-bottom: 2px solid #eee;
+}
+
+.gw-dropdown-divider {
+    width: 1px;
+    background: #eee;
+    margin: 6px 0;
+}
+
+.gw-dropdown-content a,
+.gw-dropdown-content .nav-link {
+    display: block !important;
+    padding: 8px 10px !important;
+    color: #1a3c2a !important;
+    text-decoration: none !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    border-bottom: none !important;
+    background: transparent !important;
+    transition: all 0.2s !important;
+}
+
+    .gw-dropdown-content a:hover,
+    .gw-dropdown-content .nav-link:hover {
+        background: #e8f5e9 !important;
+        color: #2d7a48 !important;
+        padding-left: 14px !important;
+    }
+
+    .gw-dropdown-content a.active,
+    .gw-dropdown-content .nav-link.active {
+        color: #d4a017 !important;
+        font-weight: 700 !important;
+        background: #fff8e1 !important;
+        border-left: 3px solid #d4a017 !important;
+    }
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .gw-dropdown-content {
+        position: static;
+        min-width: auto;
+        flex-direction: column;
+        box-shadow: none;
+        background: rgba(255,255,255,0.1);
+        border-top: none;
+        border-radius: 4px;
+        margin-top: 5px;
+    }
+
+        .gw-dropdown-content a,
+        .gw-dropdown-content .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+        }
+
+            .gw-dropdown-content a:hover,
+            .gw-dropdown-content .nav-link:hover {
+                background: rgba(255,255,255,0.15) !important;
+                color: #fff !important;
+            }
+
+            .gw-dropdown-content a.active,
+            .gw-dropdown-content .nav-link.active {
+                color: #e6b422 !important;
+                background: rgba(230,180,34,0.2) !important;
+            }
+
+    .gw-dropdown-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .gw-dropdown-title {
+        color: rgba(255,255,255,0.6);
+        border-bottom-color: rgba(255,255,255,0.2);
+    }
+}
+
+/* =========================================================
+   MARKDOWN / CODE
+   ========================================================= */
+.markdown-content {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 1.5rem;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-x: auto;
 }

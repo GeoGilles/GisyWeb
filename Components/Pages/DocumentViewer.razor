@@ -1,0 +1,355 @@
+﻿@page "/document/{Id:int}"
+@using GisyWeb.Infrastructure.Services
+@using GisyWeb.Models
+@inject DocumentStorageService StorageService
+@inject NavigationManager Navigation
+
+@if (isLoading)
+{
+    <div class="d-flex justify-content-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Chargement...</span>
+        </div>
+    </div>
+}
+else if (document == null)
+{
+    <div class="container py-5 text-center">
+        <div style="font-size: 4rem;">📄</div>
+        <h3 class="mt-3">Document introuvable</h3>
+        <p class="text-muted">Ce document n'existe pas ou a été supprimé.</p>
+        <a href="/documents" class="btn btn-primary mt-2">
+            <i class="bi bi-arrow-left"></i> Retour à la bibliothèque
+        </a>
+    </div>
+}
+else
+{
+    <div class="document-page">
+        @* En-tête du document *@
+        <div class="document-hero">
+            <div class="container">
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb breadcrumb-light">
+                        <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+                        <li class="breadcrumb-item"><a href="/documents">Documents</a></li>
+                        <li class="breadcrumb-item active">@document.Titre</li>
+                    </ol>
+                </nav>
+
+                <h1 class="document-title">@document.Titre</h1>
+
+                <div class="document-meta">
+                    <span class="meta-item">
+                        <i class="bi bi-person-circle"></i> @(document.Auteur ?? "Anonyme")
+                    </span>
+                    <span class="meta-item">
+                        <i class="bi bi-calendar3"></i> @document.DateCreation.ToString("d MMMM yyyy")
+                    </span>
+                    <span class="meta-item">
+                        <i class="bi bi-eye"></i> @document.NombreVues vues
+                    </span>
+                    @if (!string.IsNullOrEmpty(document.Categorie))
+                    {
+                        <span class="meta-item">
+                            <i class="bi bi-folder"></i> @document.Categorie
+                        </span>
+                    }
+                    @if (document.EstPayant)
+                    {
+                        <span class="badge bg-warning text-dark ms-2">
+                            <i class="bi bi-star-fill"></i> Premium
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* Contenu principal *@
+        <div class="container py-5">
+            <div class="row">
+                @* Contenu du document *@
+                <div class="col-lg-8">
+                    <article class="document-content">
+                        @((MarkupString)document.ContenuHTML)
+                    </article>
+                </div>
+
+                @* Sidebar *@
+                <div class="col-lg-4">
+                    <div class="sidebar-card">
+                        <h5><i class="bi bi-info-circle"></i> Informations</h5>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <small class="text-muted">Fichier original</small><br>
+                                <strong>@(document.NomFichierOriginal ?? "Inconnu")</strong>
+                            </li>
+                            <li class="mb-2">
+                                <small class="text-muted">Taille</small><br>
+                                <strong>@FormaterTaille(document.TailleFichier)</strong>
+                            </li>
+                            <li class="mb-2">
+                                <small class="text-muted">Dernière modification</small><br>
+                                <strong>@document.DateModification.ToString("d MMM yyyy à HH:mm")</strong>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card mt-3">
+                        <h5><i class="bi bi-arrow-left"></i> Navigation</h5>
+                        <a href="/documents" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-grid"></i> Voir tous les documents
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    /* Hero header */
+    .document-hero {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-bottom: 0;
+    }
+
+    .breadcrumb-light .breadcrumb-item a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+    }
+
+    .breadcrumb-light .breadcrumb-item.active {
+        color: rgba(255,255,255,0.9);
+    }
+
+    .breadcrumb-light .breadcrumb-item + .breadcrumb-item::before {
+        color: rgba(255,255,255,0.5);
+    }
+
+    .document-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    .document-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+        opacity: 0.9;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    /* Contenu formaté */
+    .document-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #2c3e50;
+    }
+
+        .document-content h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            border-bottom: 3px solid #0d6efd;
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .document-content h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #16213e;
+            margin-top: 1.8rem;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 4px solid #0d6efd;
+        }
+
+        .document-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f3460;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .document-content p {
+            margin-bottom: 1.2rem;
+        }
+
+        .document-content ul, .document-content ol {
+            margin-bottom: 1.2rem;
+            padding-left: 2rem;
+        }
+
+        .document-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .document-content code {
+            background: #f8f9fa;
+            padding: 0.2em 0.5em;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+            border: 1px solid #e9ecef;
+        }
+
+        .document-content pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border: 1px solid #333;
+        }
+
+            .document-content pre code {
+                background: none;
+                color: inherit;
+                padding: 0;
+                border: none;
+                font-size: inherit;
+            }
+
+        .document-content blockquote {
+            border-left: 4px solid #0d6efd;
+            padding: 1rem 1.5rem;
+            background: #f0f7ff;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            color: #495057;
+        }
+
+        .document-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+            .document-content table th {
+                background: #1a1a2e;
+                color: white;
+                padding: 12px;
+                text-align: left;
+                font-weight: 600;
+            }
+
+            .document-content table td {
+                padding: 10px 12px;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .document-content table tr:hover {
+                background: #f8f9fa;
+            }
+
+        .document-content strong {
+            color: #1a1a2e;
+            font-weight: 700;
+        }
+
+        .document-content hr {
+            border: none;
+            border-top: 2px solid #e9ecef;
+            margin: 2rem 0;
+        }
+
+        .document-content a {
+            color: #0d6efd;
+            text-decoration: none;
+            border-bottom: 1px dotted #0d6efd;
+        }
+
+            .document-content a:hover {
+                color: #0a58ca;
+                border-bottom-style: solid;
+            }
+
+        .document-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+    /* Sidebar */
+    .sidebar-card {
+        background: white;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+        .sidebar-card h5 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+        }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .document-title {
+            font-size: 1.8rem;
+        }
+
+        .document-hero {
+            padding: 2rem 0;
+        }
+
+        .document-content {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Document? document;
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            document = await StorageService.ObtenirDocumentParIdAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Erreur chargement document {Id}: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private string FormaterTaille(long octets)
+    {
+        if (octets < 1024) return $"{octets} o";
+        if (octets < 1024 * 1024) return $"{octets / 1024.0:F1} Ko";
+        return $"{octets / (1024.0 * 1024.0):F1} Mo";
+    }
+}

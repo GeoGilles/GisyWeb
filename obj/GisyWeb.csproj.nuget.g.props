@@ -15,5 +15,8 @@
   </ItemGroup>
   <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <Import Project="$(NuGetPackageRoot)microsoft.entityframeworkcore\9.0.17\buildTransitive\net8.0\Microsoft.EntityFrameworkCore.props" Condition="Exists('$(NuGetPackageRoot)microsoft.entityframeworkcore\9.0.17\buildTransitive\net8.0\Microsoft.EntityFrameworkCore.props')" />
+    <Import Project="$(NuGetPackageRoot)dymaptic.geoblazor.core\4.4.4\buildTransitive\dymaptic.GeoBlazor.Core.props" Condition="Exists('$(NuGetPackageRoot)dymaptic.geoblazor.core\4.4.4\buildTransitive\dymaptic.GeoBlazor.Core.props')" />
+    <Import Project="$(NuGetPackageRoot)dymaptic.geoblazor.pro\4.4.4\buildTransitive\dymaptic.GeoBlazor.Pro.props" Condition="Exists('$(NuGetPackageRoot)dymaptic.geoblazor.pro\4.4.4\buildTransitive\dymaptic.GeoBlazor.Pro.props')" />
+    <Import Project="$(NuGetPackageRoot)blazor-apexcharts\6.0.2\buildTransitive\Blazor-ApexCharts.props" Condition="Exists('$(NuGetPackageRoot)blazor-apexcharts\6.0.2\buildTransitive\Blazor-ApexCharts.props')" />
   </ImportGroup>
 </Project>

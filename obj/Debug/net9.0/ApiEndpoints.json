@@ -1,1 +1,292 @@
-[]
+[
+  {
+    "ContainingType": "Carto5_MapLibre.App.Controllers.AccidentFluxController",
+    "Method": "GetAccidentsFlux",
+    "RelativePath": "api/accidents/flux",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "xmin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "xmax",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymax",
+        "Type": "System.Double",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.App.Controllers.AccidentFluxController",
+    "Method": "GetHexagonesH3",
+    "RelativePath": "api/accidents/h3",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "xmin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "xmax",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymax",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "resolution",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "saison",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "lumiere",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.App.Controllers.GseFluxController",
+    "Method": "GetGseFlux",
+    "RelativePath": "api/gse/flux",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "xmin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "xmax",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymax",
+        "Type": "System.Double",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.App.Controllers.GsrFluxController",
+    "Method": "GetGsrFlux",
+    "RelativePath": "api/gsr/flux",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "xmin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymin",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "xmax",
+        "Type": "System.Double",
+        "IsRequired": false
+      },
+      {
+        "Name": "ymax",
+        "Type": "System.Double",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.LocalMapController",
+    "Method": "GetLayers",
+    "RelativePath": "api/localmap/layers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "mode",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.LocalMapController",
+    "Method": "QueryLayer",
+    "RelativePath": "api/localmap/query/{layerName}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "layerName",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "bbox",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "f",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "profileId",
+        "Type": "System.Nullable\u00601[[System.Int64, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.LocalMapController",
+    "Method": "GetTile",
+    "RelativePath": "api/localmap/tiles/{profileId}/{z}/{x}/{y}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "profileId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "z",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "x",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "y",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.LocalMapProxyController",
+    "Method": "GetRestAsGeoJson",
+    "RelativePath": "api/LocalMapProxy/rest-to-geojson",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "url",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.MapLibreStyleController",
+    "Method": "GetLayerStyle",
+    "RelativePath": "api/MapLibreStyle/{layerCode}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "layerCode",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "clientCode",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.OfflineTilesController",
+    "Method": "GetTile",
+    "RelativePath": "api/OfflineTiles/{z}/{x}/{y}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "z",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "x",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "y",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Carto5_MapLibre.Controllers.OfflineTilesController",
+    "Method": "GetCoverage",
+    "RelativePath": "api/OfflineTiles/coverage.json",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

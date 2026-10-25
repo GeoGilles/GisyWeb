@@ -1,0 +1,226 @@
+﻿@page "/convertir-document"
+@using GisyWeb.Infrastructure.Services
+@using GisyWeb.Models
+@inject DocumentConversionService ConversionService
+@inject DocumentStorageService StorageService
+@inject NavigationManager Nav
+
+<h2>🔄 Convertir un document en page web</h2>
+
+<div class="conversion-container">
+    @if (!isConverting && string.IsNullOrEmpty(convertedHtml))
+    {
+        <div class="upload-zone">
+            <InputFile OnChange="HandleFileUpload" accept=".docx,.md,.txt" disabled="@isConverting" />
+            <p>📤 Cliquez ici ou glissez-déposez un fichier</p>
+            <small>Formats supportés : .docx, .md, .txt (max 10 Mo)</small>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger mt-3">@errorMessage</div>
+    }
+
+    @if (isConverting)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Conversion...</span>
+            </div>
+            <p class="mt-3">⏳ Conversion de <strong>@nomFichier</strong> en cours...</p>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(convertedHtml))
+    {
+        <div class="conversion-result mt-4">
+            <h3>📋 Métadonnées</h3>
+            <div class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <label class="form-label">Titre</label>
+                    <input @bind="titreDocument" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Catégorie</label>
+                    <select @bind="categorieDocument" class="form-select">
+                        <option value="">Sélectionner...</option>
+                        <option value="QGIS">QGIS</option>
+                        <option value="ArcGIS">ArcGIS</option>
+                        <option value="Télédétection">Télédétection</option>
+                        <option value="GPS/GNSS">GPS/GNSS</option>
+                        <option value="Base de données">Base de données</option>
+                        <option value="Programmation">Programmation</option>
+                        <option value="Cartographie">Cartographie</option>
+                        <option value="Analyse de code">Analyse de code</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Auteur</label>
+                    <input @bind="auteurDocument" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Mots-clés</label>
+                    <input @bind="motsClesDocument" class="form-control" placeholder="SIG, cartographie, analyse" />
+                </div>
+            </div>
+
+            <h3>📄 Aperçu</h3>
+            <div class="document-preview border rounded p-4 mb-4 bg-white" style="max-height:500px;overflow-y:auto;">
+                @((MarkupString)convertedHtml)
+            </div>
+
+            <button class="btn btn-success btn-lg" @onclick="SaveDocument" disabled="@isSaving">
+                @(isSaving ? "⏳ Sauvegarde..." : "💾 Sauvegarder et publier")
+            </button>
+        </div>
+    }
+</div>
+
+<style>
+    .upload-zone {
+        border: 3px dashed #0d6efd;
+        border-radius: 12px;
+        padding: 3rem;
+        text-align: center;
+        background: #f8f9fa;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+        .upload-zone:hover {
+            border-color: #0a58ca;
+            background: #e9ecef;
+        }
+
+    .document-preview {
+        box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+    }
+</style>
+
+@code {
+    private bool isConverting = false;
+    private bool isSaving = false;
+    private string convertedHtml = string.Empty;
+    private string contenuTexte = string.Empty;
+    private string nomFichier = string.Empty;
+    private string errorMessage = string.Empty;
+    private long tailleFichier = 0;
+    private string titreDocument = string.Empty;
+    private string auteurDocument = "Gilles Lavoie";
+    private string categorieDocument = string.Empty;
+    private string motsClesDocument = string.Empty;
+
+    private async Task HandleFileUpload(InputFileChangeEventArgs e)
+    {
+        errorMessage = string.Empty;
+        var file = e.File;
+
+        if (file == null) return;
+
+        if (file.Size > 10 * 1024 * 1024)
+        {
+            errorMessage = "Fichier trop volumineux. Max : 10 Mo.";
+            return;
+        }
+
+        // Copie immédiate dans un MemoryStream local
+        MemoryStream? localCopy = null;
+        try
+        {
+            localCopy = new MemoryStream();
+            using var stream = file.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);
+            await stream.CopyToAsync(localCopy);
+            localCopy.Position = 0;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur lecture fichier : {ex.Message}";
+            localCopy?.Dispose();
+            return;
+        }
+
+        nomFichier = file.Name;
+        tailleFichier = file.Size;
+        isConverting = true;
+        StateHasChanged();
+
+        try
+        {
+            var extension = Path.GetExtension(nomFichier).ToLower();
+
+            if (extension == ".docx")
+            {
+                var (html, texte) = await ConversionService.ConvertirDocxEnHtmlAsync(localCopy);
+                convertedHtml = html;
+                contenuTexte = texte;
+            }
+            else if (extension == ".md")
+            {
+                using var reader = new StreamReader(localCopy);
+                var markdown = await reader.ReadToEndAsync();
+                convertedHtml = ConversionService.ConvertirMarkdownEnHtml(markdown);
+                contenuTexte = markdown;
+            }
+            else if (extension == ".txt")
+            {
+                using var reader = new StreamReader(localCopy);
+                var content = await reader.ReadToEndAsync();
+                convertedHtml = $"<pre>{System.Net.WebUtility.HtmlEncode(content)}</pre>";
+                contenuTexte = content;
+            }
+            else
+            {
+                errorMessage = $"Format non supporté : {extension}";
+                return;
+            }
+
+            titreDocument = Path.GetFileNameWithoutExtension(nomFichier)
+                .Replace("_", " ").Replace("-", " ");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur conversion : {ex.Message}";
+            convertedHtml = string.Empty;
+        }
+        finally
+        {
+            isConverting = false;
+            localCopy?.Dispose();
+            StateHasChanged();
+        }
+    }
+
+    private async Task SaveDocument()
+    {
+        if (string.IsNullOrWhiteSpace(convertedHtml)) return;
+
+        isSaving = true;
+        try
+        {
+            var document = new Document
+            {
+                Titre = titreDocument,
+                Auteur = auteurDocument,
+                ContenuHTML = convertedHtml,
+                ContenuTexte = contenuTexte,
+                Categorie = categorieDocument,
+                MotsCles = motsClesDocument,
+                NomFichierOriginal = nomFichier,
+                TailleFichier = tailleFichier,
+                EstPublie = true
+            };
+
+            var saved = await StorageService.SauvegarderDocumentAsync(document);
+            Nav.NavigateTo($"/document/{saved.Id}", forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur sauvegarde : {ex.Message}";
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}

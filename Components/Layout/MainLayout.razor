@@ -20,13 +20,24 @@
                 <NavLink href="/" Match="NavLinkMatch.All">Accueil</NavLink>
                 <NavLink href="/services">Expertise</NavLink>
 
-                <!-- MENU DÉROULANT ACADÉMIE -->
+                <!-- MENU DÉROULANT ACADÉMIE (avec Documentation intégrée) -->
+                <!-- MENU DÉROULANT ACADÉMIE (UN SEUL) -->
                 <div class="gw-dropdown" @onclick:stopPropagation="true">
-                    <button class="gw-dropbtn">Académie ▼</button>
-                    <div class="gw-dropdown-content">
-                        <NavLink href="/formations">📚 Formations</NavLink>
-                        <NavLink href="/metiers">💼 Métiers de la Géomatique</NavLink>
-                        <NavLink href="/liste-metiers">💼 Liste des Métiers</NavLink>
+                    <button class="gw-dropbtn" @onclick="ToggleAcademie">🎓 Académie ▼</button>
+                    <div class="gw-dropdown-content @(academieOuvert ? "show" : "")">
+                        <div class="gw-dropdown-section">
+                            <span class="gw-dropdown-title">📚 Documentation</span>
+                            <NavLink href="/documents">📖 Bibliothèque</NavLink>
+                            <NavLink href="/convertir-document">🔄 Convertir un document</NavLink>
+                            <NavLink href="/documents-payants">💰 Documents premium</NavLink>
+                        </div>
+                        <div class="gw-dropdown-divider"></div>
+                        <div class="gw-dropdown-section">
+                            <span class="gw-dropdown-title">🎓 Apprentissage</span>
+                            <NavLink href="/formations">📚 Formations</NavLink>
+                            <NavLink href="/metiers">💼 Métiers de la Géomatique</NavLink>
+                            <NavLink href="/liste-metiers">📋 Liste des Métiers</NavLink>
+                        </div>
                     </div>
                 </div>
 
@@ -35,14 +46,13 @@
                 <NavLink href="/contact">Contact</NavLink>
                 <NavLink href="/carte" class="btn-nav-map">🗺️ Ouvrir la carte</NavLink>
 
-              <!-- Dans la barre de navigation -->
+                <!-- Cadenas Admin -->
                 <a class="btn-lock" @onclick="UnlockAdmin" title="Administration" style="cursor:pointer;">
                     @(isAuthenticated ? "🔓" : "🔒")
                 </a>
 
                 @if (isAuthenticated)
                 {
-                    @* On pointe vers le PORTAL (iframe) pour garder ton menu GisYweb visible *@
                     <NavLink href="/admin-portal" class="btn-nav-admin">⚙️ Admin</NavLink>
                 }
             </nav>
@@ -66,6 +76,7 @@
                 <a href="/">Accueil</a>
                 <a href="/carto5">Plateforme Carto⁵</a>
                 <a href="/carte">Carte interactive</a>
+                <a href="/documents">Documentation</a>
             </div>
             <div class="gw-footer-col">
                 <h4>Contact</h4>
@@ -118,34 +129,36 @@
 @code {
     private bool collapseNavMenu = true;
     private bool showLoginModal = false;
-    private bool isAuthenticated = false; // État de la connexion
+    private bool isAuthenticated = false;
     private bool isLoggingIn = false;
     private bool showPassword = false;
     private string passwordInput = "";
     private string loginError = "";
+    private bool academieOuvert = false;
 
     private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
     private void CloseNavMenu() => collapseNavMenu = true;
 
-    // 🔐 LA MÉTHODE QUI GÈRE LE CADENAS
-    private void UnlockAdmin() 
-    { 
-        if (isAuthenticated) 
+    private void ToggleAcademie()
+    {
+        academieOuvert = !academieOuvert;
+        StateHasChanged();
+    }
+
+    private void UnlockAdmin()
+    {
+        if (isAuthenticated)
         {
-            // Si on est déjà connecté : on se déconnecte
-            isAuthenticated = false; 
+            isAuthenticated = false;
             showLoginModal = false;
             passwordInput = "";
-            
-            // On force le retour à l'accueil public (pour sortir de l'admin)
-            Nav.NavigateTo("/"); 
+            Nav.NavigateTo("/");
             StateHasChanged();
         }
-        else 
+        else
         {
-            // Si on est déconnecté : on ouvre la fenêtre de login
             loginError = "";
-            showLoginModal = true; 
+            showLoginModal = true;
             StateHasChanged();
         }
     }
@@ -153,9 +166,9 @@
     private void CloseLogin() { showLoginModal = false; }
     private void TogglePasswordVisibility() => showPassword = !showPassword;
 
-    private async Task HandleKeyDown(KeyboardEventArgs e) 
-    { 
-        if (e.Key == "Enter") await TryLogin(); 
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") await TryLogin();
     }
 
     private async Task TryLogin()
@@ -166,15 +179,13 @@
         isLoggingIn = true;
         StateHasChanged();
 
-        await Task.Delay(500); // Petit effet de chargement
+        await Task.Delay(500);
 
         if (passwordInput == "11" || passwordInput == "admin")
         {
             isAuthenticated = true;
             showLoginModal = false;
             passwordInput = "";
-            
-            // On envoie l'utilisateur vers le portail admin
             Nav.NavigateTo("/admin-portal");
         }
         else

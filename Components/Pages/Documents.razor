@@ -1,0 +1,509 @@
+﻿@page "/documents"
+@using GisyWeb.Infrastructure.Services
+@using GisyWeb.Models
+@inject DocumentStorageService StorageService
+@inject DocumentConversionService ConversionService
+@inject NavigationManager Navigation
+
+<div class="documents-page">
+    @* HERO *@
+    <div class="documents-hero">
+        <h1>📚 Documentation technique</h1>
+        <p>Tutoriels, analyses de code, guides SIG et ressources géospatiales</p>
+    </div>
+
+    <div class="container py-4">
+        @* BARRE D'UPLOAD *@
+        <div class="upload-bar">
+            <InputFile OnChange="HandleFileUpload" accept=".docx,.md,.txt" disabled="@isConverting" />
+            <div class="upload-placeholder">
+                <span>📤 <strong>Déposez un fichier ici</strong> ou cliquez pour convertir</span>
+                <small>.docx .md .txt — Max 10 Mo</small>
+            </div>
+            @if (isConverting)
+            {
+                <div class="upload-progress">
+                    <div class="spinner-border spinner-border-sm text-light me-2" role="status"></div>
+                    Conversion de @nomFichier en cours...
+                </div>
+            }
+        </div>
+
+        @* ERREUR *@
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger alert-dismissible fade show mt-3">
+                @errorMessage
+                <button type="button" class="btn-close" @onclick="() => errorMessage = string.Empty"></button>
+            </div>
+        }
+
+        @* APERÇU APRÈS UPLOAD *@
+        @if (!string.IsNullOrEmpty(convertedHtml))
+        {
+            <div class="preview-panel mt-3">
+                <div class="preview-header">
+                    <h5>📄 Aperçu — @nomFichier</h5>
+                    <button class="btn btn-sm btn-outline-secondary" @onclick="Annuler">✕</button>
+                </div>
+                <div class="row g-2 p-3">
+                    <div class="col-md-5">
+                        <input @bind="titreDocument" class="form-control" placeholder="Titre du document" />
+                    </div>
+                    <div class="col-md-3">
+                        <select @bind="categorieDocument" class="form-select">
+                            <option value="">Catégorie...</option>
+                            <option value="QGIS">QGIS</option>
+                            <option value="ArcGIS">ArcGIS</option>
+                            <option value="Analyse de code">Analyse de code</option>
+                            <option value="Cartographie">Cartographie</option>
+                            <option value="Programmation">Programmation</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input @bind="auteurDocument" class="form-control" placeholder="Auteur" />
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-success w-100" @onclick="Sauvegarder" disabled="@isSaving">
+                            💾 Publier
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-body">@((MarkupString)convertedHtml)</div>
+            </div>
+        }
+
+        @* RECHERCHE + FILTRES *@
+        <div class="row g-2 mt-4 mb-3">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text">🔍</span>
+                    <input type="text" class="form-control" placeholder="Rechercher..." @bind="searchTerm" @bind:event="oninput" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" @bind="selectedCategory">
+                    <option value="">Toutes catégories</option>
+                    <option value="QGIS">QGIS</option>
+                    <option value="ArcGIS">ArcGIS</option>
+                    <option value="Analyse de code">Analyse de code</option>
+                    <option value="Cartographie">Cartographie</option>
+                    <option value="Programmation">Programmation</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" @bind="selectedFilter">
+                    <option value="all">Tous</option>
+                    <option value="free">Gratuits</option>
+                    <option value="premium">Premium</option>
+                    <option value="recent">Récents</option>
+                    <option value="popular">Populaires</option>
+                </select>
+            </div>
+            <div class="col-md-2 text-end">
+                <span class="text-muted small">@filteredDocuments.Count() document(s)</span>
+            </div>
+        </div>
+
+        @* LISTE *@
+        @if (isLoading)
+        {
+            <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+        }
+        else if (!filteredDocuments.Any())
+        {
+            <div class="text-center py-5 bg-light rounded">
+                <div style="font-size:3rem;">📭</div>
+                <p class="text-muted mt-2">Aucun document trouvé.</p>
+            </div>
+        }
+        else
+        {
+            <div class="documents-grid">
+                @foreach (var doc in filteredDocuments)
+                {
+                    <div class="doc-card" @onclick="() => OpenDocument(doc.Id)">
+                        <span class="doc-icon">@GetIcon(doc.Categorie)</span>
+                        <div class="doc-info">
+                            <h5>@doc.Titre</h5>
+                            <p>@Truncate(doc.ContenuTexte, 100)</p>
+                            <div class="doc-meta">
+                                <span>👤 @(doc.Auteur ?? "Anonyme")</span>
+                                <span>📅 @doc.DateCreation.ToString("dd MMM yy")</span>
+                                <span>👁️ @doc.NombreVues</span>
+                            </div>
+                        </div>
+                        @if (doc.EstPayant)
+                        {
+                            <span class="badge-premium">⭐</span>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .documents-page {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: #fafaf7;
+        min-height: 100vh;
+    }
+
+    .documents-hero {
+        background: linear-gradient(135deg, #1a3c2a, #2d7a48);
+        color: #fff;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+        .documents-hero h1 {
+            font-weight: 800;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .documents-hero p {
+            opacity: 0.85;
+            margin: 5px 0 0;
+        }
+
+    .upload-bar {
+        background: #fff;
+        border: 2px dashed #ccc;
+        border-radius: 10px;
+        text-align: center;
+        transition: all 0.3s;
+        position: relative;
+        margin-top: -15px;
+        z-index: 10;
+    }
+
+        .upload-bar:hover {
+            border-color: #2d7a48;
+            background: #f9fdf9;
+        }
+
+    .upload-placeholder {
+        padding: 20px;
+        pointer-events: none;
+    }
+
+        .upload-placeholder strong {
+            color: #1a3c2a;
+        }
+
+        .upload-placeholder small {
+            display: block;
+            color: #999;
+            margin-top: 4px;
+        }
+
+    .upload-progress {
+        background: #1a3c2a;
+        color: #fff;
+        padding: 8px;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .preview-panel {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .preview-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+    }
+
+        .preview-header h5 {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+    .preview-body {
+        max-height: 350px;
+        overflow-y: auto;
+        padding: 16px;
+    }
+
+    .documents-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 16px;
+    }
+
+    .doc-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        position: relative;
+    }
+
+        .doc-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+    .doc-icon {
+        font-size: 2.2rem;
+        flex-shrink: 0;
+    }
+
+    .doc-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .doc-info h5 {
+            margin: 0 0 4px;
+            color: #1a3c2a;
+            font-weight: 700;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .doc-info p {
+            margin: 0 0 6px;
+            color: #666;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+    .doc-meta {
+        display: flex;
+        gap: 12px;
+        font-size: 0.75rem;
+        color: #999;
+    }
+
+    .badge-premium {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: #e6b422;
+        color: #1a3c2a;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 768px) {
+        .documents-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+@code {
+    private List<Document> documents = new();
+    private bool isLoading = true;
+    private bool isConverting = false;
+    private bool isSaving = false;
+    private string searchTerm = string.Empty;
+    private string selectedCategory = string.Empty;
+    private string selectedFilter = "all";
+    private string errorMessage = string.Empty;
+    private string convertedHtml = string.Empty;
+    private string contenuTexte = string.Empty;
+    private string nomFichier = string.Empty;
+    private string titreDocument = string.Empty;
+    private string auteurDocument = "Gilles Lavoie";
+    private string categorieDocument = string.Empty;
+    private long tailleFichier = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ChargerDocuments();
+    }
+
+    private async Task ChargerDocuments()
+    {
+        isLoading = true;
+        try
+        {
+            documents = await StorageService.ObtenirTousDocumentsAsync();
+        }
+        catch
+        {
+            documents = new();
+        }
+        isLoading = false;
+        StateHasChanged();
+    }
+
+    private List<Document> filteredDocuments
+    {
+        get
+        {
+            var q = documents.AsEnumerable();
+
+            if (!string.IsNullOrEmpty(selectedCategory))
+                q = q.Where(d => d.Categorie == selectedCategory);
+
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                var t = searchTerm.ToLower();
+                q = q.Where(d =>
+                    d.Titre.Contains(t, StringComparison.OrdinalIgnoreCase) ||
+                    (d.ContenuTexte != null && d.ContenuTexte.Contains(t, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            q = selectedFilter switch
+            {
+                "premium" => q.Where(d => d.EstPayant),
+                "free" => q.Where(d => !d.EstPayant),
+                "recent" => q.OrderByDescending(d => d.DateCreation),
+                "popular" => q.OrderByDescending(d => d.NombreVues),
+                _ => q.OrderByDescending(d => d.DateCreation)
+            };
+
+            return q.ToList();
+        }
+    }
+
+    private async Task HandleFileUpload(InputFileChangeEventArgs e)
+    {
+        errorMessage = string.Empty;
+        var file = e.File;
+
+        if (file == null) return;
+
+        if (file.Size > 10 * 1024 * 1024)
+        {
+            errorMessage = "Fichier trop volumineux (max 10 Mo).";
+            return;
+        }
+
+        nomFichier = file.Name;
+        tailleFichier = file.Size;
+        isConverting = true;
+        StateHasChanged();
+
+        try
+        {
+            using var ms = new MemoryStream();
+            using var stream = file.OpenReadStream(10 * 1024 * 1024);
+            await stream.CopyToAsync(ms);
+            ms.Position = 0;
+
+            var ext = Path.GetExtension(nomFichier).ToLower();
+
+            if (ext == ".docx")
+            {
+                var (html, texte) = await ConversionService.ConvertirDocxEnHtmlAsync(ms);
+                convertedHtml = html;
+                contenuTexte = texte;
+            }
+            else if (ext == ".md")
+            {
+                using var reader = new StreamReader(ms);
+                var md = await reader.ReadToEndAsync();
+                convertedHtml = ConversionService.ConvertirMarkdownEnHtml(md);
+                contenuTexte = md;
+            }
+            else
+            {
+                errorMessage = "Format non supporté.";
+                return;
+            }
+
+            titreDocument = Path.GetFileNameWithoutExtension(nomFichier)
+                .Replace("_", " ")
+                .Replace("-", " ");
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur : {ex.Message}";
+            convertedHtml = string.Empty;
+        }
+        finally
+        {
+            isConverting = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task Sauvegarder()
+    {
+        if (string.IsNullOrWhiteSpace(convertedHtml)) return;
+
+        isSaving = true;
+        StateHasChanged();
+
+        try
+        {
+            var doc = new Document
+            {
+                Titre = titreDocument,
+                Auteur = auteurDocument,
+                ContenuHTML = convertedHtml,
+                ContenuTexte = contenuTexte,
+                Categorie = categorieDocument,
+                NomFichierOriginal = nomFichier,
+                TailleFichier = tailleFichier,
+                EstPublie = true
+            };
+
+            var saved = await StorageService.SauvegarderDocumentAsync(doc);
+            Navigation.NavigateTo($"/document/{saved.Id}", forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Erreur sauvegarde : {ex.Message}";
+        }
+        finally
+        {
+            isSaving = false;
+            StateHasChanged();
+        }
+    }
+
+    private void Annuler()
+    {
+        convertedHtml = string.Empty;
+        nomFichier = string.Empty;
+        errorMessage = string.Empty;
+        StateHasChanged();
+    }
+
+    private void OpenDocument(int id)
+    {
+        Navigation.NavigateTo($"/document/{id}");
+    }
+
+    private string Truncate(string? text, int maxLength)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        return text.Length <= maxLength ? text : text[..maxLength] + "...";
+    }
+
+    private string GetIcon(string? category)
+    {
+        return category switch
+        {
+            "QGIS" => "🗺️",
+            "ArcGIS" => "🌍",
+            "Analyse de code" => "💻",
+            "Cartographie" => "📐",
+            "Programmation" => "⌨️",
+            _ => "📄"
+        };
+    }
+}
