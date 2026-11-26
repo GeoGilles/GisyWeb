@@ -1,5 +1,7 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @inject NavigationManager Nav
+@inject AccesAdmin Acces
+@inject IJSRuntime JS
 
 <div class="gisweb-layout">
 
@@ -8,7 +10,7 @@
         <div class="gw-nav-container">
             <!-- Logo -->
             <a href="/" class="gw-logo">
-                <img src="images/carto5-logo.png" alt="GisYweb" style="height: 40px;" />
+                <img src="images/carto5-logo.svg" alt="GisYweb" class="gw-logo-img" style="height:24px;width:auto;" />
                 <span class="gw-brand">GisYweb</span>
             </a>
 
@@ -18,7 +20,14 @@
             <!-- Liens de navigation -->
             <nav class="gw-nav-links @(collapseNavMenu ? "collapsed" : "")" @onclick="CloseNavMenu">
                 <NavLink href="/" Match="NavLinkMatch.All">Accueil</NavLink>
-                <NavLink href="/services">Expertise</NavLink>
+
+                <!-- Entrées secondaires : en ligne sur grand écran, repliées sous « Plus » sur portable -->
+                <button type="button" class="gw-plus-btn" @onclick="TogglePlus" @onclick:stopPropagation="true">
+                    Plus @(plusOuvert ? "▲" : "▼")
+                </button>
+
+                <div class="gw-secondaires @(plusOuvert ? "ouvert" : "")">
+                    <NavLink href="/services">Expertise</NavLink>
 
                 <!-- MENU DÉROULANT ACADÉMIE (avec Documentation intégrée) -->
                 <!-- MENU DÉROULANT ACADÉMIE (UN SEUL) -->
@@ -37,17 +46,22 @@
                             <NavLink href="/formations">📚 Formations</NavLink>
                             <NavLink href="/metiers">💼 Métiers de la Géomatique</NavLink>
                             <NavLink href="/liste-metiers">📋 Liste des Métiers</NavLink>
+                            <NavLink href="/securite-geomatique">🛡️ Sécurité géomatique</NavLink>
                         </div>
                     </div>
                 </div>
 
                 <NavLink href="/carto5">Plateforme Carto⁵</NavLink>
-                <NavLink href="/carte-3d">🌐 Portail 3D</NavLink>
-                <NavLink href="/contact">Contact</NavLink>
+                    <NavLink href="/carte-3d">🌐 Portail 3D</NavLink>
+                    <NavLink href="/contact">Contact</NavLink>
+                </div>
+
                 <NavLink href="/carte" class="btn-nav-map">🗺️ Ouvrir la carte</NavLink>
 
                 <!-- Cadenas Admin -->
-                <a class="btn-lock" @onclick="UnlockAdmin" title="Administration" style="cursor:pointer;">
+                <a class="btn-lock" @onclick="UnlockAdmin" @onclick:stopPropagation="true"
+                   title="@(isAuthenticated ? "Verrouiller l'administration" : "Déverrouiller l'administration")"
+                   style="cursor:pointer;">
                     @(isAuthenticated ? "🔓" : "🔒")
                 </a>
 
@@ -68,13 +82,15 @@
     <footer class="gw-footer">
         <div class="gw-footer-content">
             <div class="gw-footer-col">
-                <img src="images/carto5-logo.png" alt="GisYweb" style="height: 40px;" />
+                <img src="images/carto5-logo.svg" alt="GisYweb" style="height: 26px;" />
                 <p>Solutions géospatiales avancées & Développement sur mesure.</p>
             </div>
             <div class="gw-footer-col">
                 <h4>Navigation</h4>
                 <a href="/">Accueil</a>
                 <a href="/carto5">Plateforme Carto⁵</a>
+                <a href="/Admin/systemes/cadre">🧩 GisyCadre</a>
+                <a href="/Admin/systemes/gps">📍 GisyGPS</a>
                 <a href="/carte">Carte interactive</a>
                 <a href="/documents">Documentation</a>
             </div>
@@ -128,8 +144,10 @@
 
 @code {
     private bool collapseNavMenu = true;
+    private bool plusOuvert;
     private bool showLoginModal = false;
-    private bool isAuthenticated = false;
+    private bool isAuthenticated => Acces.EstDeverrouille;
+    private bool etatRestaure;
     private bool isLoggingIn = false;
     private bool showPassword = false;
     private string passwordInput = "";
@@ -138,6 +156,7 @@
 
     private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
     private void CloseNavMenu() => collapseNavMenu = true;
+    private void TogglePlus() => plusOuvert = !plusOuvert;
 
     private void ToggleAcademie()
     {
@@ -145,13 +164,31 @@
         StateHasChanged();
     }
 
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first && !etatRestaure)
+        {
+            etatRestaure = true;
+            try
+            {
+                if (await JS.InvokeAsync<string?>("sessionStorage.getItem", "gw_admin") == "1")
+                {
+                    Acces.Restaurer(true);
+                    StateHasChanged();
+                }
+            }
+            catch { /* JS indisponible : le cadenas reste fermé */ }
+        }
+    }
+
     private void UnlockAdmin()
     {
         if (isAuthenticated)
         {
-            isAuthenticated = false;
+            Acces.Verrouiller();
             showLoginModal = false;
             passwordInput = "";
+            _ = JS.InvokeVoidAsync("sessionStorage.removeItem", "gw_admin");
             Nav.NavigateTo("/");
             StateHasChanged();
         }
@@ -181,11 +218,11 @@
 
         await Task.Delay(500);
 
-        if (passwordInput == "11" || passwordInput == "admin")
+        if (Acces.Verifier(passwordInput))
         {
-            isAuthenticated = true;
             showLoginModal = false;
             passwordInput = "";
+            await JS.InvokeVoidAsync("sessionStorage.setItem", "gw_admin", "1");
             Nav.NavigateTo("/admin-portal");
         }
         else
