@@ -1,0 +1,45 @@
+@using System.IO
+@using Microsoft.AspNetCore.Hosting
+@inject IWebHostEnvironment Env
+
+@* Capture produit : si le fichier n'existe pas encore dans wwwroot, on affiche le cadre
+   « à venir » au lieu d'un <img> qui déclenche un 404 dans la console du navigateur. *@
+
+@if (Existe)
+{
+    <img src="@Fichier" alt="@Alt" />
+}
+else
+{
+    <div class="gw-capture-attente">@TexteAttente</div>
+}
+
+@code {
+    /// <summary>Chemin relatif dans wwwroot, ex. « images/captures/portail-carte.png ».</summary>
+    [Parameter] public string Fichier { get; set; } = "";
+
+    [Parameter] public string Alt { get; set; } = "";
+
+    [Parameter] public string TexteAttente { get; set; } = "Capture à venir";
+
+    private bool Existe
+    {
+        get
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(Fichier) || string.IsNullOrWhiteSpace(Env.WebRootPath))
+                {
+                    return false;
+                }
+
+                var relatif = Fichier.Replace('/', Path.DirectorySeparatorChar);
+                return File.Exists(Path.Combine(Env.WebRootPath, relatif));
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
+}

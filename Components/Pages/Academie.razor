@@ -1,0 +1,104 @@
+@page "/academie"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Académie — Gisyweb</PageTitle>
+
+<div class="gw-page">
+
+    <section class="gw-hero">
+        <div class="container">
+            <span class="gw-kicker">Académie</span>
+            <h1>Se former sur de vrais territoires.</h1>
+            <p class="gw-sous-titre mt-3">
+                Formations courtes en géomatique, en sécurité routière et sur la prise en main du
+                portail — pour les équipes municipales et les professionnels.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section pt-0">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-mortarboard"></i>
+                        <h3>Formations</h3>
+                        <p>Sessions appliquées : cartographie, données terrain, sécurité routière. En petit groupe ou sur mesure pour une équipe.</p>
+                        <a class="gw-btn gw-btn-contour mt-3" href="/formations">Voir les formations</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-briefcase"></i>
+                        <h3>Métiers de la géomatique</h3>
+                        <p>Ce que fait réellement un géomaticien, et comment une municipalité peut s'organiser sans en avoir un à temps plein.</p>
+                        <a class="gw-btn gw-btn-contour mt-3" href="/metiers">Découvrir les métiers</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-shield-check"></i>
+                        <h3>Sécurité géomatique</h3>
+                        <p>Protéger les données de territoire : accès, cloisonnement, sauvegardes, conformité.</p>
+                        <a class="gw-btn gw-btn-contour mt-3" href="/securite-geomatique">En savoir plus</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-journal-text"></i>
+                        <h3>Documentation</h3>
+                        <p>Guides et références techniques pour les utilisateurs du portail et pour les équipes qui l'exploitent.</p>
+                        <a class="gw-btn gw-btn-contour mt-3" href="#documentation">Voir les trois niveaux</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-5">
+                <a class="gw-btn gw-btn-or" href="/demo">Parler d'une formation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris" id="documentation">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">La documentation, à trois niveaux</h2>
+                <p class="gw-sous-titre">
+                    Le guide de l'usager, les informations pour le pilotage, et de quoi aller jusqu'à
+                    l'entretien du système — selon le niveau où vous voulez travailler.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-book"></i>
+                        <h3>1. Guide de l'usager</h3>
+                        <p>Pour l'usage quotidien : consulter la carte, saisir une intervention depuis le téléphone, retrouver un dossier, produire un rapport. Des pas-à-pas, avec les écrans réels.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-sliders"></i>
+                        <h3>2. Pilotage</h3>
+                        <p>Pour l'exploitant : profils et droits, accès au système, entretien de la base, dépannage courant. De quoi reprendre la main sans dépendre de nous.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-diagram-2"></i>
+                        <h3>3. Analyse responsable</h3>
+                        <p>Pour les analystes fonctionnels ou d'entretien : architecture, dépendances, modèle de données, sécurité, dette technique, revues. De quoi pousser jusqu'au cœur du système.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a class="gw-btn gw-btn-contour" href="/contact">Demander la documentation</a>
+            </div>
+        </div>
+    </section>
+
+</div>

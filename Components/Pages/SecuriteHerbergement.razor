@@ -1,0 +1,123 @@
+@page "/securite"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Sécurité et hébergement — Gisyweb</PageTitle>
+
+@* Contenu : version finale validée par Gilles (28/11). Principe : on dit ce qui est vrai,
+   et on nomme ce qui n'est pas encore en place. Aucune promesse non vérifiable. *@
+
+<div class="gw-page">
+
+    <section class="gw-hero gw-hero-vert">
+        <div class="container">
+            <span class="gw-kicker">Sécurité et hébergement</span>
+            <h1>Ce qui est en place, et ce qui ne l'est pas encore.</h1>
+            <p class="gw-sous-titre mt-3">
+                Une municipalité doit pouvoir vérifier ce qu'on affirme. Alors on sépare les deux :
+                ce qui est en service aujourd'hui, et ce qui s'en vient.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Où vivent vos données</h2>
+                <p class="gw-sous-titre">
+                    Le portail est hébergé sur une infrastructure dédiée, exploitée par nous.
+                    Aucune donnée n'est revendue ni partagée avec un tiers.
+                </p>
+            </div>
+
+            <div class="row g-4 mt-2">
+                <div class="col-lg-6">
+                    <div class="gw-card gw-etat-carte gw-etat-oui">
+                        <i class="bi bi-check2-circle"></i>
+                        <h3>En place aujourd'hui</h3>
+                        <ul class="gw-liste">
+                            <li>Accès protégé par mot de passe : PBKDF2-SHA256, 120 000 itérations, stocké en condensat, jamais en clair.</li>
+                            <li>Session : cookie HttpOnly, 8 heures glissantes.</li>
+                            <li>Journalisation des accès : chaque accès est consigné.</li>
+                            <li>Communications chiffrées (TLS) sur le site public.</li>
+                            <li>Surveillance et redémarrage automatisés.</li>
+                            <li>Export des données en tout temps, dans des formats ouverts.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="gw-card gw-etat-carte gw-etat-non">
+                        <i class="bi bi-hourglass-split"></i>
+                        <h3>Pas encore en place</h3>
+                        <ul class="gw-liste">
+                            <li>Sauvegardes automatiques.</li>
+                            <li>Chiffrement au repos.</li>
+                            <li>Authentification à deux facteurs.</li>
+                            <li>Plan de reprise formalisé.</li>
+                        </ul>
+                        <p class="gw-legende mb-0">
+                            On préfère vous le dire que de vous le faire découvrir plus tard.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Objectifs en cours</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-cloud-check"></i>
+                        <h3>Nuage canadien</h3>
+                        <p>Hébergement dans un nuage canadien — à venir.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-arrow-repeat"></i>
+                        <h3>Sauvegardes</h3>
+                        <p>Sauvegardes quotidiennes avec test de restauration documenté.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-shield-lock"></i>
+                        <h3>Double facteur</h3>
+                        <p>Authentification à deux facteurs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-box-arrow-up-right"></i>
+                        <h3>Export et portabilité</h3>
+                        <p>Les formats sont ouverts. Vous pouvez exporter vos données en tout temps. Rien ne vous enferme.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-people"></i>
+                        <h3>Cloisonnement</h3>
+                        <p>Chaque municipalité voit ses données. La MRC voit l'ensemble, selon les accès que vous décidez. Aucune donnée d'une municipalité n'est visible par une autre sans autorisation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+                <a class="gw-btn gw-btn-contour" href="/contact">Poser une question</a>
+            </div>
+        </div>
+    </section>
+
+</div>

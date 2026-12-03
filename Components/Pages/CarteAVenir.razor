@@ -1,0 +1,15 @@
+@page "/cartes/{Slug}"
+@using Microsoft.AspNetCore.Components.Web
+@inject NavigationManager Nav
+
+@* Une entrée de territoire du menu n'a pas de page à elle : elle ouvre le canevas de la carte
+   sur ce territoire. Pas de faux en-tête, pas de page « à venir ». *@
+
+<PageTitle>Carte — Gisyweb</PageTitle>
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    protected override void OnInitialized()
+        => Nav.NavigateTo($"/carte?territoire={Slug}", replace: true);
+}

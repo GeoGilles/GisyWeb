@@ -1,0 +1,128 @@
+@page "/gisymun"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>GisyMun — le portail de votre ville</PageTitle>
+
+<div class="gw-page">
+
+    <section class="gw-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="gw-kicker">Le produit</span>
+                    <h1>Le portail de votre ville, clé en main.</h1>
+                    <p class="gw-sous-titre mt-3">
+                        Limites, rues, signalisation, interventions, données de gestion : une seule
+                        carte, accessible du bureau comme du téléphone. Pas besoin d'un géomaticien à temps plein.
+                    </p>
+                    <div class="gw-hero-actions">
+                        <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+                    </div>
+                    <p class="gw-hero-note">Un géomaticien dans votre carte ? Oui — en soutien, derrière la machine.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gw-capture">
+                        <Capture Fichier="images/captures/gismun-carte.png"
+                                 Alt="Carte du territoire avec les couches de gestion" />
+                    </div>
+                    <p class="gw-legende">La carte du territoire, ses couches et sa légende.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Ce qu'il gère</h2>
+                <p class="gw-sous-titre">Les objets qu'une municipalité cherche tous les jours, rassemblés.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="gw-card"><i class="bi bi-bounding-box"></i><h3>Limites et territoire</h3>
+                        <p>Limites municipales, lots, zonage, cours d'eau, boisés : la base du territoire.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gw-card"><i class="bi bi-signpost-split"></i><h3>Routes et signalisation</h3>
+                        <p>Réseau routier, panneaux, feux, marquage. L'état du terrain, sans cahier papier.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gw-card"><i class="bi bi-clipboard-data"></i><h3>Interventions</h3>
+                        <p>Une intervention se note une fois, sur place. Elle se retrouve sur la carte et dans l'historique.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gw-card"><i class="bi bi-file-earmark-check"></i><h3>Conformité PAVL / PGA</h3>
+                        <p>Les rapports attendus par le programme d'aide, produits à partir des mêmes données.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gw-card"><i class="bi bi-phone"></i><h3>Terrain et hors-ligne</h3>
+                        <p>Ça fonctionne sans réseau : les relevés se synchronisent au retour, dans les deux sens avec le portail.</p></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gw-card"><i class="bi bi-people"></i><h3>Plusieurs municipalités</h3>
+                        <p>Une cabine par municipalité, une vue d'ensemble pour la MRC, sans mélange de données.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">À quoi ça ressemble</h2>
+                <p class="gw-sous-titre">Trois écrans suffisent pour comprendre l'outil.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="gw-capture">
+                        <Capture Fichier="images/captures/gismun-carte.png" Alt="Écran carte" />
+                    </div>
+                    <p class="gw-legende">La carte et ses couches</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="gw-capture">
+                        <Capture Fichier="images/captures/gismun-interventions.png" Alt="Écran des interventions" />
+                    </div>
+                    <p class="gw-legende">Le suivi des interventions</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="gw-capture">
+                        <Capture Fichier="images/captures/gismun-tableau.png" Alt="Écran du tableau de bord" />
+                    </div>
+                    <p class="gw-legende">Le tableau de bord</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-vertdoux">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <h2 class="gw-titre-section">Vos données dans un nuage sécurisé canadien</h2>
+                    <p class="gw-lead">
+                        Aucune infrastructure à acheter, aucun serveur à entretenir : le portail est hébergé
+                        dans un nuage sécurisé canadien, accessible de chez vous et du terrain. Aucune donnée
+                        municipale ne transite par une plateforme tierce, et rien ne vous enferme :
+                        les formats sont ouverts, l'export est toujours possible.
+                    </p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="gw-card">
+                        <i class="bi bi-shield-lock"></i>
+                        <h3>Cloisonnement</h3>
+                        <p>Chaque municipalité voit ses données. La MRC voit l'ensemble, selon les accès que vous décidez.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-vert text-center">
+        <div class="container">
+            <h2>Voir le portail sur vos propres données.</h2>
+            <p class="gw-sous-titre mx-auto mb-4">On le monte avec vos données en un à deux mois, et vous l'essayez de un à six mois.</p>
+            <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+        </div>
+    </section>
+
+</div>

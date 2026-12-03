@@ -1,0 +1,19 @@
+@page "/gcmune"
+@page "/gismun"
+@using Microsoft.AspNetCore.Components.Web
+@inject NavigationManager Nav
+<PageTitle>Redirection — Gisyweb</PageTitle>
+
+@* Deux anciennes adresses du produit : on garde le lien vivant, on redirige vers le nom retenu. *@
+<div class="gw-page">
+    <section class="gw-hero">
+        <div class="container">
+            <p class="gw-sous-titre">Cette page a changé d'adresse. Redirection en cours…</p>
+            <p><a class="gw-btn gw-btn-contour" href="/gisymun">Continuer vers GisyMun</a></p>
+        </div>
+    </section>
+</div>
+
+@code {
+    protected override void OnInitialized() => Nav.NavigateTo("/gisymun", forceLoad: false);
+}

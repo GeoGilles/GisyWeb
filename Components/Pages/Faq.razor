@@ -1,0 +1,73 @@
+@page "/faq"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Questions fréquentes — Gisyweb</PageTitle>
+
+@* Contenu : textes/faq-site.md (GisyMarket, 10 questions). Réponses intégrales, pas de réécriture. *@
+
+<div class="gw-page">
+
+    <section class="gw-hero gw-hero-vert">
+        <div class="container">
+            <span class="gw-kicker">FAQ</span>
+            <h1>Les questions qu'on nous pose vraiment.</h1>
+            <p class="gw-sous-titre mt-3">
+                Dix réponses courtes, sans jargon. Si la vôtre n'y est pas, écrivez-nous : on répond.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-faq">
+                @foreach (var q in Questions)
+                {
+                    <details class="gw-faq-item">
+                        <summary>@q.Question</summary>
+                        <p>@q.Reponse</p>
+                    </details>
+                }
+            </div>
+
+            <div class="text-center mt-5">
+                <a class="gw-btn gw-btn-or" href="/contact">Poser une question</a>
+                <a class="gw-btn gw-btn-contour" href="/demo">Demander une démonstration</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+@code {
+    private static readonly (string Question, string Reponse)[] Questions =
+    {
+        ("Où sont mes données ?",
+         "Dans un nuage sécurisé canadien. Pas sur vos serveurs, pas chez un tiers étranger. Accessibles de chez vous et du terrain, avec vos accès."),
+
+        ("Est-ce que je peux sortir mes données si je pars ?",
+         "Oui. Les formats sont ouverts, l'export est toujours possible. Vos données restent les vôtres."),
+
+        ("Combien de temps pour démarrer ?",
+         "Un à deux mois à partir de la signature : préparation, évaluation des critères, insertion de vos données. Puis un essai de un à six mois."),
+
+        ("Est-ce que ça remplace mon SIG actuel ?",
+         "Non. C'est une trousse complémentaire. On ajoute des couches métier et des rapports, sans rien remplacer. L'intégration se fait avec vous au départ."),
+
+        ("Qui a accès à mes données ?",
+         "Vous décidez. Chaque municipalité voit ses données. La MRC voit l'ensemble, selon les accès que vous accordez. Les accès sont journalisés."),
+
+        ("Et si vous disparaissez ?",
+         "Les données sont exportables en tout temps. Les formats sont ouverts. Vous n'êtes pas enfermé."),
+
+        ("Ça coûte combien ?",
+         "De 11 000 à 15 000 $ par année, selon la durée de l'entente : 15 000 $ pour un an, 13 000 $ pour deux ans, 11 000 $ pour trois ans. C'est sous le seuil de l'appel d'offres public."),
+
+        ("Est-ce que je dois acheter des serveurs ou des licences ?",
+         "Non. Zéro infrastructure, zéro équipement. Tout est fourni dans le nuage : le portail, l'application mobile, la saisie terrain."),
+
+        ("Est-ce que ça fonctionne sur le terrain, sans réseau ?",
+         "Oui. L'application mobile fonctionne hors ligne ; les relevés se synchronisent au retour, dans les deux sens."),
+
+        ("Est-ce que c'est conforme pour les subventions (PAVL/PGA) ?",
+         "Oui. Les rapports PAVL et PGA sont produits à partir des mêmes données. La municipalité reste conforme et conserve sa subvention."),
+    };
+}

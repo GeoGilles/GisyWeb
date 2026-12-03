@@ -1,4 +1,7 @@
-﻿@page "/documents"
+@page "/documents"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Bibliothèque de documents — GisYweb</PageTitle>
+
 @using GisyWeb.Infrastructure.Services
 @using GisyWeb.Models
 @inject DocumentStorageService StorageService
@@ -58,6 +61,7 @@
                             <option value="Analyse de code">Analyse de code</option>
                             <option value="Cartographie">Cartographie</option>
                             <option value="Programmation">Programmation</option>
+                            <option value="Portail">Portail</option>
                         </select>
                     </div>
                     <div class="col-md-2">

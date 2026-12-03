@@ -1,0 +1,103 @@
+@page "/tarifs"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Tarifs — Gisyweb</PageTitle>
+
+<div class="gw-page">
+
+    <section class="gw-hero text-center">
+        <div class="container">
+            <span class="gw-kicker">Tarifs</span>
+            <h1>Un prix simple, sans surprise.</h1>
+            <p class="gw-sous-titre mx-auto mt-3">
+                Un forfait annuel par municipalité, tout inclus. Pas de licence par poste,
+                pas de facture à la carte pour chaque couche de données.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris pt-0">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="gw-prix">
+                        <p class="gw-kicker mb-1">Portail GisyMun</p>
+                        <p class="gw-prix-montant">11 000 $ à 15 000 $<span style="font-size:1rem;font-weight:600;color:#5B6470;"> / an</span></p>
+                        <p class="gw-sous-titre mb-0">Le prix annuel baisse avec la durée de l'entente. Le forfait est le même ; c'est l'engagement qui fait la différence.</p>
+
+                        <table class="gw-bareme mt-3">
+                            <thead>
+                                <tr><th>Entente</th><th>Par année</th><th>Total</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1 an</td><td><strong>15 000 $</strong></td><td>15 000 $</td></tr>
+                                <tr><td>2 ans</td><td><strong>13 000 $</strong></td><td>26 000 $</td></tr>
+                                <tr><td>3 ans</td><td><strong>11 000 $</strong></td><td>33 000 $</td></tr>
+                            </tbody>
+                        </table>
+
+                        <ul>
+                            <li>Rabais de groupe MRC : <strong>10 %</strong> pour 3 à 5 municipalités, <strong>15 %</strong> pour 6 et plus.</li>
+                            <li>Volume de données important : ajustement de 10 % au cas par cas.</li>
+                            <li>Options (suivi GPS, traitement de données, développement) : sur soumission.</li>
+                            <li>Hébergement et mise à jour du portail</li>
+                            <li>Support par courriel et téléphone, jours ouvrables</li>
+                            <li>Mises à jour et nouvelles fonctions incluses</li>
+                            <li>Formation de démarrage pour vos équipes</li>
+                            <li>Production des rapports PAVL et PGA</li>
+                            <li>Vos données dans un nuage sécurisé canadien, exportables en tout temps</li>
+                        </ul>
+
+                        <div class="gw-hero-actions">
+                            <a class="gw-btn gw-btn-or" href="/demo">Demander une soumission</a>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-6">
+                            <div class="gw-card">
+                                <i class="bi bi-hourglass-split"></i>
+                                <h3>Essai de 1 à 6 mois</h3>
+                                <p>Gratuit, sans engagement. On monte le portail avec vos données ; vous décidez après l'avoir utilisé.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="gw-card">
+                                <i class="bi bi-plus-circle"></i>
+                                <h3>Options à la carte</h3>
+                                <p>Suivi GPS des véhicules, traitement de données, développement spécifique. Soumission au besoin.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gw-card mt-4" style="height:auto;">
+                        <i class="bi bi-receipt"></i>
+                        <h3>Pourquoi c'est simple</h3>
+                        <p>
+                            À 11 000 – 15 000 $ par année, on reste sous le seuil de l'appel d'offres public
+                            (25 000 $). Aucune procédure lourde à lancer pour commencer : une résolution
+                            du conseil suffit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="gw-titre-section">Ce qui n'est pas inclus, et qu'on vous dit d'avance</h2>
+                    <p class="gw-sous-titre mx-auto mb-0">
+                        Les données ne sont pas incluses dans le forfait — sauf celles du domaine public
+                        (fédérales, provinciales, sources ouvertes) : celles-là, on va les chercher et
+                        on les met à votre disposition. Pour le reste, l'acquisition de données
+                        (photographie aérienne, relevés terrain, numérisation de plans) fait l'objet
+                        d'un mandat distinct. On peut la coordonner, jamais la cacher dans la facture.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>

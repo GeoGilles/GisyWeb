@@ -1,0 +1,211 @@
+@page "/inspecteurs"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Les feuilles d'inspection — Gisyweb</PageTitle>
+
+@* Contenu : textes/page-feuilles-inspection.md (GisyMarket, version enrichie 30/11).
+   Chaque feuille porte son besoin, qui l'utilise et ce que ça change.
+   SAGE n'existe pas : aucune mention. *@
+
+<div class="gw-page">
+
+    <section class="gw-hero gw-hero-vert">
+        <div class="container">
+            <span class="gw-kicker">Les feuilles d'inspection</span>
+            <h1>Le point remplace la recherche.</h1>
+            <p class="gw-sous-titre mt-3">
+                On clique un point sur la carte ; le système retrouve où on est sur le réseau routier —
+                route, tronçon, kilométrage exact — et ouvre une fiche de travail qui montre tout ce
+                qu'on sait de cet endroit : la route elle-même, les équipements autour, les accidents,
+                la circulation.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="gw-card">
+                        <i class="bi bi-geo-alt"></i>
+                        <h3>L'inspecteur ne cherche plus son kilométrage dans un classeur</h3>
+                        <p>Il clique, la fiche se remplit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris pt-0">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Ce que ça change</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-hand-index-thumb"></i>
+                        <h3>Un seul geste</h3>
+                        <p>Pas « quelque part sur la 138 », mais la route, le tronçon et le chaînage au mètre.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-database-check"></i>
+                        <h3>La fiche va chercher la donnée</h3>
+                        <p>Dans les systèmes existants — rien à ressaisir.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-window-stack"></i>
+                        <h3>Elle flotte au-dessus de la carte</h3>
+                        <p>Se déplace, se replie, laisse voir le terrain.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-diagram-3"></i>
+                        <h3>Chaque métier a sa feuille</h3>
+                        <p>Toutes partagent le même point de départ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="gw-card">
+                        <i class="bi bi-signpost-split"></i>
+                        <h3 class="mt-2">Le parallèle : un métier, une question, une feuille</h3>
+                        <p class="mb-0">
+                            Chaque feuille répond à un besoin précis. Le parallèle est simple : le métier
+                            a une question, la feuille donne la réponse sur le point cliqué. Pas besoin de
+                            connaître le système — juste son métier.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Les sept feuilles — et le besoin derrière chacune</h2>
+                <p class="gw-sous-titre">Une coquille commune et six feuilles de métier.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>1. Inspecteur Infra — la route</h3>
+                        <p><strong>Le besoin</strong> : savoir ce qu'il y a autour d'un point sur la route — le tronçon, les accidents, les carrefours, les installations — sans ouvrir cinq classeurs.</p>
+                        <p><strong>Qui l'utilise</strong> : l'inspecteur routier, l'ingénieur en sécurité routière, l'analyste d'accident.</p>
+                        <p><strong>Ce que ça change</strong> : on clique le point ; la fiche donne la classe, la longueur, le matériau, l'état, et compte les accidents et carrefours dans un rayon.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>2. Inspecteur CIR — la circulation</h3>
+                        <p><strong>Le besoin</strong> : connaître les débits, les vitesses et les comptages à un point, et savoir si la source répond.</p>
+                        <p><strong>Qui l'utilise</strong> : le planificateur, l'ingénieur en circulation.</p>
+                        <p><strong>Ce que ça change</strong> : les données de circulation sont sur le point, avec l'état de la source.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>3. Inspecteur GSR — la signalisation</h3>
+                        <p><strong>Le besoin</strong> : trouver les panneaux, les supports et les relevés autour d'un point, avec leur distance.</p>
+                        <p><strong>Qui l'utilise</strong> : l'inspecteur en signalisation, le directeur des travaux publics.</p>
+                        <p><strong>Ce que ça change</strong> : plus besoin de chercher dans un inventaire papier ; la fiche liste ce qui est dans le rayon.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>4. Inspecteur GSE — l'éclairage</h3>
+                        <p><strong>Le besoin</strong> : connaître les luminaires, les circuits et les supports autour d'un point.</p>
+                        <p><strong>Qui l'utilise</strong> : l'électricien municipal, l'inspecteur en éclairage.</p>
+                        <p><strong>Ce que ça change</strong> : l'état de l'éclairage au point, sans relevé manuel.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>5. Inspecteur GIL — l'inventaire routier</h3>
+                        <p><strong>Le besoin</strong> : connaître le nombre de voies, la limite de vitesse, l'inclinaison, la position exacte et l'identifiant de tronçon.</p>
+                        <p><strong>Qui l'utilise</strong> : l'ingénieur, le planificateur, l'analyste.</p>
+                        <p><strong>Ce que ça change</strong> : les caractéristiques de la route, sur le point.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>6. Inspecteur Analyste — le contexte</h3>
+                        <p><strong>Le besoin</strong> : savoir dans quel contexte on travaille — identité, état des services, état du bus de données.</p>
+                        <p><strong>Qui l'utilise</strong> : l'analyste, le technicien.</p>
+                        <p><strong>Ce que ça change</strong> : on sait si les données sont à jour avant de conclure.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <h3>7. La coquille d'inspection — le bureau commun</h3>
+                        <p><strong>Le besoin</strong> : héberger les feuilles, les replier sans perdre le point de travail.</p>
+                        <p><strong>Qui l'utilise</strong> : tous les métiers.</p>
+                        <p><strong>Ce que ça change</strong> : un seul point de départ, sept feuilles au même endroit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-vertdoux">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Les trois messages à retenir</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <h3>1. Le point remplace la recherche</h3>
+                        <p>On clique le terrain, le système trouve le kilométrage.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <h3>2. Un seul geste ouvre toutes les feuilles</h3>
+                        <p>On n'apprend pas sept applications, on apprend un clic.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <h3>3. La fiche ne recopie pas, elle va chercher</h3>
+                        <p>La donnée reste dans son système, la feuille la présente au bon endroit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="gw-card">
+                        <i class="bi bi-info-circle"></i>
+                        <h3>À savoir</h3>
+                        <ul class="gw-liste">
+                            <li>Chaque feuille dépend de la donnée du client — sans base de signalisation, GSR affiche honnêtement zéro.</li>
+                            <li>Les feuilles s'assoient sur un inventaire existant ; elles ne le remplacent pas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+                <a class="gw-btn gw-btn-contour" href="/integration">Comment ça se branche</a>
+            </div>
+        </div>
+    </section>
+
+</div>

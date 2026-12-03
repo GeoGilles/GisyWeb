@@ -1,0 +1,117 @@
+@page "/references/ile-orleans"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Étude de cas — Île d'Orléans — Gisyweb</PageTitle>
+
+@* Page montée EN ATTENTE (28/11) : texte de GisyMarket, chiffres produits par Franco depuis
+   ile-orleans.gpkg. Aucun lien ne pointe ici tant que le profil MOC et le branchement des couches
+   ne sont pas faits (partie GisyBot). Au branchement : corriger la ligne « fichier déposé » et
+   ajouter le lien depuis /references. *@
+
+<div class="gw-page">
+
+    <section class="gw-hero gw-hero-vert">
+        <div class="container">
+            <span class="gw-kicker">Étude de cas</span>
+            <h1>Île d'Orléans : six municipalités, un seul portail</h1>
+            <p class="gw-sous-titre mt-3">
+                Six municipalités rurales, un territoire insulaire, une MRC qui a besoin de voir
+                l'ensemble — et aucun géomaticien à temps plein.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="gw-card">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <h3>Le problème</h3>
+                        <p>
+                            L'Île d'Orléans, c'est six municipalités rurales sur un même territoire insulaire.
+                            Des routes à entretenir, des interventions à documenter, des milieux humides et des
+                            boisés à connaître — et aucun géomaticien à temps plein. Chaque municipalité
+                            travaille dans son coin, avec ses fichiers, ses cartes et ses façons de faire.
+                            La MRC, elle, a besoin de voir l'ensemble.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gw-card">
+                        <i class="bi bi-diagram-3"></i>
+                        <h3>Ce qu'on a monté</h3>
+                        <p>
+                            Un portail commun. Une cabine par municipalité, cloisonnée : chaque ville voit
+                            ses données. La MRC voit l'ensemble, selon les accès qu'elle accorde. Une carte
+                            vivante, accessible du bureau comme du terrain.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Les chiffres</h2>
+                <p class="gw-sous-titre">Vérifiables dans le démonstrateur, requête par requête.</p>
+            </div>
+            <div class="gw-card">
+                <ul class="gw-liste">
+                    <li><strong>6 municipalités</strong> : Saint-François, Sainte-Famille, Saint-Jean, Saint-Laurent, Saint-Pierre et Sainte-Pétronille.</li>
+                    <li><strong>18 interventions</strong> : 3 par municipalité, une par type d'objet — 6 nids-de-poule, 6 panneaux, 6 arrêts d'autobus.</li>
+                    <li><strong>5 couches préparées dans le fichier du territoire</strong> : limites municipales, MRC, réseau routier (476 tronçons), milieux humides (20), boisés (236).</li>
+                    <li><strong>Le catalogue</strong> connaît 21 définitions de couches ; 5 sont préparées pour ce territoire.</li>
+                    <li><strong>Le fichier du territoire</strong> est déposé pour le branchement au portail (profil MOC à créer).</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Ce que ça change sur le terrain</h2>
+            </div>
+            <div class="gw-card">
+                <p>
+                    Une intervention se note une fois, du téléphone, sur place. Elle se retrouve sur la
+                    carte, dans l'historique, et dans le tableau de bord de la MRC — sans ressaisie,
+                    sans réunion, sans cahier papier.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Les sources, en toute transparence</h2>
+            </div>
+            <div class="gw-card">
+                <ul class="gw-liste">
+                    <li><strong>Limites</strong> : découpages administratifs officiels du MERN (version V2026-10).</li>
+                    <li><strong>Réseau routier, milieux humides, boisés</strong> : OpenStreetMap, sous licence ODbL (attribution obligatoire), découpés à l'emprise exacte de la MRC.</li>
+                    <li><strong>Interventions</strong> : fabriquées pour la démonstration. Chaque point porte l'origine « demonstration ». Ce sont des exemples, pas des données réelles.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Ce que ça montre</h2>
+            </div>
+            <div class="gw-card">
+                <p>
+                    Le geste métier de GisyMun : une intervention notée une fois sur le terrain, retrouvée
+                    sur la carte et dans les rapports. Pour une MRC, c'est la vue d'ensemble sans mélanger
+                    les données des municipalités.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</div>

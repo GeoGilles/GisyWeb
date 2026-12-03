@@ -1,0 +1,139 @@
+@page "/demo"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Demander une démonstration — Gisyweb</PageTitle>
+
+<div class="gw-page">
+
+    <section class="gw-hero">
+        <div class="container">
+            <span class="gw-kicker">Démonstration</span>
+            <h1>Voir le portail avec vos données.</h1>
+            <p class="gw-sous-titre mt-3">
+                Remplissez ce formulaire. On vous rappelle pour fixer une démonstration de 30 minutes,
+                puis on monte un essai avec vos propres données si ça vous convient.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section pt-0">
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-lg-7">
+                    <form class="gw-form" id="form-demo" onsubmit="return false;">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="d-nom">Votre nom *</label>
+                                <input class="form-control" id="d-nom" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="d-fonction">Votre fonction</label>
+                                <select class="form-select" id="d-fonction">
+                                    <option value="">— choisir —</option>
+                                    <option>Maire</option>
+                                    <option>Directeur général</option>
+                                    <option>Directeur des travaux publics</option>
+                                    <option>Ingénieur municipal</option>
+                                    <option>Aménagement / urbanisme</option>
+                                    <option>Autre</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="d-org">Municipalité ou MRC *</label>
+                                <input class="form-control" id="d-org" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="d-interet">Ce qui vous intéresse</label>
+                                <select class="form-select" id="d-interet">
+                                    <option>Une démonstration</option>
+                                    <option>Un essai de 3 mois</option>
+                                    <option>Une soumission</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="d-courriel">Courriel *</label>
+                                <input class="form-control" id="d-courriel" type="email" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="d-tel">Téléphone</label>
+                                <input class="form-control" id="d-tel" type="tel" />
+                            </div>
+                            <div class="col-12">
+                                <label for="d-message">Qu'est-ce qui vous fait mal en ce moment ?</label>
+                                <textarea class="form-control" id="d-message" rows="4"
+                                          placeholder="Ex. : nos interventions se notent sur papier, personne ne sait où sont les panneaux, les rapports PAVL prennent deux semaines."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button class="gw-btn gw-btn-or" type="button" id="btn-demo">Envoyer la demande</button>
+                                <div id="demo-retour" class="mt-3" style="display:none;"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="gw-card">
+                        <i class="bi bi-telephone"></i>
+                        <h3>Nous joindre directement</h3>
+                        <p>Courriel : <a href="mailto:gisyweb@gmail.com">gisyweb@gmail.com</a></p>
+                        <p class="mb-0">Téléphone : à venir</p>
+                    </div>
+                    <div class="gw-card mt-4">
+                        <i class="bi bi-clock-history"></i>
+                        <h3>Ce qui se passe ensuite</h3>
+                        <p>1. On vous rappelle sous un jour ouvrable.</p>
+                        <p>2. Démonstration de 30 minutes, en visioconférence.</p>
+                        <p class="mb-0">3. Si ça vous convient : essai monté avec vos données, en un à deux jours.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    (function () {
+        var bouton = document.getElementById('btn-demo');
+        if (!bouton) return;
+        bouton.addEventListener('click', async function () {
+            var retour = document.getElementById('demo-retour');
+            var corps = {
+                type: "demo",
+                nom: document.getElementById('d-nom').value,
+                fonction: document.getElementById('d-fonction').value,
+                organisation: document.getElementById('d-org').value,
+                courriel: document.getElementById('d-courriel').value,
+                telephone: document.getElementById('d-tel').value,
+                interet: document.getElementById('d-interet').value,
+                message: document.getElementById('d-message').value,
+                page: "/demo"
+            };
+            if (!corps.nom || !corps.courriel) {
+                retour.style.display = 'block';
+                retour.innerHTML = '<div class="alert alert-warning mb-0">Le nom et le courriel sont obligatoires.</div>';
+                return;
+            }
+            bouton.disabled = true;
+            try {
+                var r = await fetch('/api/demande', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(corps)
+                });
+                var j = await r.json();
+                retour.style.display = 'block';
+                retour.innerHTML = j.ok
+                    ? '<div class="alert alert-success mb-0">' + j.message + '</div>'
+                    : '<div class="alert alert-danger mb-0">' + (j.erreur || 'Échec de l\'envoi.') + '</div>';
+                if (j.ok) document.getElementById('form-demo').reset();
+            } catch (e) {
+                retour.style.display = 'block';
+                retour.innerHTML = '<div class="alert alert-danger mb-0">Le serveur n\'a pas répondu. Écrivez-nous à gisyweb@gmail.com.</div>';
+            } finally {
+                bouton.disabled = false;
+            }
+        });
+    })();
+</script>

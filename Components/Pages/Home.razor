@@ -1,71 +1,193 @@
-﻿@page "/"
+@page "/"
+@using Microsoft.AspNetCore.Components.Web
+@inject AdresseCarte AdresseCarte
+<PageTitle>Gisyweb — Gérez votre territoire. Un géomaticien en soutien.</PageTitle>
 
-<div class="home-page">
+<div class="gw-page">
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Géomatique <span>Intégrée</span></h1>
-            <p>Solutions cartographiques avancées pour l'analyse spatiale et la gestion de données géolocalisées.</p>
-            <div class="hero-buttons">
-                <a href="/carte" class="btn-hero-primary">🗺️ Voir la carte</a>
-                <a href="/contact" class="btn-hero-secondary">📞 Nous contacter</a>
+    @* ─────────────── HERO ─────────────── *@
+    <section class="gw-hero gw-hero-vert">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="images/logo-gisymun-badge.png" alt="GisyMun" class="gw-hero-logo" />
+                    <span class="gw-kicker">Municipalités et MRC du Québec</span>
+                    <h1>Gérez votre territoire. Un géomaticien en soutien.</h1>
+                    <p class="gw-sous-titre mt-3">
+                        GisyMun, c'est la carte vivante de votre municipalité : vos routes, vos interventions
+                        et vos données, au même endroit — du bureau comme du terrain, sur un téléphone.
+                        Le portail d'une ville, sans la salle des machines.
+                    </p>
+                    <div class="gw-hero-actions">
+                        <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+                        <a class="gw-btn gw-btn-contour" href="/carte">Ouvrir la carte</a>
+                    </div>
+                    <p class="gw-hero-note">Essai de 1 à 6 mois, sans engagement · données dans un nuage sécurisé canadien.</p>
+                    <p class="gw-hero-note">Y a-t-il un géomaticien dans votre carte ? Oui — en soutien, derrière la machine.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gw-capture">
+                        <Capture Fichier="images/captures/portail-carte.png"
+                                 Alt="Le portail GisyMun : carte du territoire, couches et légende"
+                                 TexteAttente="Capture du portail à venir" />
+                    </div>
+                    <p class="gw-legende">Le portail d'une municipalité : routes, interventions et couches de gestion.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="services">
-        <h2>Nos Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">🗺️</div>
-                <h3>Cartographie Interactive</h3>
-                <p>Visualisation et analyse de données géospatiales en temps réel avec Carto⁵ MapLibre.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📊</div>
-                <h3>Analyse Spatiale</h3>
-                <p>Traitement ETL avancé, intersections spatiales, buffers, analyses temporelles 4D.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🚛</div>
-                <h3>Mode Hors-Ligne</h3>
-                <p>Solutions déconnectées pour le travail terrain avec GeoPackage et SQLite natif.</p>
-            </div>
-        </div>
-
-        <h2 class="mt-5">Systèmes de la suite</h2>
-        <p class="services-intro">Deux volets bâtis sur le même cadre, en préparation. Accès réservé.</p>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">🧩</div>
-                <h3>GisyCadre</h3>
-                <span class="badge-acces">Accès réservé</span>
-                <div class="mt-2">
-                    <a href="/Admin/systemes/cadre" class="btn-hero-secondary" style="display:inline-block;padding:6px 14px;font-size:.85rem;">Ouvrir GisyCadre →</a>
-                </div>
-                <p>Le contenant : cadre applicatif, sécurité, pilotage et administration de base.
-                   C'est le fondement sur lequel les systèmes de la suite sont construits.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">📍</div>
-                <h3>GisyGPS</h3>
-                <span class="badge-acces">Accès réservé</span>
-                <div class="mt-2">
-                    <a href="/Admin/systemes/gps" class="btn-hero-secondary" style="display:inline-block;padding:6px 14px;font-size:.85rem;">Ouvrir GisyGPS →</a>
-                </div>
-                <p>Position et localisation terrain : acquisition du signal, localisation sur le réseau
-                   routier et le territoire, diffusion de la position sur le bus.</p>
+    @* ─────────────── PREUVES ─────────────── *@
+    <section class="gw-section gw-section-gris py-4">
+        <div class="container">
+            <div class="gw-chiffres">
+                <div class="gw-chiffre"><b>30 ans</b><span>d'expertise en géomatique et en informatique</span></div>
+                <div class="gw-chiffre"><b>2 288</b><span>vérifications automatiques à chaque mise à jour</span></div>
+                <div class="gw-chiffre"><b>En service</b><span>des portails qui tournent chaque jour</span></div>
+                <div class="gw-chiffre"><b>Au Canada</b><span>vos données dans un nuage sécurisé, zéro équipement chez vous</span></div>
             </div>
         </div>
     </section>
 
-    <!-- CALL TO ACTION -->
-    <section class="cta">
-        <h2>Prêt à explorer vos données ?</h2>
-        <p>Découvrez la puissance de Carto⁵ MapLibre pour votre organisation.</p>
-        <a href="/carte" class="btn-hero-primary">🗺️ Lancer la carte</a>
+    @* ─────────────── POUR QUI ─────────────── *@
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Pour qui c'est fait</h2>
+                <p class="gw-sous-titre">Des organisations qui gèrent un territoire et n'ont pas d'équipe de géomaticiens.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-buildings"></i>
+                        <h3>Municipalités</h3>
+                        <p>Consulter, analyser, suivre, saisir, acquérir : vos rues, vos interventions, vos données au même endroit — sans embaucher un spécialiste.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-diagram-3"></i>
+                        <h3>MRC</h3>
+                        <p>Un portail par municipalité, une seule vue d'ensemble pour la MRC, chacun dans sa cabine. Quand une MRC regroupe ses municipalités, le prix se calcule en groupe.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-briefcase"></i>
+                        <h3>Organisations</h3>
+                        <p>Vous avez déjà un SIG : on ajoute une trousse complémentaire — outils terrain, analyse, poste du bureau, ingénieur, décideurs — pas un remplacement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ─────────────── CE QUE ÇA RÈGLE ─────────────── *@
+    <section class="gw-section gw-section-gris">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Ce que ça règle</h2>
+                <p class="gw-sous-titre">Quatre raisons concrètes, vérifiables dès le premier mois.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-puzzle"></i>
+                        <h3>Complémentaire</h3>
+                        <p>Se branche à côté de ce que la ville a déjà. Aucun système à débrancher : l'intégration — insertion des données, calibration, protocole de communication — se fait avec vous au départ.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-clipboard-check"></i>
+                        <h3>Conforme</h3>
+                        <p>Les rapports PAVL et PGA sont intégrés : la municipalité est conforme et conserve sa subvention.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-phone"></i>
+                        <h3>Simple</h3>
+                        <p>Ça se pilote depuis un téléphone, à la voix, sur le terrain ou au bureau. Le service automatisé répond 24 h sur 24 pour compléter, ajouter ou modifier une information.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gw-card">
+                        <i class="bi bi-tag"></i>
+                        <h3>Abordable</h3>
+                        <p>De 11 000 à 15 000 $ par année, sous le seuil de l'appel d'offres public, tout compris : le système, l'entretien, la personnalisation de vos équipes et de votre environnement, les mots de passe et les sécurités, le portail web, l'application mobile, la saisie en temps réel sur le terrain et la synchronisation dans les deux sens.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ─────────────── COMMENT ÇA MARCHE ─────────────── *@
+    <section class="gw-section">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Comment ça marche</h2>
+                <p class="gw-sous-titre">Trois étapes, et rien à payer avant d'avoir vu le résultat sur vos propres données.</p>
+            </div>
+            <div class="row g-4 gw-etapes">
+                <div class="col-md-4">
+                    <div class="gw-etape">
+                        <h3>On monte votre portail</h3>
+                        <p class="gw-sous-titre mb-0">Avec vos données existantes : limites, rues, interventions. Comptez un à deux mois à partir de la signature — préparation, évaluation des critères, insertion de vos données.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-etape">
+                        <h3>Vous essayez</h3>
+                        <p class="gw-sous-titre mb-0">De 1 à 6 mois, gratuitement, sans engagement et sans installation sur vos postes. Après trois mois, vous pouvez signer une entente d'un, deux ou trois ans — le prix suit la durée.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-etape">
+                        <h3>Vous décidez</h3>
+                        <p class="gw-sous-titre mb-0">Si le portail vous fait gagner du temps, on continue. Sinon, on l'arrête — et vos données restent les vôtres.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ─────────────── CAS D'USAGE ─────────────── *@
+    <section class="gw-section gw-section-vertdoux">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="gw-kicker">Démonstrateur</span>
+                    <h2 class="gw-titre-section">L'Île d'Orléans : six municipalités, un seul portail</h2>
+                    <p class="gw-lead">
+                        Six municipalités de l'île partagent la même réalité : un territoire rural, des routes
+                        à entretenir, des interventions à documenter et aucun géomaticien à temps plein.
+                        C'est notre territoire de démonstration — un vrai coin de Québec, monté avec des
+                        données publiques, sans mandat municipal. Un portail commun, une cabine par
+                        municipalité, et la MRC qui voit l'ensemble.
+                    </p>
+                    <a class="gw-btn gw-btn-contour mt-2" href="/references">Voir le démonstrateur</a>
+                </div>
+                <div class="col-lg-5">
+                    <div class="gw-card">
+                        <i class="bi bi-geo-alt"></i>
+                        <h3>Ce que ça change sur le terrain</h3>
+                        <p>Une intervention se note une fois, du téléphone. La carte se met à jour pour tout le monde, sans ressaisie et sans réunion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* ─────────────── CTA FINAL ─────────────── *@
+    <section class="gw-section gw-section-vert text-center">
+        <div class="container">
+            <h2>Essayer avant d'acheter.</h2>
+            <p class="gw-sous-titre mx-auto mb-4">
+                On monte votre portail avec vos données. Vous l'utilisez quelques mois. Vous décidez ensuite, librement.
+            </p>
+            <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+        </div>
     </section>
 
 </div>

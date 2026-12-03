@@ -1,83 +1,17 @@
-﻿@page "/carto5"
+@page "/carto5"
+@using Microsoft.AspNetCore.Components.Web
+@inject NavigationManager Nav
+<PageTitle>Redirection — Gisyweb</PageTitle>
 
-<PageTitle>Plateforme Carto⁵ - GisYweb</PageTitle>
-
-<div class="carto5-page">
-
-    <!-- EN-TÊTE LOGICIEL -->
-    <section class="software-hero">
-        <div class="software-hero-content">
-            <div class="badge">NOUVELLE GÉNÉRATION</div>
-            <h1>Plateforme <span>Carto⁵</span></h1>
-            <p>Le Système Intégré d'Analyse de Sécurité (SIAS) propulsé par la vitesse de MapLibre GL et la puissance de Blazor.</p>
-            <div class="software-actions">
-                <a href="/carte" class="btn-hero-primary">🚀 Lancer l'application</a>
-            </div>
-        </div>
-
-
-        <div class="software-hero-image">
-            <!-- Le cadre Or -->
-            <div class="infra-frame">
-                <img src="Images/NewInfra.png" alt="Infrastructure Carto5" class="software-mockup" />
-            </div>
-
-            <!-- Le texte explicatif -->
-            <div class="manifesto-caption">
-                <h4>Le Manifeste Architectural GIB</h4>
-                <p>
-                    Carto⁵ marque la rupture entre le "Vieux Monde" des systèmes lourds et l'indépendance spatiale totale.
-                    En court-circuitant les latences réseau grâce à un <strong>Cerveau C# local</strong> et au <strong>moteur MapLibre GL</strong>.
-                </p>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- CARACTÉRISTIQUES CLÉS -->
-    <section class="features">
-        <div class="features-header">
-            <h2>Conçu pour la performance</h2>
-            <p>Une architecture moderne pour des analyses géospatiales sans compromis.</p>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="f-icon">⚡</div>
-                <h3>Rendu Vectoriel Ultra-Rapide</h3>
-                <p>Oubliez les temps de chargement. MapLibre GL offre une fluidité exceptionnelle même avec des milliers de points.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="f-icon">🔌</div>
-                <h3>Mode 100% Déconnecté</h3>
-                <p>Grâce à SQLite et GeoPackage natif, travaillez sur le terrain sans aucune connexion internet.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="f-icon">✏️</div>
-                <h3>Édition Avancée</h3>
-                <p>Outils de dessin vectoriel (points, lignes, polygones), snapping (accrochage) et topologie intégrés.</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="f-icon">📊</div>
-                <h3>Analyses SIAS</h3>
-                <p>Tableaux de bord interactifs, filtres avancés, intersections spatiales et requêtes attributaires complexes.</p>
-            </div>
+<div class="gw-page">
+    <section class="gw-hero">
+        <div class="container">
+            <p class="gw-sous-titre">Cette page a déménagé. Redirection en cours…</p>
+            <p><a class="gw-btn gw-btn-contour" href="/gisymun">Continuer vers GisyMun</a></p>
         </div>
     </section>
-
-    <!-- SECTION TECHNIQUE -->
-    <section class="tech-stack">
-        <h2>Sous le capot</h2>
-        <div class="tech-tags">
-            <span>.NET 8 Blazor</span>
-            <span>MapLibre GL JS</span>
-            <span>SQLite / GeoPackage</span>
-            <span>ArcGIS Interop</span>
-            <span>FME / ETL</span>
-        </div>
-    </section>
-
 </div>
+
+@code {
+    protected override void OnInitialized() => Nav.NavigateTo("/gisymun", forceLoad: false);
+}

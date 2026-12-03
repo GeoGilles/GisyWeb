@@ -1,0 +1,170 @@
+@page "/integration"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Intégration — Gisyweb</PageTitle>
+
+@* Contenu : page-integration v2 + section « synchronisation et retour vers vos systèmes »
+   (textes/integration-synchronisation.md, GisyMarket 29/11) + schéma des flux
+   (wwwroot/images/schema-flux-integration.svg). *@
+
+<div class="gw-page">
+
+    <section class="gw-hero gw-hero-vert">
+        <div class="container">
+            <span class="gw-kicker">Intégration</span>
+            <h1>On ne remplace rien.</h1>
+            <p class="gw-sous-titre mt-3">
+                GisyMun est une trousse complémentaire. Il se branche à côté de ce que vous avez déjà —
+                pas à la place. Vous gardez vos outils, vos données, vos façons de faire.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="gw-card">
+                        <i class="bi bi-database"></i>
+                        <h3>Vos données existantes</h3>
+                        <p>On part de ce que vous avez : limites, rues, interventions, fichiers Excel, données d'un SIG existant. On les intègre au portail.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-gris pt-0">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Les flux, en un coup d'œil</h2>
+            </div>
+            <div class="gw-card text-center">
+                <img src="images/schema-flux-integration.svg"
+                     alt="Schéma des flux : terrain et portail en aller-retour, portail vers vos systèmes sur analyse, vos systèmes vers le portail à l'intégration"
+                     style="max-width:100%;height:auto;" />
+                <p class="gw-legende mt-3 mb-0">
+                    <strong>Le portail consolide pour votre métier ; il ne recopie pas votre SIG.</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-sliders2"></i>
+                        <h3>Le branchement</h3>
+                        <p>L'intégration se fait avec vous au départ : insertion des données, calibration, protocole de communication.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-file-earmark-code"></i>
+                        <h3>Formats lus aujourd'hui</h3>
+                        <p>
+                            Le portail lit directement le <strong>GeoPackage (.gpkg)</strong>, le
+                            <strong>SQLite</strong> et les <strong>tuiles MBTiles</strong>.
+                            Les autres formats — CSV, Shapefile, connexion directe à une base — s'évaluent
+                            au cas par cas, sur analyse de vos données.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-people"></i>
+                        <h3>Ce que ça demande de vous</h3>
+                        <p>Un minimum de données de départ, un référent côté municipalité, et un peu de temps pour la calibration. Le reste, on s'en occupe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section gw-section-vertdoux">
+        <div class="container">
+            <div class="gw-entete-section">
+                <h2 class="gw-titre-section">Synchronisation et retour vers vos systèmes</h2>
+                <p class="gw-sous-titre">
+                    Trois mouvements différents. Il vaut mieux les nommer que les confondre.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="gw-card">
+                        <i class="bi bi-diagram-2"></i>
+                        <h3>Ce que le portail fait avec vos données</h3>
+                        <p>
+                            Le portail consolide et optimise vos données pour votre métier. Il ne vise pas à
+                            les retourner dans votre système d'origine : c'est un outil de travail, pas un
+                            miroir de votre SIG existant. Il réorganise l'information pour qu'elle serve vos
+                            besoins — pas pour recopier ce que vous avez déjà.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gw-card">
+                        <i class="bi bi-phone"></i>
+                        <h3>Le terrain, lui, est bidirectionnel</h3>
+                        <p>
+                            Une équipe modifie une intervention sur le terrain. La donnée est stockée,
+                            éditée, modifiée, puis synchronisée au portail. C'est le geste métier : une
+                            intervention notée une fois, retrouvée sur la carte et dans l'historique.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="gw-card">
+                        <i class="bi bi-arrow-left-right"></i>
+                        <h3>Le retour vers vos serveurs : possible, sur analyse</h3>
+                        <p>
+                            Remonter les données vers vos propres serveurs (votre SIG, votre base de données)
+                            est <strong>possible</strong>, mais ce n'est pas automatique. Ça demande une
+                            analyse de vos besoins et de vos méthodes, une entente entre les deux parties, et
+                            des étapes pour remonter les données sur vos serveurs. C'est un
+                            <strong>module complémentaire</strong>, pas une fonctionnalité de base.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gw-card mt-4">
+                <h3>En résumé</h3>
+                <ul class="gw-liste">
+                    <li><strong>Automatique</strong> : le terrain ↔ le portail (saisie, synchronisation).</li>
+                    <li><strong>Sur analyse</strong> : le portail → vos serveurs (retour vers votre SIG, votre base).</li>
+                    <li><strong>Pas le but</strong> : recopier votre système existant à l'identique.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="gw-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-clock-history"></i>
+                        <h3>Délai</h3>
+                        <p>Un à deux mois à partir de la signature, selon le volume et la qualité des données.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="gw-card">
+                        <i class="bi bi-diagram-3"></i>
+                        <h3>SIG existant</h3>
+                        <p>Si vous avez déjà ArcGIS, JMap ou un autre SIG, on ajoute les couches métier et les rapports. On ne remplace pas votre système.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a class="gw-btn gw-btn-or" href="/demo">Demander une démonstration</a>
+                <a class="gw-btn gw-btn-contour" href="/faq">Voir les questions fréquentes</a>
+            </div>
+        </div>
+    </section>
+
+</div>

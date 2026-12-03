@@ -1,0 +1,79 @@
+@page "/references"
+@using Microsoft.AspNetCore.Components.Web
+<PageTitle>Démonstrateur — Gisyweb</PageTitle>
+
+<div class="gw-page">
+
+    <section class="gw-hero">
+        <div class="container">
+            <span class="gw-kicker">Démonstrateur</span>
+            <h1>Un vrai territoire québécois, en démonstration.</h1>
+            <p class="gw-sous-titre mt-3">
+                L'Île d'Orléans nous sert de terrain de démonstration : un coin de Québec réel, monté
+                avec des données publiques, pour montrer ce que le portail fait. Aucune entente
+                municipale n'est en cause — c'est une démonstration, et on l'assume.
+            </p>
+        </div>
+    </section>
+
+    <section class="gw-section pt-0">
+        <div class="container">
+
+            <div class="row align-items-center g-5 mb-5">
+                <div class="col-lg-6">
+                    <div class="gw-capture">
+                        <Capture Fichier="images/captures/ile-orleans.png" Alt="Le portail commun de l'Île d'Orléans" />
+                    </div>
+                    <p class="gw-legende">Le démonstrateur : six municipalités, une carte.</p>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="gw-titre-section">Île d'Orléans — notre démonstrateur</h2>
+                    <p class="gw-lead">
+                        Six municipalités rurales, un seul territoire insulaire, une seule équipe de
+                        travaux publics pour l'essentiel : le décor parfait pour montrer le portail.
+                        On y a monté une carte commune, une cabine par municipalité, et la vue d'ensemble
+                        pour la MRC — sans mandat des municipalités, avec des données publiques.
+                    </p>
+                    <ul class="gw-prix" style="border:none;padding:0;">
+                        <li>Un portail, six cabines cloisonnées</li>
+                        <li>Interventions documentées sur le terrain</li>
+                        <li>Rapports produits à partir des mêmes données</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-geo"></i>
+                        <h3>Territoire</h3>
+                        <p>Limites, lots, cours d'eau et zonage : la base commune à toutes les équipes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-cone-striped"></i>
+                        <h3>Travaux</h3>
+                        <p>Chantiers, entraves et signalisation temporaire, visibles par tous au même moment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gw-card">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                        <h3>Rapports</h3>
+                        <p>Les documents attendus par les programmes d'aide, sans recomptage manuel.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gw-card mt-5 text-center">
+                <i class="bi bi-plus-square-dotted"></i>
+                <h3>D'autres cas s'ajoutent</h3>
+                <p>Cette page s'enrichit à mesure que les mandats se publient. Si vous voulez voir un cas précis, demandez-le.</p>
+                <a class="gw-btn gw-btn-or mt-2" href="/demo">Demander une démonstration</a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
