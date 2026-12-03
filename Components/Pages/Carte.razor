@@ -1,13 +1,60 @@
-﻿@page "/carte"
+@page "/carte"
+@using Microsoft.AspNetCore.Components.Web
+@inject AdresseCarte Adresse
+
+@* Le canevas : la bannière du site reste seule en haut, la carte occupe tout le reste.
+   L'entête du portail (.piv-entete, 95 px) est masqué par un décalage négatif : le visiteur
+   arrive directement sur la barre grise (ACCUEIL > GisyPortail + onglets).
+   Le paramètre « integre=1 » est transmis au portail : le jour où il masque lui-même son
+   entête, il suffira de mettre --cv-decalage à 0. *@
+
+<PageTitle>Carte — Gisyweb</PageTitle>
 
 <style>
-    /* Cacher le footer du site sur cette page */
-    ::deep .gw-footer {
-        display: none !important;
+    /* Pas de pied de page sous une carte plein écran. */
+    ::deep .gw-footer { display: none !important; }
+
+    .cv-zone {
+        position: relative;
+        width: 100%;
+        height: calc(100vh - 59px);
+        overflow: hidden;
+        background: #0B2E22;
+        --cv-decalage: 95px; /* hauteur de l'entête du portail, à remettre à 0 s'il la masque lui-même */
+    }
+
+    .cv-zone iframe {
+        position: absolute;
+        top: calc(-1 * var(--cv-decalage));
+        left: 0;
+        width: 100%;
+        height: calc(100% + var(--cv-decalage));
+        border: none;
     }
 </style>
 
-<!-- J'ai retiré le margin-top:-10px -->
-<iframe src="https://www.app.gisywebML.com/"
-        style="position:fixed; top:64px; left:0; width:100%; height:calc(100vh - 64px); border:none;">
-</iframe>
+<div class="cv-zone">
+    <iframe src="@UrlCarte" title="Carte du territoire" allow="geolocation; fullscreen"></iframe>
+</div>
+
+@code {
+    /// <summary>Territoire demandé par le menu, ex. « ile-orleans ». Vide = carte par défaut.</summary>
+    [SupplyParameterFromQuery(Name = "territoire")]
+    public string? Territoire { get; set; }
+
+    private string UrlCarte
+    {
+        get
+        {
+            var parametres = new List<string> { "integre=1" };
+
+            if (!string.IsNullOrWhiteSpace(Territoire))
+            {
+                parametres.Add($"territoire={Uri.EscapeDataString(Territoire!)}");
+            }
+
+            var separateur = Adresse.Url.Contains('?') ? "&" : "?";
+            return $"{Adresse.Url}{separateur}{string.Join("&", parametres)}";
+        }
+    }
+}
