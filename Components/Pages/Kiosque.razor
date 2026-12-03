@@ -1,0 +1,161 @@
+@page "/kiosque"
+@using Microsoft.AspNetCore.Components.Web
+@implements IDisposable
+@inject IWebHostEnvironment Env
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<PageTitle>GisyMun — démonstration</PageTitle>
+
+@* Démo kiosque : 9 scènes de 8 s en boucle (72 s). Plein écran, fond vert, accents or.
+   Les captures se déposent dans wwwroot/images/captures/ ; tant qu'elles manquent,
+   la zone affiche « Capture à venir ». *@
+
+<script src="js/kiosque.js"></script>
+
+<div class="kio" tabindex="0" @onkeydown="SurTouche">
+
+    <div class="kio-scene" @key="_index">
+        <div class="kio-texte">
+            <span class="kio-kicker">@Courante.Kicker</span>
+            <h1 class="kio-titre">@Courante.Titre</h1>
+            <p class="kio-sous-titre">@Courante.SousTitre</p>
+            @if (Courante.Bouton)
+            {
+                <a class="kio-btn" href="/demo">Demander une démo</a>
+            }
+        </div>
+
+        <div class="kio-capture">
+            @if (CaptureExiste)
+            {
+                <img src="images/captures/@Courante.Image" alt="@Courante.Titre" />
+            }
+            else
+            {
+                <div class="kio-attente">
+                    <span>Capture à venir</span>
+                    <small>@Courante.Image</small>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="kio-barre">
+        <div class="kio-progression" style="width:@Progression%"></div>
+    </div>
+
+    <div class="kio-commandes">
+        <div class="kio-points">
+            @for (var i = 0; i < Scenes.Length; i++)
+            {
+                var cible = i;
+                <button class="kio-point @(i == _index ? "actif" : "")"
+                        title="Scène @(i + 1)"
+                        @onclick="() => AllerA(cible)"></button>
+            }
+        </div>
+
+        <div class="kio-boutons">
+            <button class="kio-mini" @onclick="BasculerPause">
+                @(_pause ? "▶ Reprendre" : "⏸ Pause")
+            </button>
+            <button class="kio-mini" @onclick="PleinEcran">⛶ Plein écran</button>
+            <a class="kio-mini" href="/">Quitter</a>
+            <span class="kio-compteur">@(_index + 1) / @Scenes.Length · @(8 - _seconde) s</span>
+        </div>
+    </div>
+</div>
+
+@code {
+    private sealed record Scene(string Kicker, string Titre, string SousTitre, string Image, bool Bouton = false);
+
+    private static readonly Scene[] Scenes =
+    {
+        new("GisyMun",
+            "Gérez votre territoire. Un géomaticien en soutien.",
+            "La carte vivante de votre municipalité : vos routes, vos interventions et vos données, au même endroit — du bureau comme du terrain.",
+            "portail-carte.png"),
+        new("Le territoire",
+            "Vos limites, vos routes, vos couches.",
+            "Limites municipales, réseau routier, milieux humides, boisés — une carte commune, une cabine par municipalité.",
+            "gismun-carte.png"),
+        new("Le terrain",
+            "Une intervention se note une fois.",
+            "Du téléphone, sur place. Elle se retrouve sur la carte, dans l'historique, et dans le tableau de bord — sans ressaisie.",
+            "gismun-interventions.png"),
+        new("La MRC",
+            "La MRC voit l'ensemble. Chacun dans sa cabine.",
+            "Six municipalités, un seul portail. La vue d'ensemble sans mélanger les données de chaque ville.",
+            "gismun-tableau.png"),
+        new("La conformité",
+            "Les rapports PAVL et PGA, sans recomptage.",
+            "Produits à partir des mêmes données. La municipalité reste conforme et conserve sa subvention.",
+            "rapport-pavl.png"),
+        new("Le suivi",
+            "Vos camions sur le terrain, en temps réel.",
+            "Chaque camion est sur la carte, avec son statut. Vous savez où ils sont, sans appeler.",
+            "suivi-camions.png"),
+        new("Sur le terrain",
+            "La tablette dans les mains de l'équipe.",
+            "Une intervention se note sur place, avec photo et position. Elle remonte au portail.",
+            "terrain-tablette.png"),
+        new("Les feuilles d'inspection",
+            "Sept feuilles, un seul clic.",
+            "On clique le terrain ; le système trouve la route, le tronçon et le kilométrage. La fiche se remplit.",
+            "feuilles-inspection.png"),
+        new("Essayer",
+            "On le monte avec vos données.",
+            "Essai de 1 à 6 mois, sans engagement. Vous décidez après l'avoir utilisé.",
+            "",
+            true)
+    };
+
+    private int _index;
+    private int _seconde;
+    private bool _pause;
+    private Timer? _minuteur;
+
+    private Scene Courante => Scenes[_index];
+    private int Progression => (int)Math.Round(_seconde * 100.0 / 8.0);
+
+    private bool CaptureExiste =>
+        !string.IsNullOrEmpty(Courante.Image) &&
+        File.Exists(Path.Combine(Env.WebRootPath, "images", "captures", Courante.Image));
+
+    protected override void OnInitialized()
+    {
+        _minuteur = new Timer(_ => InvokeAsync(Tic), null, 1000, 1000);
+    }
+
+    private void Tic()
+    {
+        if (_pause) return;
+        _seconde++;
+        if (_seconde >= 8)
+        {
+            _seconde = 0;
+            _index = (_index + 1) % Scenes.Length;
+        }
+        StateHasChanged();
+    }
+
+    private void AllerA(int i)
+    {
+        _index = i;
+        _seconde = 0;
+    }
+
+    private void BasculerPause() => _pause = !_pause;
+
+    private async Task PleinEcran() => await JS.InvokeVoidAsync("kiosquePleinEcran");
+
+    private void SurTouche(KeyboardEventArgs e)
+    {
+        if (e.Key == " ") _pause = !_pause;
+        else if (e.Key == "ArrowRight") AllerA((_index + 1) % Scenes.Length);
+        else if (e.Key == "ArrowLeft") AllerA((_index - 1 + Scenes.Length) % Scenes.Length);
+    }
+
+    public void Dispose() => _minuteur?.Dispose();
+}

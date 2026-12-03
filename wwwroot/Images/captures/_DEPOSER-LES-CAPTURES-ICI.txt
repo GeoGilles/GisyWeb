@@ -1,0 +1,10 @@
+Déposer ici les captures du kiosque :
+
+  portail-carte.png
+gismun-carte.png
+gismun-interventions.png
+gismun-tableau.png
+rapport-pavl.png
+
+Format conseillé : 1600x1000 environ, PNG.
+Tant qu une capture manque, la scene affiche « Capture a venir ».

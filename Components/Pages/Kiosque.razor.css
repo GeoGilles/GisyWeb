@@ -1,0 +1,177 @@
+/* Démo kiosque — plein écran, vert #0F3D2E, accents or #E0A800 */
+
+.kio {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 20% 15%, #14523c 0%, #0F3D2E 45%, #0a2b20 100%);
+    color: #f4f1e8;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    overflow: hidden;
+    outline: none;
+}
+
+.kio-scene {
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding: 6vh 6vw 2vh;
+    animation: kioFondu .8s ease both;
+}
+
+@keyframes kioFondu {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.kio-texte { max-width: 620px; }
+
+.kio-kicker {
+    display: inline-block;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: clamp(12px, 1.1vw, 15px);
+    font-weight: 700;
+    color: #E0A800;
+    border-bottom: 2px solid #E0A800;
+    padding-bottom: 6px;
+    margin-bottom: 26px;
+}
+
+.kio-titre {
+    font-size: clamp(24px, 3.6vw, 56px);
+    line-height: 1.1;
+    font-weight: 800;
+    margin: 0 0 22px;
+    color: #ffffff;
+}
+
+.kio-sous-titre {
+    font-size: clamp(16px, 1.55vw, 23px);
+    line-height: 1.5;
+    color: #cfe3d8;
+    margin: 0 0 34px;
+}
+
+.kio-btn {
+    display: inline-block;
+    background: #E0A800;
+    color: #14251d;
+    font-weight: 800;
+    font-size: clamp(15px, 1.2vw, 19px);
+    padding: 16px 34px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.kio-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px #E0A80066; color: #14251d; }
+
+.kio-capture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.kio-capture img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px #00000066, 0 0 0 1px #ffffff22;
+    animation: kioMonte 1s ease both;
+}
+
+@keyframes kioMonte {
+    from { opacity: 0; transform: scale(.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.kio-attente {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 2px dashed #ffffff33;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #a9c6b8;
+    font-size: 18px;
+    letter-spacing: .04em;
+}
+
+.kio-attente small { font-size: 12.5px; color: #7f9a8d; }
+
+.kio-barre {
+    height: 4px;
+    background: #ffffff1a;
+}
+
+.kio-progression {
+    height: 100%;
+    background: linear-gradient(90deg, #E0A800, #f6d97a);
+    transition: width 1s linear;
+}
+
+.kio-commandes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 6vw 22px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.kio-points { display: flex; gap: 10px; }
+
+.kio-point {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 1px solid #ffffff55;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+.kio-point.actif { background: #E0A800; border-color: #E0A800; }
+
+.kio-boutons { display: flex; gap: 10px; align-items: center; }
+
+.kio-mini {
+    background: #ffffff14;
+    border: 1px solid #ffffff33;
+    color: #e9f2ec;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.kio-mini:hover { background: #ffffff26; color: #fff; }
+
+.kio-compteur {
+    font-size: 12.5px;
+    color: #ffffff88;
+    letter-spacing: .08em;
+    margin-left: 8px;
+}
+
+@media (max-width: 900px) {
+    .kio-scene {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 5vh 6vw 1vh;
+        align-content: center;
+    }
+    .kio-capture img { max-height: 34vh; }
+}
