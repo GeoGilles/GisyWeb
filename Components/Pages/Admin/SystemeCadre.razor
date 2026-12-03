@@ -1,0 +1,83 @@
+@page "/Admin/systemes/cadre"
+@layout AdminLayout
+@inject IConfiguration Configuration
+@using GisyWeb.Services
+
+<PageTitle>GisyCadre — GisYweb</PageTitle>
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom bg-white p-4 shadow-sm rounded">
+        <div>
+            <h4 class="text-primary mb-0 fw-bold"><i class="bi bi-window-stack me-2"></i>GisyCadre</h4>
+            <div class="text-muted small mt-1">
+                Le contenant : cadre applicatif, sécurité, pilotage et administration de base.
+                C'est le fondement sur lequel les systèmes de la suite sont construits.
+            </div>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-sm btn-outline-primary fw-bold" href="@Adresse" target="_blank" rel="noopener">
+                Ouvrir dans un onglet <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="small text-muted">
+                Adresse : <code>@Adresse</code> — clé <code>Gisy:Systemes:Cadre</code>
+            </span>
+            @if (_etat is null)
+            {
+                <span class="badge bg-secondary">Vérification…</span>
+            }
+            else if (_etat.Joignable)
+            {
+                <span class="badge bg-success">Joignable — HTTP @_etat.Code</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Ne répond pas</span>
+            }
+        </div>
+
+        <div class="card-body p-2">
+            @if (_etat is null || _etat.Joignable)
+            {
+                <iframe src="@Adresse" title="GisyCadre" class="cadre-systeme" loading="lazy"></iframe>
+            }
+            else
+            {
+                <div class="alerte-systeme">
+                    <p><strong>GisyCadre n'est pas démarré sur ce poste.</strong></p>
+                    <p class="detail">@_etat.Detail</p>
+                    <p class="petit mb-2">
+                        Ce n'est pas une panne du portail : le cadre est une application séparée.
+                        Tant qu'il ne tourne pas, l'écran reste vide ici — le bouton
+                        « Ouvrir dans un onglet » fonctionnera dès qu'il sera lancé.
+                    </p>
+                    <ul class="petit">
+                        <li>Démarrer GisyCadre sur le port <strong>5183</strong> (profil HTTP).</li>
+                        <li>Si Visual Studio démarre le profil HTTPS, l'application écoute plutôt sur
+                            <code>https://localhost:7181</code> — lancer le profil HTTP, ou ajuster
+                            <code>Gisy:Systemes:Cadre</code> dans <code>appsettings.json</code>.</li>
+                        <li>Portail et système doivent être dans le même schéma : un portail HTTPS
+                            n'affiche pas une iframe HTTP (contenu mixte bloqué).</li>
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private string Adresse => Configuration["Gisy:Systemes:Cadre"] ?? "http://localhost:5183";
+
+    private EtatSysteme? _etat;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _etat = await SondeSysteme.TesterAsync(Adresse);
+    }
+}

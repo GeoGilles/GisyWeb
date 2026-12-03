@@ -1,0 +1,215 @@
+@page "/admin/panneau"
+@layout AdminLayout
+@inject PanneauService Liens
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<PageTitle>Panneau de navigation — GisYweb</PageTitle>
+
+<link rel="stylesheet" href="css/panneau.css?v=20261129b" />
+
+<div class="gwp-page">
+    <div class="gwp-entete">
+        <h1>🧭 Panneau de navigation</h1>
+        <button class="gwp-btn-mode" @onclick="BasculerEdition">@(enEdition ? "✅ Terminer l'édition" : "✏️ Éditer les liens")</button>
+    </div>
+    <p class="gwp-note">Glissez les boutons pour les réordonner — l'ordre est <strong>enregistré sur le serveur</strong> et vous suit sur toutes vos machines.
+       « ✕ Fermer tout » ne peut pas refermer les sites protégés (politique COOP de Chrome) : ceux-là restent ouverts, c'est le navigateur qui l'interdit.</p>
+
+    @foreach (var volet in Volets)
+    {
+        var ouvert = voletsOuverts.GetValueOrDefault(volet.Cle, true);
+        <div class="gwp-volet @ClasseVolet(volet.Cle)">
+            <button class="gwp-volet-tete" @onclick="() => BasculerVolet(volet.Cle)">
+                <span>@volet.Titre</span>
+                <span class="gwp-chevron">@(ouvert ? "▼ ouvert" : "► fermé")</span>
+            </button>
+            @if (ouvert)
+            {
+                @foreach (var rangee in volet.Rangees)
+                {
+                    var liens = tous.Where(l => l.Rangee == rangee).OrderBy(l => l.Ordre).ToList();
+                    <section class="gwp-section @ClasseDe(rangee, volet.Cle)">
+                        <div class="gwp-section-tete">
+                            <h2>@rangee</h2>
+                            <span>
+                                <button class="gwp-mini" @onclick="() => OuvrirTout(rangee)">▶️ Ouvrir tout</button>
+                                <button class="gwp-mini" @onclick="() => FermerTout(rangee)">✕ Fermer tout</button>
+                            </span>
+                        </div>
+                        <div class="gwp-grille" data-rangee="@rangee">
+                            @foreach (var l in liens)
+                            {
+                                <a class="gwp-btn" data-id="@l.Id" href="@l.Url" target="_blank" rel="noopener">
+                                    @l.Libelle
+                                    <small>@l.SousTitre</small>
+                                    @if (enEdition)
+                                    {
+                                        <span class="gwp-outils">
+                                            <button @onclick="() => Editer(l)" @onclick:preventDefault @onclick:stopPropagation>✏️</button>
+                                            <button style="color:#e74c3c" @onclick="() => Supprimer(l.Id)" @onclick:preventDefault @onclick:stopPropagation>🗑</button>
+                                        </span>
+                                    }
+                                </a>
+                            }
+                            @if (enEdition)
+                            {
+                                <button class="gwp-btn gwp-ajout" @onclick="() => Ajouter(rangee)">＋ Ajouter un lien</button>
+                            }
+                        </div>
+                    </section>
+                }
+            }
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(message))
+    {
+        <div class="gwp-message">@message</div>
+    }
+</div>
+
+@if (lienEdite != null)
+{
+    <div class="gwp-overlay" @onclick="FermerEditeur">
+        <div class="gwp-modal" @onclick:stopPropagation="true">
+            <h3>@(lienEdite.Id == 0 ? "Nouveau lien" : "Modifier le lien")</h3>
+            <label>Libellé <input @bind="lienEdite.Libelle" /></label>
+            <label>Sous-titre <input @bind="lienEdite.SousTitre" /></label>
+            <label>URL <input @bind="lienEdite.Url" /></label>
+            <label>Rangée
+                <select @bind="lienEdite.Rangee">
+                    @foreach (var r in PanneauService.Rangees) { <option value="@r">@r</option> }
+                </select>
+            </label>
+            <label>Position (1 = premier) <input type="number" min="1" @bind="position" /></label>
+            <div class="gwp-modal-boutons">
+                <button class="gwp-mini" @onclick="Sauver">💾 Enregistrer</button>
+                <button class="gwp-mini" @onclick="FermerEditeur">Annuler</button>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<PanneauService.Lien> tous = new();
+
+    private sealed record Volet(string Cle, string Titre, string[] Rangees);
+    private static readonly Volet[] Volets =
+    {
+        new("MTQ", "🏛️ MINISTÈRE (MTQ)", new[] { PanneauService.Rangees[0], PanneauService.Rangees[2], PanneauService.Rangees[6] }),
+        new("GISYWEB", "🏢 GISYWEB — personnel (municipalités et projets à venir)",
+            new[] { PanneauService.Rangees[1], PanneauService.Rangees[3], PanneauService.Rangees[4], PanneauService.Rangees[5], PanneauService.Rangees[6] }),
+        new("TEST", "🧪 MES ENVIRONNEMENTS DE TEST — développement et tablette",
+            new[] { PanneauService.Rangees[7], PanneauService.Rangees[8] }),
+    };
+    private readonly Dictionary<string, bool> voletsOuverts = new();
+    private bool etatVoletsLu;
+    private bool enEdition;
+    private PanneauService.Lien? lienEdite;
+    private string message = "";
+    private int position = 1;
+    private DotNetObjectReference<Panneau>? selfRef;
+    
+    protected override void OnInitialized() => tous = Liens.GetAll();
+
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first && !etatVoletsLu)
+        {
+            etatVoletsLu = true;
+            foreach (var v in Volets)
+            {
+                var m = await JS.InvokeAsync<string?>("localStorage.getItem", "gwp_volet_" + v.Cle);
+                voletsOuverts[v.Cle] = m != "ferme";
+            }
+            StateHasChanged();
+            return;
+        }
+        // après chaque rendu : le DOM a pu être reconstruit, on recâble (idempotent côté JS)
+        selfRef ??= DotNetObjectReference.Create(this);
+        await JS.InvokeVoidAsync("gwPanneau.activerDrag", selfRef);
+    }
+
+    private async Task BasculerVolet(string cle)
+    {
+        voletsOuverts[cle] = !voletsOuverts.GetValueOrDefault(cle, true);
+        await JS.InvokeVoidAsync("localStorage.setItem", "gwp_volet_" + cle, voletsOuverts[cle] ? "ouvert" : "ferme");
+    }
+
+    [JSInvokable]
+    public void SauverOrdre(string rangee, long[] ids)
+    {
+        Liens.SaveOrder(rangee, ids);
+        tous = Liens.GetAll();
+        message = "Ordre enregistré ✔";
+        InvokeAsync(StateHasChanged);
+    }
+
+    private async Task OuvrirTout(string rangee)
+    {
+        var urls = tous.Where(l => l.Rangee == rangee).OrderBy(l => l.Ordre).Select(l => l.Url).ToArray();
+        await JS.InvokeVoidAsync("gwPanneau.ouvrirTout", rangee, urls);
+        message = "Si rien ne s'ouvre : Chrome bloque les pop-ups — « Toujours autoriser » dans la barre d'adresse.";
+    }
+
+    private async Task FermerTout(string rangee)
+    {
+        var r = await JS.InvokeAsync<System.Text.Json.JsonElement>("gwPanneau.fermerTout", rangee);
+        int fermees = r.GetProperty("fermees").GetInt32(), refusees = r.GetProperty("refusees").GetInt32();
+        message = refusees > 0
+            ? $"{fermees} fermée(s) — {refusees} refusée(s) par le navigateur (sites à politique COOP, limite de Chrome)."
+            : $"{fermees} fenêtre(s) fermée(s).";
+    }
+
+    private void BasculerEdition() => enEdition = !enEdition;
+    private void Ajouter(string rangee)
+    {
+        lienEdite = new PanneauService.Lien { Rangee = rangee };
+        var max = tous.Where(l => l.Rangee == rangee).Select(l => l.Ordre).DefaultIfEmpty(-1).Max();
+        position = max + 2; // 1-based : à la fin de la rangée
+    }
+    private void Editer(PanneauService.Lien l)
+    {
+        lienEdite = new PanneauService.Lien
+            { Id = l.Id, Rangee = l.Rangee, Libelle = l.Libelle, SousTitre = l.SousTitre, Url = l.Url };
+        position = l.Ordre + 1;
+    }
+    private void FermerEditeur() => lienEdite = null;
+
+    private void Sauver()
+    {
+        if (lienEdite == null || string.IsNullOrWhiteSpace(lienEdite.Libelle) || string.IsNullOrWhiteSpace(lienEdite.Url)) return;
+        Liens.Save(lienEdite, Math.Max(0, position - 1));
+        lienEdite = null;
+        tous = Liens.GetAll();
+       
+    }
+
+    private async Task Supprimer(long id)
+    {
+        var ok = await JS.InvokeAsync<bool>("confirm", "Voulez-vous vraiment supprimer ce lien ?");
+        if (!ok) return;
+        Liens.Delete(id);
+        tous = Liens.GetAll();
+    }
+
+    // Bandes : BLEU = volet ministère, VERT = volet personnel.
+    // La couleur suit le VOLET, pas le libellé : une même rangée peut apparaître dans les deux.
+    private static string ClasseDe(string r, string cleVolet) =>
+        cleVolet switch
+        {
+            "MTQ" => "gwp-bande-mtq",
+            "TEST" => "gwp-bande-test",
+            _ => "gwp-bande-perso"
+        };
+
+    private static string ClasseVolet(string cleVolet) =>
+        cleVolet switch
+        {
+            "MTQ" => "gwp-volet-mtq",
+            "TEST" => "gwp-volet-test",
+            _ => "gwp-volet-perso"
+        };
+
+    public ValueTask DisposeAsync() { selfRef?.Dispose(); return ValueTask.CompletedTask; }
+}

@@ -1,48 +1,191 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@inject AccesAdmin Acces
+@inject IJSRuntime JS
+
+@* Coquille d'administration alignée sur l'organisation de SDM_framework :
+   entête avec marque et contexte, panneau latéral repliable groupé par domaine,
+   fil d'Ariane, contenu, pied de panneau. *@
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-<div class="admin-layout">
-    <aside class="admin-sidebar">
-        <div class="admin-brand">
-            <span class="icon">⚙️</span>
-            <span>GisYweb Admin</span>
+
+@* Barre du site : l'administration garde l'entête de l'accueil, pour ne pas perdre le sens du web.
+   On entre et on sort par ici — jamais par « précédent ». *@
+<EnteteSite />
+
+<div class="adm-cadre @(_panneauReplie ? "adm-replie" : "")">
+
+    <aside class="adm-panneau">
+        <div class="adm-marque">
+            @* Le burger occupe la place du logo, tout à gauche : il ouvre et ferme le volet. *@
+            <button type="button" class="adm-basculer" @onclick="BasculerPanneau"
+                    title="@(_panneauReplie ? "Afficher le panneau" : "Masquer le panneau")">☰</button>
+            <span class="adm-marque-texte">Administration</span>
         </div>
 
-        <nav class="admin-nav">
-            <div class="nav-section">GÉNÉRAL</div>
-            <NavLink href="/Admin" class="nav-item"><i class="bi bi-speedometer2 me-2"></i> Tableau de bord</NavLink>
-            <NavLink href="/Admin/GestionUtilisateurs" class="nav-item"><i class="bi bi-people me-2"></i> Utilisateurs</NavLink>
-            <NavLink href="/Admin/clients" class="nav-item"><i class="bi bi-diagram-3 me-2"></i> Clients / Systèmes</NavLink>
-            <NavLink href="/Admin/projects" class="nav-item"><i class="bi bi-folder2-open me-2"></i> Projets</NavLink>
-            <NavLink href="/Admin/profiles" class="nav-item"><i class="bi bi-sliders2 me-2"></i> Profils BD</NavLink>
-
-            <div class="nav-section mt-3">GESTION DES ACCÈS (PONTS)</div>
-            <NavLink href="/Admin/access/client" class="nav-item"><i class="bi bi-link-45deg me-2"></i> Accès Clients</NavLink>
-            <NavLink href="/Admin/access/system" class="nav-item"><i class="bi bi-hdd-network me-2"></i> Accès Systèmes</NavLink>
-            <NavLink href="/Admin/access/project" class="nav-item"><i class="bi bi-geo-alt me-2"></i> Accès Projets</NavLink>
+        <nav class="adm-nav">
+            @foreach (var groupe in Groupes)
+            {
+                <div class="adm-groupe">@groupe.Titre</div>
+                @foreach (var lien in groupe.Liens)
+                {
+                    <a href="@lien.Url" class="adm-lien @(EstActif(lien) ? "active" : "")">
+                        <i class="bi @lien.Icone"></i>
+                        <span class="adm-lien-texte">@lien.Texte</span>
+                    </a>
+                }
+            }
         </nav>
 
-        <!-- Dans AdminLayout.razor -->
-<div class="admin-sidebar-footer">
-    <!-- Le target="_top" force le navigateur à sortir de l'iframe -->
-    <a href="/" target="_top" class="btn-return-site">
-        <i class="bi bi-arrow-left-circle me-1"></i> Quitter l'administration
-    </a>
-</div>
+        <div class="adm-panneau-pied">
+            <button type="button" class="adm-retour" @onclick="QuitterAdministration"
+                    title="Quitter et verrouiller l'administration">
+                <i class="bi bi-box-arrow-right"></i>
+                <span class="adm-lien-texte">Quitter l'administration</span>
+            </button>
+        </div>
     </aside>
 
-    <main class="admin-main">
-        <header class="admin-topbar">
-            <div class="topbar-title">Administration Système</div>
-            <div class="topbar-user">
-                <span class="user-status online"></span>
-                <span>Gilles Lavoie (Admin)</span>
-                <button class="btn-logout">Déconnexion</button>
+    <main class="adm-principal">
+        <header class="adm-entete">
+            <div class="adm-entete-gauche">
+                <span class="adm-titre">Administration</span>
+                <nav class="adm-fil" aria-label="Fil d'Ariane">
+                    <a href="/Admin">Accueil</a>
+                    @foreach (var etape in Fil)
+                    {
+                        <span class="adm-fil-sep">›</span>
+                        <span class="adm-fil-etape">@etape</span>
+                    }
+                </nav>
+            </div>
+            <div class="adm-entete-droite">
+                <span class="adm-pastille-utilisateur">
+                    <span class="adm-point"></span> Administrateur
+                </span>
+                <a href="/Admin/deconnexion" class="adm-deconnexion">
+                    <i class="bi bi-box-arrow-right"></i> Quitter
+                </a>
             </div>
         </header>
 
-        <div class="admin-content">
+        <div class="adm-contenu">
             @Body
         </div>
     </main>
 </div>
+
+@code {
+    private sealed record Lien(string Texte, string Url, string Icone, bool Exact = false);
+    private sealed record Groupe(string Titre, Lien[] Liens);
+
+    private bool _panneauReplie;
+
+    private void BasculerPanneau() => _panneauReplie = !_panneauReplie;
+
+    /// <summary>Quitter = se déconnecter pour de vrai : cookie serveur fermé, cadenas reverrouillé.</summary>
+    private async Task QuitterAdministration()
+    {
+        Acces.Verrouiller();
+
+        try
+        {
+            await JS.InvokeVoidAsync("sessionStorage.removeItem", "gw_admin");
+        }
+        catch { /* JS indisponible : le cookie reste la vraie porte */ }
+
+        // Passage par la porte serveur : elle efface le cookie, puis nous ramène à l'accueil.
+        Navigation.NavigateTo("/Admin/deconnexion", forceLoad: true);
+    }
+
+    /// <summary>
+    /// Un seul lien actif à la fois : correspondance exacte pour le tableau de bord,
+    /// par préfixe pour les autres, et le préfixe le plus long l'emporte.
+    /// </summary>
+    private bool EstActif(Lien lien)
+    {
+        var chemin = new Uri(Navigation.Uri).AbsolutePath.TrimEnd('/');
+
+        if (lien.Exact)
+        {
+            return string.Equals(chemin, lien.Url, StringComparison.OrdinalIgnoreCase);
+        }
+
+        if (!chemin.StartsWith(lien.Url, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        return chemin.Length == lien.Url.Length
+               || chemin[lien.Url.Length] == '/';
+    }
+
+    private static readonly Groupe[] Groupes =
+    {
+        new("GÉNÉRAL", new[]
+        {
+            new Lien("Tableau de bord", "/Admin", "bi-speedometer2", Exact: true),
+            new Lien("Panneau de navigation", "/admin/panneau", "bi-compass"),
+            new Lien("Utilisateurs", "/Admin/GestionUtilisateurs", "bi-people"),
+        }),
+        new("SYSTÈMES", new[]
+        {
+            new Lien("GisyCadre", "/Admin/systemes/cadre", "bi-window-stack"),
+            new Lien("GisyGPS", "/Admin/systemes/gps", "bi-truck"),
+        }),
+        new("DONNÉES", new[]
+        {
+            new Lien("Clients / Systèmes", "/Admin/clients", "bi-diagram-3"),
+            new Lien("Projets", "/Admin/projects", "bi-folder2-open"),
+            new Lien("Profils BD", "/Admin/profiles", "bi-sliders2"),
+            new Lien("Importer la documentation", "/Admin/import-documentation", "bi-journal-arrow-up"),
+        }),
+        new("ACCÈS (PONTS)", new[]
+        {
+            new Lien("Accès Clients", "/Admin/access/client", "bi-link-45deg"),
+            new Lien("Accès Systèmes", "/Admin/access/system", "bi-hdd-network"),
+            new Lien("Accès Projets", "/Admin/access/project", "bi-geo-alt"),
+        }),
+    };
+
+    /// <summary>Fil d'Ariane déduit de l'adresse : aucune table à tenir à jour.</summary>
+    private IReadOnlyList<string> Fil
+    {
+        get
+        {
+            var chemin = new Uri(Navigation.Uri).AbsolutePath;
+            var morceaux = chemin.Split('/', StringSplitOptions.RemoveEmptyEntries);
+
+            if (morceaux.Length <= 1)
+            {
+                return Array.Empty<string>();
+            }
+
+            var etapes = new List<string>();
+
+            for (var i = 1; i < morceaux.Length; i++)
+            {
+                etapes.Add(Libelle(morceaux[i]));
+            }
+
+            return etapes;
+        }
+    }
+
+    private static string Libelle(string morceau) => morceau.ToLowerInvariant() switch
+    {
+        "systemes" => "Systèmes",
+        "cadre" => "GisyCadre",
+        "gps" => "GisyGPS",
+        "panneau" => "Panneau de navigation",
+        "gestionutilisateurs" => "Utilisateurs",
+        "clients" => "Clients / Systèmes",
+        "projects" => "Projets",
+        "profiles" => "Profils BD",
+        "access" => "Accès",
+        "client" => "Clients",
+        "system" => "Systèmes",
+        "project" => "Projets",
+        _ => char.ToUpperInvariant(morceau[0]) + morceau[1..],
+    };
+}

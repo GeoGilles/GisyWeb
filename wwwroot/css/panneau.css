@@ -1,0 +1,51 @@
+/* Gisybot 2026-11-21 — Panneau de navigation (repris du Panneau-Gilles.html : sombre, gros boutons) */
+.gwp-page { max-width: 1280px; margin: 0 auto; padding: 18px; background: #11151c; color: #e8eef6; border-radius: 10px; }
+.gwp-entete { display: flex; justify-content: space-between; align-items: center; }
+.gwp-entete h1 { margin: 6px 0; font-size: 26px; }
+.gwp-note { color: #9fb3cc; font-size: 13px; margin: 4px 0 16px; }
+.gwp-section { margin-bottom: 20px; border-radius: 8px; padding: 10px 12px; background: #161b24; border-left: 6px solid #555; }
+.gwp-section-tete { display: flex; justify-content: space-between; align-items: center; }
+.gwp-section h2 { font-size: 16px; margin: 4px 0 8px; }
+/* BLEU = ministère (MTQ) ; VERT = personnel (GisYweb, admin, documents) */
+.gwp-bande-mtq   { border-left-color: #2b87d0; background: linear-gradient(90deg, #14233a 0%, #161b24 55%); }
+.gwp-bande-mtq .gwp-section-tete h2 { color: #7fc0f5; }
+.gwp-bande-mtq .gwp-btn { border-color: #2b87d0; background: #182a42; }
+.gwp-bande-mtq .gwp-btn:hover { background: #1f3a5c; }
+.gwp-bande-perso { border-left-color: #3fa34d; background: linear-gradient(90deg, #14301d 0%, #161b24 55%); }
+.gwp-bande-perso .gwp-section-tete h2 { color: #8fe3a0; }
+.gwp-bande-perso .gwp-btn { border-color: #3fa34d; background: #18301f; }
+.gwp-bande-perso .gwp-btn:hover { background: #1f4229; }
+.gwp-bande-test { border-left-color: #c8871f; background: linear-gradient(90deg, #322413 0%, #161b24 55%); }
+.gwp-bande-test .gwp-section-tete h2 { color: #f0c079; }
+.gwp-bande-test .gwp-btn { border-color: #c8871f; background: #332413; }
+.gwp-bande-test .gwp-btn:hover { background: #48331a; }
+.gwp-grille { display: flex; flex-wrap: wrap; gap: 10px; min-height: 64px; }
+.gwp-btn { position: relative; display: flex; flex-direction: column; justify-content: center; width: 200px; min-height: 58px;
+           padding: 8px 12px; background: #1f2735; color: #e8eef6; text-decoration: none; border-radius: 8px;
+           border: 1px solid #2c3850; font-weight: 600; cursor: grab; }
+.gwp-btn:hover { background: #28344a; }
+.gwp-btn small { font-weight: 400; color: #9fb3cc; font-size: 11.5px; }
+.gwp-dragging { opacity: .4; }
+.gwp-mini { background: #243049; color: #dfe9f5; border: 1px solid #33405e; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.gwp-mini:hover { background: #2e3d5c; }
+.gwp-btn-mode { background: #2b87d0; color: white; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.gwp-ajout { border-style: dashed; color: #9fb3cc; background: transparent; align-items: center; }
+.gwp-outils { position: absolute; top: 4px; right: 6px; }
+.gwp-outils button { background: transparent; border: 0; cursor: pointer; font-size: 13px; }
+.gwp-message { margin-top: 8px; color: #ffd37a; font-size: 13px; }
+.gwp-overlay { position: fixed; inset: 0; background: #0008; display: flex; align-items: center; justify-content: center; z-index: 999; }
+.gwp-modal { background: #1b2230; padding: 20px 24px; border-radius: 10px; width: 420px; color: #e8eef6; }
+.gwp-modal label { display: block; margin: 8px 0; font-size: 13px; }
+.gwp-modal input, .gwp-modal select { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #33405e; background: #11151c; color: #e8eef6; }
+.gwp-modal-boutons { margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Volets maîtres MTQ / GISYWEB (fermables : rien du personnel à l'écran au bureau) */
+.gwp-volet { margin-bottom: 18px; border-radius: 10px; overflow: hidden; border: 1px solid #2c3850; }
+.gwp-volet-tete { display: flex; justify-content: space-between; align-items: center; width: 100%;
+  padding: 10px 16px; font-size: 17px; font-weight: 700; color: #fff; border: 0; cursor: pointer; }
+.gwp-volet-mtq  .gwp-volet-tete { background: linear-gradient(90deg, #17497c, #0f2a47); }
+.gwp-volet-perso .gwp-volet-tete { background: linear-gradient(90deg, #1d6b33, #11331c); }
+.gwp-volet-test  .gwp-volet-tete { background: linear-gradient(90deg, #f0b64a, #b8801c); color: #1a1206; }
+.gwp-volet-test  .gwp-volet-tete .gwp-chevron { color: #1a1206; opacity: .9; }
+.gwp-volet > .gwp-section { margin: 10px; }
+.gwp-chevron { font-size: 12.5px; font-weight: 400; opacity: .85; }

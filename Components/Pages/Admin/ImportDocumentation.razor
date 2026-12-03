@@ -1,0 +1,156 @@
+@page "/Admin/import-documentation"
+@layout AdminLayout
+@inject IConfiguration Configuration
+@inject DocumentConversionService Conversion
+@inject DocumentStorageService Storage
+@using GisyWeb.Models
+@using GisyWeb.Infrastructure.Services
+
+<PageTitle>Importer la documentation — GisYweb</PageTitle>
+
+<div class="container-fluid py-4">
+
+    <div class="bg-white p-4 shadow-sm rounded mb-3">
+        <h4 class="fw-bold text-primary mb-1">
+            <i class="bi bi-journal-arrow-up me-2"></i>Importer la documentation
+        </h4>
+        <p class="text-muted small mb-0">
+            Dépose les fiches markdown d'un dossier dans la bibliothèque du portail.
+            Les documents entrent en <strong>brouillon</strong> : ils ne sont visibles du public
+            qu'après publication depuis la page Documentation.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white small text-muted">
+            Dossier surveillé : <code>@Dossier</code>
+        </div>
+        <div class="card-body">
+
+            <button class="btn btn-outline-primary fw-bold" @onclick="Importer" disabled="@(_enCours)">
+                @(_enCours ? "Importation…" : "Analyser le dossier et importer")
+            </button>
+
+            @if (_rapport.Any())
+            {
+                <table class="table table-sm mt-3">
+                    <thead>
+                        <tr><th>Fiche</th><th>Catégorie</th><th>Résultat</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ligne in _rapport)
+                        {
+                            <tr>
+                                <td>@ligne.Fichier</td>
+                                <td>@ligne.Categorie</td>
+                                <td class="@(ligne.Succes ? "text-success" : "text-danger")">@ligne.Message</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <p class="small text-muted mb-0">
+                    @_importes fiche(s) importée(s) en brouillon, @_ignores ignorée(s).
+                </p>
+            }
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private sealed record LigneRapport(string Fichier, string Categorie, bool Succes, string Message);
+
+    private readonly List<LigneRapport> _rapport = new();
+    private bool _enCours;
+    private int _importes;
+    private int _ignores;
+
+    private string Dossier =>
+        Configuration["Documentation:DossierImport"] ?? @"D:\Carto5Project\_redaction";
+
+    /// <summary>Le nom du sous-dossier désigne le système, donc la catégorie de la bibliothèque.</summary>
+    private static string CategorieDe(string sousDossier) => sousDossier.ToLowerInvariant() switch
+    {
+        "cadre" => "GisyCadre",
+        "gps" => "GisyGPS",
+        "site" => "Portail",
+        var autre => char.ToUpperInvariant(autre[0]) + autre[1..],
+    };
+
+    private async Task Importer()
+    {
+        _enCours = true;
+        _rapport.Clear();
+        _importes = 0;
+        _ignores = 0;
+
+        try
+        {
+            if (!Directory.Exists(Dossier))
+            {
+                _rapport.Add(new LigneRapport(Dossier, "—", false, "Dossier introuvable."));
+                return;
+            }
+
+            var fiches = Directory.GetFiles(Dossier, "*.md", SearchOption.AllDirectories);
+
+            foreach (var chemin in fiches)
+            {
+                var nom = Path.GetFileName(chemin);
+                var sousDossier = new DirectoryInfo(Path.GetDirectoryName(chemin)!).Name;
+                var categorie = CategorieDe(sousDossier);
+
+                var markdown = await File.ReadAllTextAsync(chemin);
+                var html = Conversion.ConvertirMarkdownEnHtml(markdown);
+
+                var document = new Document
+                {
+                    Titre = TitreDe(markdown, nom),
+                    Auteur = "GisYweb",
+                    Categorie = categorie,
+                    ContenuHTML = html,
+                    ContenuTexte = markdown,
+                    NomFichierOriginal = nom,
+                    TailleFichier = new FileInfo(chemin).Length,
+                    EstPublie = false,
+                    EstPayant = false,
+                    MotsCles = categorie,
+                    DateCreation = DateTime.UtcNow,
+                    DateModification = DateTime.UtcNow,
+                };
+
+                var enregistre = await Storage.SauvegarderDocumentAsync(document);
+                _importes++;
+                _rapport.Add(new LigneRapport(nom, categorie, true, $"Importée (document #{enregistre.Id}), brouillon."));
+            }
+
+            if (fiches.Length == 0)
+            {
+                _rapport.Add(new LigneRapport("(aucune)", "—", false, "Aucune fiche .md dans le dossier."));
+            }
+        }
+        catch (Exception ex)
+        {
+            _rapport.Add(new LigneRapport("(erreur)", "—", false, ex.Message));
+        }
+        finally
+        {
+            _enCours = false;
+        }
+    }
+
+    /// <summary>Titre = premier titre markdown, sinon le nom du fichier.</summary>
+    private static string TitreDe(string markdown, string nomFichier)
+    {
+        foreach (var ligne in markdown.Split('\n'))
+        {
+            var propre = ligne.TrimStart();
+            if (propre.StartsWith("# "))
+            {
+                return propre[2..].Trim();
+            }
+        }
+
+        return Path.GetFileNameWithoutExtension(nomFichier);
+    }
+}

@@ -5,18 +5,18 @@
 
 <PageTitle>Portail Système - GisYweb</PageTitle>
 
-<style>
-    ::deep .gw-footer { display: none !important; }
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
 
-    .admin-iframe-container {
-        position: fixed;
-        top: 64px;
-        left: 0;
-        width: 100%;
-        height: calc(100vh - 64px);
-        border: none;
-        background: #f4f6f8;
+    protected override void OnInitialized()
+    {
+        // Ancien portail : il empilait un bandeau sur un autre (page + iframe interne).
+        // Une seule porte désormais : /Admin, gardée par le serveur.
+        Navigation.NavigateTo("/Admin", forceLoad: true);
     }
-</style>
+}
 
-<iframe src="/admin/home" class="admin-iframe-container"></iframe>
+<div class="text-muted p-4">Redirection vers l'administration…</div>
+
+@* Conservé pour l'historique : l'ancien cadre iframe était ici. *@

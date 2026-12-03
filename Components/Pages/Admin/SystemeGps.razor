@@ -1,0 +1,80 @@
+@page "/Admin/systemes/gps"
+@layout AdminLayout
+@inject IConfiguration Configuration
+@using GisyWeb.Services
+
+<PageTitle>GisyGPS — GisYweb</PageTitle>
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom bg-white p-4 shadow-sm rounded">
+        <div>
+            <h4 class="text-primary mb-0 fw-bold"><i class="bi bi-truck me-2"></i>GisyGPS</h4>
+            <div class="text-muted small mt-1">
+                Position et localisation terrain : acquisition (COM, DGTIC, NMEA, simulation),
+                localisation sur le réseau routier (RTSS, chaînage) et le territoire, diffusion sur le bus.
+            </div>
+        </div>
+        <div class="text-end">
+            <a class="btn btn-sm btn-outline-primary fw-bold" href="@Adresse" target="_blank" rel="noopener">
+                Ouvrir dans un onglet <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="small text-muted">
+                Adresse : <code>@Adresse</code> — clé <code>Gisy:Systemes:Gps</code>
+            </span>
+            @if (_etat is null)
+            {
+                <span class="badge bg-secondary">Vérification…</span>
+            }
+            else if (_etat.Joignable)
+            {
+                <span class="badge bg-success">Joignable — HTTP @_etat.Code</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Ne répond pas</span>
+            }
+        </div>
+
+        <div class="card-body p-2">
+            @if (_etat is null || _etat.Joignable)
+            {
+                <iframe src="@Adresse" title="GisyGPS" class="cadre-systeme" loading="lazy"></iframe>
+            }
+            else
+            {
+                <div class="alerte-systeme">
+                    <p><strong>GisyGPS n'est pas démarré sur ce poste.</strong></p>
+                    <p class="detail">@_etat.Detail</p>
+                    <p class="petit mb-2">
+                        Ce n'est pas une panne du portail : le GPS est une application séparée.
+                        Tant qu'il ne tourne pas, l'écran reste vide ici.
+                    </p>
+                    <ul class="petit">
+                        <li>Démarrer GisyGPS sur le port <strong>5191</strong>.</li>
+                        <li>Vérifier que le port n'est pas déjà pris par une autre instance (Visual Studio en garde parfois une).</li>
+                        <li>Portail et système doivent être dans le même schéma : un portail HTTPS
+                            n'affiche pas une iframe HTTP (contenu mixte bloqué).</li>
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private string Adresse => Configuration["Gisy:Systemes:Gps"] ?? "http://localhost:5191";
+
+    private EtatSysteme? _etat;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _etat = await SondeSysteme.TesterAsync(Adresse);
+    }
+}

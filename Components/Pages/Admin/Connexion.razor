@@ -1,0 +1,38 @@
+@page "/Admin/connexion"
+@attribute [AllowAnonymous]
+@inject NavigationManager Nav
+
+<PageTitle>Administration — GisYweb</PageTitle>
+
+<div class="connexion-admin">
+    <h1>Administration</h1>
+    <p class="intro">
+        Cette section est réservée. Le mot de passe est vérifié par le serveur ;
+        le cadenas de l'interface n'est qu'un confort.
+    </p>
+
+    @if (Erreur)
+    {
+        <p class="connexion-erreur">Mot de passe incorrect.</p>
+    }
+
+    <form method="post" action="/Admin/connexion/valider">
+        <input type="hidden" name="retour" value="@Retour" />
+        <label for="motdepasse">Mot de passe</label>
+        <input id="motdepasse" name="motdepasse" type="password" autocomplete="current-password" autofocus />
+        <button type="submit" class="bouton-principal">Entrer</button>
+    </form>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "erreur")]
+    public int? ErreurCode { get; set; }
+
+    [SupplyParameterFromQuery(Name = "retour")]
+    public string? RetourQuery { get; set; }
+
+    private bool Erreur => ErreurCode == 1;
+
+    private string Retour =>
+        string.IsNullOrWhiteSpace(RetourQuery) || !RetourQuery.StartsWith('/') ? "/Admin" : RetourQuery;
+}
