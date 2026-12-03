@@ -1,0 +1,356 @@
+/* ============================================================================
+   Refonte GisyWeb — couche de design (2026-11-26)
+   Palette : vert profond #0F3D2E (identité), vert #1E6B4A, or #E0A800 (ACTION).
+   Règle : un seul bouton or par écran. Aucun dégradé décoratif. Mobile d'abord.
+   ============================================================================ */
+
+:root {
+    --gw-vert-fonce: #0F3D2E;
+    --gw-vert: #1E6B4A;
+    --gw-vert-doux: #E8F3ED;
+    --gw-or: #E0A800;
+    --gw-gris: #F7F7F5;
+    --gw-texte: #1A1A1A;
+    --gw-texte-doux: #5B6470;
+    --gw-bordure: #E5E7EB;
+}
+
+/* --- typographie ---------------------------------------------------------- */
+body, .gw-page {
+    font-family: 'Inter', 'DM Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--gw-texte);
+    font-size: 16px;
+    line-height: 1.6;
+    background: #fff;
+}
+
+.gw-page h1, .gw-page h2, .gw-page h3, .gw-page h4 {
+    color: var(--gw-vert-fonce);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.gw-page h1 { font-size: clamp(2rem, 4.5vw, 2.5rem); }
+.gw-page h2 { font-size: clamp(1.5rem, 3vw, 1.8rem); }
+.gw-page h3 { font-size: 1.2rem; }
+
+.gw-sous-titre, .gw-lead {
+    color: var(--gw-texte-doux);
+    font-size: 1.05rem;
+    max-width: 62ch;
+}
+
+.gw-kicker {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gw-vert);
+    margin-bottom: .5rem;
+}
+
+/* --- boutons -------------------------------------------------------------- */
+.gw-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: .98rem;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+/* le SEUL bouton d'action : l'or */
+.gw-btn-or {
+    background: var(--gw-or);
+    color: var(--gw-vert-fonce);
+    box-shadow: 0 2px 10px rgba(224, 168, 0, .28);
+}
+
+.gw-btn-or:hover {
+    background: #c99700;
+    color: var(--gw-vert-fonce);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(224, 168, 0, .32);
+}
+
+.gw-btn-contour {
+    border-color: var(--gw-vert);
+    color: var(--gw-vert);
+    background: transparent;
+}
+
+.gw-btn-contour:hover { background: var(--gw-vert-doux); color: var(--gw-vert-fonce); }
+
+/* --- Sécurité : ce qui est en place / ce qui ne l'est pas ------------------ */
+.gw-etat-carte { height: 100%; }
+.gw-etat-oui { border-left: 4px solid var(--gw-vert); }
+.gw-etat-non { border-left: 4px solid #C9A227; }
+.gw-liste { list-style: none; padding: 0; margin: .8rem 0 0; }
+.gw-liste li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: .45rem;
+    color: var(--gw-texte-doux);
+}
+.gw-liste li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gw-vert);
+    font-weight: 700;
+}
+.gw-etat-non .gw-liste li::before { content: "—"; color: #8a7a2a; }
+
+/* --- barème de prix ------------------------------------------------------- */
+.gw-bareme {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+}
+.gw-bareme th {
+    text-align: left;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--gw-texte-doux);
+    border-bottom: 2px solid var(--gw-vert);
+    padding: .4rem .5rem;
+}
+.gw-bareme td {
+    padding: .55rem .5rem;
+    border-bottom: 1px solid var(--gw-bordure);
+    color: var(--gw-texte);
+}
+.gw-bareme tr:last-child td { border-bottom: none; }
+.gw-bareme strong { color: var(--gw-vert-fonce); }
+
+/* --- FAQ (accordéon sobre) ------------------------------------------------- */
+.gw-faq { max-width: 900px; margin: 0 auto; display: grid; gap: .6rem; }
+.gw-faq-item {
+    background: #fff;
+    border: 1px solid var(--gw-bordure);
+    border-left: 3px solid var(--gw-vert);
+    border-radius: 8px;
+    padding: .85rem 1.1rem;
+}
+.gw-faq-item summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--gw-vert-fonce);
+    font-size: 1rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.gw-faq-item summary::-webkit-details-marker { display: none; }
+.gw-faq-item summary::after {
+    content: "+";
+    color: var(--gw-or);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.gw-faq-item[open] summary::after { content: "–"; }
+.gw-faq-item[open] { border-left-color: var(--gw-or); }
+.gw-faq-item p { margin: .7rem 0 0; color: var(--gw-texte-doux); }
+
+/* --- héros en bandeau vert (accueil) --------------------------------------- */
+.gw-hero-vert {
+    background: #0B2E22;
+    color: #fff;
+    padding: clamp(2.4rem, 6vw, 4rem) 0 clamp(2.6rem, 5vw, 3.6rem);
+}
+.gw-hero-vert h1 { color: #fff; }
+.gw-hero-vert .gw-sous-titre { color: rgba(255,255,255,.88); }
+.gw-hero-vert .gw-hero-note { color: rgba(255,255,255,.72); }
+.gw-hero-vert .gw-kicker { color: var(--gw-or); }
+.gw-hero-vert .gw-btn-contour {
+    border-color: rgba(255,255,255,.55);
+    color: #fff;
+}
+.gw-hero-vert .gw-btn-contour:hover { background: rgba(255,255,255,.12); color: #fff; }
+.gw-hero-vert .gw-capture { background: #fff; border-color: rgba(255,255,255,.3); }
+.gw-hero-vert .gw-legende { color: rgba(255,255,255,.72); }
+.gw-hero-logo {
+    display: block;
+    height: 88px;
+    width: auto;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+
+/* --- sections ------------------------------------------------------------- */
+.gw-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.gw-section-gris { background: var(--gw-gris); }
+.gw-section-vertdoux { background: var(--gw-vert-doux); }
+.gw-section-vert { background: var(--gw-vert-fonce); color: #fff; }
+.gw-section-vert h2, .gw-section-vert h3 { color: #fff; }
+.gw-section-vert .gw-sous-titre { color: rgba(255,255,255,.8); }
+
+.gw-titre-section { margin-bottom: .4rem; }
+.gw-entete-section { margin-bottom: 2rem; }
+
+/* --- cartes --------------------------------------------------------------- */
+.gw-card {
+    background: #fff;
+    border: 1px solid var(--gw-bordure);
+    border-radius: 10px;
+    padding: 1.5rem;
+    height: 100%;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+    transition: box-shadow .15s ease, transform .15s ease;
+}
+
+.gw-card:hover { box-shadow: 0 8px 24px rgba(16,24,40,.08); transform: translateY(-2px); }
+
+.gw-card i, .gw-card .gw-icone {
+    font-size: 1.6rem;
+    color: var(--gw-vert);
+    display: block;
+    margin-bottom: .75rem;
+}
+
+.gw-card h3 { font-size: 1.05rem; margin-bottom: .5rem; }
+.gw-card p { color: var(--gw-texte-doux); margin-bottom: 0; font-size: .95rem; }
+
+/* --- bandeau de preuves --------------------------------------------------- */
+.gw-chiffres {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    text-align: center;
+}
+
+.gw-chiffre b {
+    display: block;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--gw-vert-fonce);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.gw-chiffre span { color: var(--gw-texte-doux); font-size: .86rem; }
+
+@media (max-width: 767px) {
+    .gw-chiffres { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+
+/* --- étapes --------------------------------------------------------------- */
+.gw-etapes { counter-reset: etape; }
+
+.gw-etape {
+    position: relative;
+    padding-left: 3.1rem;
+    min-height: 2.6rem;
+}
+
+.gw-etape::before {
+    counter-increment: etape;
+    content: counter(etape);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--gw-vert-doux);
+    color: var(--gw-vert-fonce);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- cadre de capture ----------------------------------------------------- */
+.gw-capture {
+    border: 1px solid var(--gw-bordure);
+    border-radius: 10px;
+    background: var(--gw-gris);
+    overflow: hidden;
+}
+
+.gw-capture img { display: block; width: 100%; height: auto; }
+
+.gw-capture-attente {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    color: var(--gw-texte-doux);
+    font-size: .9rem;
+    border: 1px dashed #CBD5E1;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+
+.gw-legende { font-size: .82rem; color: var(--gw-texte-doux); margin-top: .5rem; }
+
+/* --- hero ----------------------------------------------------------------- */
+.gw-hero { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem); }
+.gw-hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.gw-hero-note { font-size: .85rem; color: var(--gw-texte-doux); margin-top: .9rem; }
+
+/* --- formulaire ----------------------------------------------------------- */
+.gw-form label { font-weight: 600; font-size: .9rem; color: var(--gw-vert-fonce); margin-bottom: .25rem; }
+.gw-form .form-control, .gw-form .form-select {
+    border-color: #D7DBE0;
+    border-radius: 8px;
+    padding: .65rem .8rem;
+}
+.gw-form .form-control:focus, .gw-form .form-select:focus {
+    border-color: var(--gw-vert);
+    box-shadow: 0 0 0 3px rgba(30,107,74,.12);
+}
+
+/* --- encart prix ---------------------------------------------------------- */
+.gw-prix {
+    border: 2px solid var(--gw-vert);
+    border-radius: 12px;
+    padding: 2rem;
+    background: #fff;
+}
+
+.gw-prix-montant {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--gw-vert-fonce);
+    line-height: 1.1;
+}
+
+.gw-prix ul { list-style: none; padding: 0; margin: 1.25rem 0; }
+.gw-prix li { padding: .35rem 0 .35rem 1.7rem; position: relative; color: var(--gw-texte); }
+.gw-prix li::before {
+    content: "\F26E"; /* bi-check2 */
+    font-family: bootstrap-icons;
+    position: absolute;
+    left: 0;
+    color: var(--gw-vert);
+    font-weight: 700;
+}
+
+/* --- bouton démo de la barre de navigation (seul or de l'en-tête) --------- */
+.gw-nav-demo {
+    background: var(--gw-or);
+    color: var(--gw-vert-fonce) !important;
+    font-weight: 700;
+    font-size: .82rem;
+    padding: .3rem .7rem;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: .35rem;
+}
+.gw-nav-demo:hover { background: #c99700; }
+@media (max-width: 991px) {
+    .gw-nav-demo { display: block; margin: .5rem 0 0; text-align: center; }
+}

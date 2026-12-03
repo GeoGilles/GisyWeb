@@ -1,237 +1,43 @@
 @inherits LayoutComponentBase
-@inject NavigationManager Nav
-@inject AccesAdmin Acces
-@inject IJSRuntime JS
+@inject AdresseCarte AdresseCarte
 
 <div class="gisweb-layout">
 
-    <!-- NAVBAR -->
-    <header class="gw-navbar">
-        <div class="gw-nav-container">
-            <!-- Logo -->
-            <a href="/" class="gw-logo">
-                <img src="images/carto5-logo.svg" alt="GisYweb" class="gw-logo-img" style="height:24px;width:auto;" />
-                <span class="gw-brand">GisYweb</span>
-            </a>
+    <EnteteSite />
 
-            <!-- Bouton Hamburger (Mobile) -->
-            <button class="gw-navbar-toggler" @onclick="ToggleNavMenu">☰</button>
-
-            <!-- Liens de navigation -->
-            <nav class="gw-nav-links @(collapseNavMenu ? "collapsed" : "")" @onclick="CloseNavMenu">
-                <NavLink href="/" Match="NavLinkMatch.All">Accueil</NavLink>
-
-                <!-- Entrées secondaires : en ligne sur grand écran, repliées sous « Plus » sur portable -->
-                <button type="button" class="gw-plus-btn" @onclick="TogglePlus" @onclick:stopPropagation="true">
-                    Plus @(plusOuvert ? "▲" : "▼")
-                </button>
-
-                <div class="gw-secondaires @(plusOuvert ? "ouvert" : "")">
-                    <NavLink href="/services">Expertise</NavLink>
-
-                <!-- MENU DÉROULANT ACADÉMIE (avec Documentation intégrée) -->
-                <!-- MENU DÉROULANT ACADÉMIE (UN SEUL) -->
-                <div class="gw-dropdown" @onclick:stopPropagation="true">
-                    <button class="gw-dropbtn" @onclick="ToggleAcademie">🎓 Académie ▼</button>
-                    <div class="gw-dropdown-content @(academieOuvert ? "show" : "")">
-                        <div class="gw-dropdown-section">
-                            <span class="gw-dropdown-title">📚 Documentation</span>
-                            <NavLink href="/documents">📖 Bibliothèque</NavLink>
-                            <NavLink href="/convertir-document">🔄 Convertir un document</NavLink>
-                            <NavLink href="/documents-payants">💰 Documents premium</NavLink>
-                        </div>
-                        <div class="gw-dropdown-divider"></div>
-                        <div class="gw-dropdown-section">
-                            <span class="gw-dropdown-title">🎓 Apprentissage</span>
-                            <NavLink href="/formations">📚 Formations</NavLink>
-                            <NavLink href="/metiers">💼 Métiers de la Géomatique</NavLink>
-                            <NavLink href="/liste-metiers">📋 Liste des Métiers</NavLink>
-                            <NavLink href="/securite-geomatique">🛡️ Sécurité géomatique</NavLink>
-                        </div>
-                    </div>
-                </div>
-
-                <NavLink href="/carto5">Plateforme Carto⁵</NavLink>
-                    <NavLink href="/carte-3d">🌐 Portail 3D</NavLink>
-                    <NavLink href="/contact">Contact</NavLink>
-                </div>
-
-                <NavLink href="/carte" class="btn-nav-map">🗺️ Ouvrir la carte</NavLink>
-
-                <!-- Cadenas Admin -->
-                <a class="btn-lock" @onclick="UnlockAdmin" @onclick:stopPropagation="true"
-                   title="@(isAuthenticated ? "Verrouiller l'administration" : "Déverrouiller l'administration")"
-                   style="cursor:pointer;">
-                    @(isAuthenticated ? "🔓" : "🔒")
-                </a>
-
-                @if (isAuthenticated)
-                {
-                    <NavLink href="/admin-portal" class="btn-nav-admin">⚙️ Admin</NavLink>
-                }
-            </nav>
-        </div>
-    </header>
-
-    <!-- CONTENU PRINCIPAL -->
     <main class="gw-main">
         @Body
     </main>
 
-    <!-- FOOTER -->
     <footer class="gw-footer">
         <div class="gw-footer-content">
             <div class="gw-footer-col">
                 <img src="images/carto5-logo.svg" alt="GisYweb" style="height: 26px;" />
-                <p>Solutions géospatiales avancées & Développement sur mesure.</p>
+                <p>Le portail cartographique des petites et moyennes municipalités.<br />Propulsé par Carto⁵.</p>
             </div>
             <div class="gw-footer-col">
                 <h4>Navigation</h4>
                 <a href="/">Accueil</a>
-                <a href="/carto5">Plateforme Carto⁵</a>
-                <a href="/Admin/systemes/cadre">🧩 GisyCadre</a>
-                <a href="/Admin/systemes/gps">📍 GisyGPS</a>
-                <a href="/carte">Carte interactive</a>
-                <a href="/documents">Documentation</a>
+                <a href="/solutions">Solutions</a>
+                <a href="/gisymun">GisyMun</a>
+                <a href="/tarifs">Tarifs</a>
+                <a href="/faq">FAQ</a>
+                <a href="/integration">Intégration</a>
+                <a href="/inspecteurs">Feuilles d'inspection</a>
+                <a href="/securite">Sécurité</a>
+                <a href="/academie">Académie</a>
+                <a href="/carte">Carte en direct</a>
+                <a href="/kiosque">Démo kiosque</a>
             </div>
             <div class="gw-footer-col">
                 <h4>Contact</h4>
                 <a href="https://www.gisyweb.com">www.gisyweb.com</a>
                 <a href="/contact">Nous joindre</a>
-                <p>© @DateTime.Now.Year Gilles Lavoie</p>
+                <a href="tel:+15813094663">581-309-4663</a>
+                <p>© @DateTime.Now.Year Gisyweb — Gilles Lavoie, fondateur</p>
+                <p><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a></p>
             </div>
         </div>
     </footer>
 
 </div>
-
-<!-- 🔐 POPUP DE LOGIN -->
-@if (showLoginModal)
-{
-    <div class="login-overlay" @onclick="CloseLogin">
-        <div class="login-modal" @onclick:stopPropagation="true">
-            <div class="login-modal-header">
-                <h3>🔐 Administration</h3>
-                <button class="login-modal-close" @onclick="CloseLogin">✕</button>
-            </div>
-            <div class="login-modal-body">
-                <div class="login-icon">🛡️</div>
-                <p class="login-text">Accès restreint au personnel autorisé.</p>
-                <div class="login-input-group">
-                    <label>Mot de passe</label>
-                    <input type="@(showPassword ? "text" : "password")"
-                           @bind="passwordInput"
-                           @bind:event="oninput"
-                           @onkeydown="HandleKeyDown"
-                           placeholder="••••••••"
-                           autofocus />
-                    <button class="btn-toggle-password" @onclick="TogglePasswordVisibility" type="button">
-                        @(showPassword ? "🙈" : "👁️")
-                    </button>
-                </div>
-                @if (!string.IsNullOrEmpty(loginError))
-                {
-                    <div class="login-error">@loginError</div>
-                }
-                <button class="btn-login-submit" @onclick="TryLogin" disabled="@isLoggingIn">
-                    @(isLoggingIn ? "Vérification..." : "🔓 Déverrouiller")
-                </button>
-                <p class="login-hint">Contactez l'Administrateur système pour obtenir l'accès.</p>
-            </div>
-        </div>
-    </div>
-}
-
-@code {
-    private bool collapseNavMenu = true;
-    private bool plusOuvert;
-    private bool showLoginModal = false;
-    private bool isAuthenticated => Acces.EstDeverrouille;
-    private bool etatRestaure;
-    private bool isLoggingIn = false;
-    private bool showPassword = false;
-    private string passwordInput = "";
-    private string loginError = "";
-    private bool academieOuvert = false;
-
-    private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
-    private void CloseNavMenu() => collapseNavMenu = true;
-    private void TogglePlus() => plusOuvert = !plusOuvert;
-
-    private void ToggleAcademie()
-    {
-        academieOuvert = !academieOuvert;
-        StateHasChanged();
-    }
-
-    protected override async Task OnAfterRenderAsync(bool first)
-    {
-        if (first && !etatRestaure)
-        {
-            etatRestaure = true;
-            try
-            {
-                if (await JS.InvokeAsync<string?>("sessionStorage.getItem", "gw_admin") == "1")
-                {
-                    Acces.Restaurer(true);
-                    StateHasChanged();
-                }
-            }
-            catch { /* JS indisponible : le cadenas reste fermé */ }
-        }
-    }
-
-    private void UnlockAdmin()
-    {
-        if (isAuthenticated)
-        {
-            Acces.Verrouiller();
-            showLoginModal = false;
-            passwordInput = "";
-            _ = JS.InvokeVoidAsync("sessionStorage.removeItem", "gw_admin");
-            Nav.NavigateTo("/");
-            StateHasChanged();
-        }
-        else
-        {
-            loginError = "";
-            showLoginModal = true;
-            StateHasChanged();
-        }
-    }
-
-    private void CloseLogin() { showLoginModal = false; }
-    private void TogglePasswordVisibility() => showPassword = !showPassword;
-
-    private async Task HandleKeyDown(KeyboardEventArgs e)
-    {
-        if (e.Key == "Enter") await TryLogin();
-    }
-
-    private async Task TryLogin()
-    {
-        if (string.IsNullOrWhiteSpace(passwordInput)) return;
-
-        loginError = "";
-        isLoggingIn = true;
-        StateHasChanged();
-
-        await Task.Delay(500);
-
-        if (Acces.Verifier(passwordInput))
-        {
-            showLoginModal = false;
-            passwordInput = "";
-            await JS.InvokeVoidAsync("sessionStorage.setItem", "gw_admin", "1");
-            Nav.NavigateTo("/admin-portal");
-        }
-        else
-        {
-            loginError = "⛔ Mot de passe incorrect.";
-            passwordInput = "";
-        }
-
-        isLoggingIn = false;
-        StateHasChanged();
-    }
-}

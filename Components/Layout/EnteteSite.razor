@@ -1,0 +1,201 @@
+@using Microsoft.AspNetCore.Components.Authorization
+@inject NavigationManager Nav
+@inject AccesAdmin Acces
+@inject IJSRuntime JS
+@inject AuthenticationStateProvider Auth
+@inject AdresseCarte AdresseCarte
+
+@* Entête unique du site : la même barre sert dans la vitrine ET dans l'administration.
+   Le cadenas est la seule porte : verrouillé → mot de passe → administration ;
+   déverrouillé → il ouvre directement l'administration, sans refermer la session. *@
+
+<header class="gw-navbar">
+    <div class="gw-nav-container">
+        <a href="/" class="gw-logo">
+            <img src="images/logo-gisymun-badge.png" alt="GisyMun" class="gw-logo-img" />
+            <span class="gw-brand">GisYweb</span>
+        </a>
+
+        <button class="gw-navbar-toggler" @onclick="ToggleNavMenu">☰</button>
+
+        <nav class="gw-nav-links @(collapseNavMenu ? "collapsed" : "")" @onclick="CloseNavMenu">
+            <NavLink href="/" Match="NavLinkMatch.All">Accueil</NavLink>
+            <NavLink href="/solutions">Solutions</NavLink>
+            <NavLink href="/gisymun">GisyMun</NavLink>
+            <NavLink href="/tarifs">Tarifs</NavLink>
+            <NavLink href="/references">Références</NavLink>
+
+            <div class="gw-nav-item">
+                <button type="button" class="gw-nav-titre">Ressources <span class="gw-caret">▾</span></button>
+                <div class="gw-nav-sub">
+                    <a href="/faq">FAQ</a>
+                    <a href="/securite">Sécurité et hébergement</a>
+                    <a href="/integration">Intégration</a>
+                    <a href="/inspecteurs">Feuilles d'inspection</a>
+                    <a href="/kiosque">Démo kiosque</a>
+                </div>
+            </div>
+
+            <div class="gw-nav-item">
+                <button type="button" class="gw-nav-titre">Académie <span class="gw-caret">▾</span></button>
+                <div class="gw-nav-sub">
+                    <a href="/formations">Formations</a>
+                    <a href="/metiers">Métiers de la géomatique</a>
+                    <a href="/securite-geomatique">Sécurité géomatique</a>
+                    <a href="/academie#documentation">Documentation — trois niveaux</a>
+                </div>
+            </div>
+
+            <div class="gw-nav-item">
+                <button type="button" class="gw-nav-titre">Cartes <span class="gw-caret">▾</span></button>
+                <div class="gw-nav-sub">
+                    <a href="/cartes/ile-orleans">Île d'Orléans</a>
+                    <a href="/cartes/cote-de-beaupre">Côte-de-Beaupré</a>
+                    <a href="/cartes/quebec">Québec</a>
+                    <a href="/cartes/levis">Lévis</a>
+                    <a href="/cartes/sherbrooke">Sherbrooke</a>
+                    <a href="/cartes/montreal">Montréal</a>
+                    <a href="/carte" class="gw-nav-sub-pied">Ouvrir la carte</a>
+                </div>
+            </div>
+
+            <NavLink href="/contact">Contact</NavLink>
+
+            <a href="/demo" class="gw-nav-demo">Demander une démo</a>
+
+            <a class="btn-lock" @onclick="EntrerAdministration" @onclick:stopPropagation="true"
+               title="@(isAuthenticated ? "Ouvrir l'administration" : "Déverrouiller l'administration")"
+               style="cursor:pointer;">
+                @(isAuthenticated ? "🔓" : "🔒")
+            </a>
+        </nav>
+    </div>
+</header>
+
+@if (showLoginModal)
+{
+    <div class="login-overlay" @onclick="CloseLogin">
+        <div class="login-modal" @onclick:stopPropagation="true">
+            <div class="login-modal-header">
+                <h3>Administration</h3>
+                <button class="login-modal-close" @onclick="CloseLogin">✕</button>
+            </div>
+            <div class="login-modal-body">
+                <p class="login-text">Accès restreint au personnel autorisé.</p>
+                <div class="login-input-group">
+                    <label for="gw-mdp">Mot de passe</label>
+                    <input id="gw-mdp"
+                           type="@(showPassword ? "text" : "password")"
+                           @bind="passwordInput"
+                           @bind:event="oninput"
+                           @onkeydown="HandleKeyDown"
+                           placeholder="••••••••"
+                           autofocus />
+                    <button class="btn-toggle-password" @onclick="TogglePasswordVisibility" type="button">
+                        @(showPassword ? "🙈" : "👁️")
+                    </button>
+                </div>
+                @if (!string.IsNullOrEmpty(loginError))
+                {
+                    <div class="login-error">@loginError</div>
+                }
+                <button class="btn-login-submit" @onclick="TryLogin" disabled="@isLoggingIn">
+                    @(isLoggingIn ? "Vérification..." : "Entrer")
+                </button>
+                <p class="login-hint">Contactez l'administrateur système pour obtenir l'accès.</p>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool collapseNavMenu = true;
+    private bool showLoginModal;
+    private bool isLoggingIn;
+    private bool showPassword;
+    private bool etatRestaure;
+    private string passwordInput = "";
+    private string loginError = "";
+
+    private bool isAuthenticated => Acces.EstDeverrouille || _connecte;
+
+    /// <summary>Vrai quand le cookie serveur est déjà ouvert : le cadenas ne redemande rien.</summary>
+    private bool _connecte;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var etat = await Auth.GetAuthenticationStateAsync();
+            _connecte = etat.User.Identity?.IsAuthenticated == true;
+        }
+        catch { /* pas d'état d'authentification : le cadenas reste une simple porte */ }
+    }
+
+    private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
+    private void CloseNavMenu() => collapseNavMenu = true;
+    private void CloseLogin() => showLoginModal = false;
+    private void TogglePasswordVisibility() => showPassword = !showPassword;
+
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first && !etatRestaure)
+        {
+            etatRestaure = true;
+            try
+            {
+                if (await JS.InvokeAsync<string?>("sessionStorage.getItem", "gw_admin") == "1")
+                {
+                    Acces.Restaurer(true);
+                    StateHasChanged();
+                }
+            }
+            catch { /* JS indisponible : le cadenas reste fermé */ }
+        }
+    }
+
+    /// <summary>Le cadenas est une porte, pas un verrou : on entre, on ne ferme pas.</summary>
+    private void EntrerAdministration()
+    {
+        if (isAuthenticated)
+        {
+            Nav.NavigateTo("/Admin");
+            return;
+        }
+
+        loginError = "";
+        showLoginModal = true;
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") await TryLogin();
+    }
+
+    private async Task TryLogin()
+    {
+        if (string.IsNullOrWhiteSpace(passwordInput)) return;
+
+        loginError = "";
+        isLoggingIn = true;
+        StateHasChanged();
+
+        await Task.Delay(250);
+
+        if (Acces.Verifier(passwordInput))
+        {
+            showLoginModal = false;
+            passwordInput = "";
+            await JS.InvokeVoidAsync("sessionStorage.setItem", "gw_admin", "1");
+            Nav.NavigateTo("/Admin");
+        }
+        else
+        {
+            loginError = "Mot de passe incorrect.";
+            passwordInput = "";
+        }
+
+        isLoggingIn = false;
+        StateHasChanged();
+    }
+}

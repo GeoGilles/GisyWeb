@@ -1,0 +1,285 @@
+/* =========================================================
+   Entête du site — feuille PARTAGÉE par le site et l'administration.
+   Sortie de MainLayout.razor.css (CSS scopé) pour que le même bandeau
+   s'affiche à l'identique des deux côtés : plus de « ça bouge ».
+   ========================================================= */
+
+.gw-navbar {
+    background: linear-gradient(135deg, #1a3c2a, #2d7a48);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 2000; /* Toujours au dessus de la carte */
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    border-bottom: 3px solid #e6b422;
+}
+
+.gw-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 56px;
+    position: relative;
+    gap: 18px;
+}
+
+.gw-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.gw-logo-img {
+    height: 44px;
+    width: auto;
+    border-radius: 8px;
+}
+
+.gw-brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #e6b422;
+    letter-spacing: 0.02em;
+}
+
+/* ---- LIENS DE NAVIGATION (Desktop) ---- */
+.gw-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.gw-nav-links a {
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.gw-nav-links a.active {
+    color: #ffffff !important;
+    border-bottom-color: #e6b422 !important;
+}
+
+.gw-nav-links a:hover:not(.btn-nav-map) {
+    color: #e6b422 !important;
+}
+
+.gw-nav-links a.btn-nav-map {
+    background: #e6b422 !important;
+    color: #1a3c2a !important;
+    padding: 8px 16px !important;
+    border-radius: 6px;
+    border: none;
+    font-weight: 700;
+}
+
+.gw-nav-links a.btn-nav-map:hover {
+    background: #f0c040 !important;
+    transform: translateY(-1px);
+}
+
+/* ---- Bouton « Demander une démo » : pastille compacte ---- */
+.gw-nav-demo {
+    background: #E0A800;
+    color: #0F3D2E !important;
+    font-weight: 700;
+    font-size: .78rem;
+    padding: .26rem .6rem;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-left: .35rem;
+    line-height: 1.15;
+}
+
+.gw-nav-demo:hover {
+    background: #c99700;
+    color: #0F3D2E !important;
+}
+
+/* ---- Menus déroulants ---- */
+.gw-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.gw-nav-titre {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 6px 0;
+    white-space: nowrap;
+}
+
+.gw-nav-titre:hover {
+    color: #e6b422;
+}
+
+.gw-caret {
+    font-size: 0.7em;
+    margin-left: 2px;
+}
+
+.gw-nav-sub {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    min-width: 250px;
+    background: #14352a;
+    border-top: 3px solid #e6b422;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    padding: 8px 0;
+    z-index: 2100;
+}
+
+.gw-nav-item:hover .gw-nav-sub,
+.gw-nav-item:focus-within .gw-nav-sub {
+    display: block;
+}
+
+.gw-nav-sub a {
+    display: block;
+    padding: 8px 16px !important;
+    font-size: 0.9rem !important;
+    border-bottom: none !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.gw-nav-sub a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e6b422 !important;
+}
+
+.gw-nav-sub-pied {
+    border-top: 1px solid rgba(255,255,255,0.15) !important;
+    margin-top: 6px;
+    padding-top: 10px !important;
+}
+
+/* ---- Bouton hamburger (caché sur PC) ---- */
+.gw-navbar-toggler {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ---- Entrées secondaires repliables (écran étroit) ---- */
+.gw-plus-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.gw-secondaires {
+    display: contents;
+}
+
+@media (max-width: 1100px) {
+    .gw-plus-btn { display: inline-block; }
+
+    .gw-secondaires {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 8px 0 4px;
+        border-top: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .gw-secondaires.ouvert { display: flex; }
+}
+
+@media (max-width: 768px) {
+    .gw-nav-container { height: 50px; }
+    .gw-logo-img { height: 34px; }
+    .gw-brand { font-size: 1.05rem; }
+
+    .gw-navbar-toggler { display: block; }
+
+    .gw-nav-links {
+        position: absolute;
+        top: 50px;
+        left: -24px;
+        right: -24px;
+        background: #1a3c2a;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px;
+        gap: 10px;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        border-bottom: 3px solid #e6b422;
+        overflow: hidden;
+        transition: max-height 0.3s ease-in-out, padding 0.3s;
+        max-height: 600px;
+    }
+
+    .gw-nav-links.collapsed {
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .gw-nav-links a.btn-nav-map {
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .gw-nav-demo {
+        display: block;
+        margin: .5rem 0 0;
+        text-align: center;
+    }
+
+    /* Les menus déroulants deviennent des sous-listes ouvertes dans le menu mobile. */
+    .gw-nav-item {
+        display: block;
+    }
+
+    .gw-nav-titre {
+        width: 100%;
+        text-align: left;
+        padding: 6px 0;
+    }
+
+    .gw-nav-sub {
+        position: static;
+        display: block;
+        min-width: 0;
+        background: transparent;
+        border-top: none;
+        box-shadow: none;
+        padding: 0 0 0 14px;
+    }
+
+    .gw-nav-sub a {
+        padding: 4px 0 !important;
+        font-size: 0.88rem !important;
+    }
+}
