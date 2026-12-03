@@ -21,6 +21,9 @@ namespace GisyWeb.Services
 
         #region INITIALISATION
 
+        /// <summary>Dossier du journal, exposé pour le poste de contrôle de l'administration.</summary>
+        public static string LogDirectory => _logDirectory;
+
         public static void Init(IConfiguration configuration)
         {
             try
