@@ -1,4 +1,5 @@
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
+using Npgsql;
 
 namespace GisyWeb.Services
 {
@@ -31,12 +32,94 @@ namespace GisyWeb.Services
         private readonly string _dbPath;
         private readonly object _lock = new();
 
-        public PanneauService(IWebHostEnvironment env)
+        /// <summary>PostgreSQL quand la connexion est établie ; sinon SQLite (repli).</summary>
+        private PanneauPostgres? _pg;
+
+        /// <summary>Chaîne de connexion conservée : elle permet de RETENTER, et non de rester en repli.</summary>
+        private readonly string? _cnx;
+
+        /// <summary>Dernière tentative infructueuse : évite de bloquer l'écran à chaque rendu.</summary>
+        private DateTime _dernierEchec = DateTime.MinValue;
+
+        /// <summary>Message de la dernière erreur de connexion à PostgreSQL, affiché dans le panneau.</summary>
+        public string? ErreurPostgres { get; private set; }
+
+        /// <summary>Vrai quand les liens sont réellement lus et écrits dans PostgreSQL.</summary>
+        public bool SurPostgres => TenterPostgres() is not null;
+
+        public PanneauService(IWebHostEnvironment env, IConfiguration config)
         {
             var dir = Path.Combine(env.ContentRootPath, "Data");
             Directory.CreateDirectory(dir);
             _dbPath = Path.Combine(dir, "panneau.db");
-            Init();
+
+            // Deux formes acceptées : une chaîne complète (Gisy:Panneau:ChaineConnexion),
+            // ou des champs séparés (Hote, Port, Base, Utilisateur, MotDePasse) — cette seconde
+            // forme est préférée : un mot de passe contenant ';' ou '=' casse une chaîne assemblée.
+            _cnx = ConstruireChaine(config);
+
+            if (TenterPostgres() is null)
+            {
+                Init();
+            }
+        }
+
+        /// <summary>
+        /// Tente (ou retente) la connexion à PostgreSQL. Une base momentanément absente au démarrage
+        /// ne condamne plus le site au repli : la tentative est refaite à la première opération.
+        /// </summary>
+        /// <returns>La connexion, ou null si elle échoue.</returns>
+        private PanneauPostgres? TenterPostgres()
+        {
+            if (_pg is not null) return _pg;
+            if (string.IsNullOrWhiteSpace(_cnx)) return null;
+
+            // Une base absente ne doit pas coûter 10 s à chaque rendu : on retente au plus
+            // toutes les 30 secondes, le reste du temps on répond immédiatement.
+            if (DateTime.UtcNow - _dernierEchec < TimeSpan.FromSeconds(30)) return null;
+
+            try
+            {
+                var pg = new PanneauPostgres(_cnx!);
+                pg.Init(_dbPath);
+                _pg = pg;
+                ErreurPostgres = null;
+                return pg;
+            }
+            catch (Exception ex)
+            {
+                ErreurPostgres = ex.Message;
+                _dernierEchec = DateTime.UtcNow;
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Assemble la chaîne de connexion. La forme « champs séparés » évite qu'un mot de passe
+        /// contenant des caractères réservés (';' '=' ' ') soit mal interprété.
+        /// </summary>
+        private static string? ConstruireChaine(IConfiguration config)
+        {
+            var motDePasse = config["Gisy:Panneau:MotDePasse"];
+            var baseDonnee = config["Gisy:Panneau:Base"];
+
+            if (!string.IsNullOrWhiteSpace(motDePasse) && !string.IsNullOrWhiteSpace(baseDonnee))
+            {
+                var b = new NpgsqlConnectionStringBuilder
+                {
+                    Host = config["Gisy:Panneau:Hote"] ?? "192.168.2.23",
+                    Port = int.TryParse(config["Gisy:Panneau:Port"], out var p) ? p : 5432,
+                    Database = baseDonnee,
+                    Username = config["Gisy:Panneau:Utilisateur"] ?? "gisy_panneau",
+                    Password = motDePasse,
+                    Timeout = 10,
+                    CommandTimeout = 20,
+                    Pooling = true
+                };
+                return b.ConnectionString;
+            }
+
+            return config["Gisy:Panneau:ChaineConnexion"];
         }
 
         private SqliteConnection Open()
@@ -132,6 +215,9 @@ namespace GisyWeb.Services
 
         public List<Lien> GetAll()
         {
+            var pg = TenterPostgres();
+            if (pg is not null) return pg.GetAll();
+
             lock (_lock)
             {
                 var list = new List<Lien>();
@@ -148,6 +234,9 @@ namespace GisyWeb.Services
 
         public void Save(Lien l, int position)
         {
+            var pg = TenterPostgres();
+            if (pg is not null) { pg.Save(l, position); return; }
+
             lock (_lock)
             {
                 using var c = Open();
@@ -212,6 +301,9 @@ namespace GisyWeb.Services
 
         public void Delete(long id)
         {
+            var pg = TenterPostgres();
+            if (pg is not null) { pg.Delete(id); return; }
+
             lock (_lock)
             {
                 using var c = Open();
@@ -225,6 +317,9 @@ namespace GisyWeb.Services
         /// <summary>Ordre serveur : suit Gilles sur toutes ses machines (pas de localStorage).</summary>
         public void SaveOrder(string rangee, IEnumerable<long> idsDansOrdre)
         {
+            var pg = TenterPostgres();
+            if (pg is not null) { pg.SaveOrder(rangee, idsDansOrdre); return; }
+
             lock (_lock)
             {
                 using var c = Open();

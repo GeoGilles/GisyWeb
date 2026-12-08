@@ -49,3 +49,22 @@
 .gwp-volet-test  .gwp-volet-tete .gwp-chevron { color: #1a1206; opacity: .9; }
 .gwp-volet > .gwp-section { margin: 10px; }
 .gwp-chevron { font-size: 12.5px; font-weight: 400; opacity: .85; }
+
+/* Le bouton du panneau est un conteneur : le lien est un <a> à l'intérieur, les outils ✏️ 🗑
+   sont ses frères. Un bouton dans un <a> déclenchait la navigation au lieu d'ouvrir l'éditeur. */
+.gwp-btn .gwp-lien {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #e8eef6;
+    text-decoration: none;
+}
+.gwp-btn .gwp-lien:hover { color: #ffffff; }
+.gwp-btn .gwp-outils { position: absolute; top: 2px; right: 4px; display: flex; gap: 2px; }
+.gwp-btn .gwp-outils button {
+    background: rgba(0, 0, 0, .28);
+    border-radius: 4px;
+    padding: 1px 5px;
+    line-height: 1.2;
+}
+.gwp-btn .gwp-outils button:hover { background: rgba(212, 175, 55, .35); }

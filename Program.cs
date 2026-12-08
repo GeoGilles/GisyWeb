@@ -16,6 +16,10 @@ using GisyWeb.Models;                   // Pour le modèle Document
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Franco 2026-12-07 — réglages locaux hors dépôt : la chaîne de connexion du panneau
+// (PostgreSQL) s'y trouve et ne doit jamais être versionnée.
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: false);
+
 // ---------------------------------------------------------
 // 1. CONFIGURATION DES SERVICES (D.I.)
 // ---------------------------------------------------------
@@ -148,10 +152,47 @@ app.MapPost("/api/demande", (HttpContext ctx, IWebHostEnvironment env,
     return ok ? Results.Ok(new { ok = true, message }) : Results.BadRequest(new { ok = false, erreur = message });
 }).DisableAntiforgery();
 
+// Franco 2026-12-03 — demande d'accès à la carte de travail (section réservée aux membres).
+// Formulaire HTML classique, sans JavaScript : le POST arrive ici, la demande est consignée
+// dans le carnet (App_Data/demandes) puis le visiteur revient sur /carte avec un avis.
+app.MapPost("/api/demande-acces", async (HttpContext ctx, IWebHostEnvironment env, ILoggerFactory lf) =>
+{
+    var f = await ctx.Request.ReadFormAsync();
+    var demande = new GisyWeb.Services.DemandeVitrine(
+        "acces-portail",
+        f["Nom"].ToString(),
+        f["Fonction"].ToString(),
+        f["Organisation"].ToString(),
+        f["Courriel"].ToString(),
+        f["Telephone"].ToString(),
+        "Carte de travail",
+        f["Message"].ToString(),
+        f["Page"].ToString() is { Length: > 0 } page ? page : "/carte");
+
+    var (ok, _) = GisyWeb.Services.CarnetDemandes.Enregistrer(
+        demande, env.ContentRootPath, lf.CreateLogger("DemandeAcces"), ctx.Connection.RemoteIpAddress?.ToString());
+
+    return Results.Redirect(ok ? "/carte?demande=ok" : "/carte?demande=erreur");
+}).DisableAntiforgery();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
 // --- AJOUTER CECI AVANT app.Run() ---
 app.MapControllers();
+
+// Franco 2026-12-07 — initialise le panneau dès le démarrage : la reprise des liens
+// (SQLite -> PostgreSQL) ne doit pas attendre qu'une page protégée soit ouverte.
+try
+{
+    var panneau = app.Services.GetRequiredService<GisyWeb.Services.PanneauService>();
+    app.Logger.LogInformation("[Panneau] source = {Source}{Detail}",
+        panneau.SurPostgres ? "PostgreSQL" : "SQLite (repli)",
+        panneau.ErreurPostgres is null ? "" : " | erreur PostgreSQL : " + panneau.ErreurPostgres);
+}
+catch (Exception ex)
+{
+    app.Logger.LogError(ex, "[Panneau] initialisation impossible au démarrage");
+}
 
 app.Run();

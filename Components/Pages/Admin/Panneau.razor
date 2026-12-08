@@ -1,4 +1,4 @@
-@page "/admin/panneau"
+﻿@page "/admin/panneau"
 @layout AdminLayout
 @inject PanneauService Liens
 @inject IJSRuntime JS
@@ -6,7 +6,7 @@
 
 <PageTitle>Panneau de navigation — GisYweb</PageTitle>
 
-<link rel="stylesheet" href="css/panneau.css?v=20261129b" />
+<link rel="stylesheet" href="css/panneau.css?v=20261207a" />
 
 <div class="gwp-page">
     <div class="gwp-entete">
@@ -15,6 +15,22 @@
     </div>
     <p class="gwp-note">Glissez les boutons pour les réordonner — l'ordre est <strong>enregistré sur le serveur</strong> et vous suit sur toutes vos machines.
        « ✕ Fermer tout » ne peut pas refermer les sites protégés (politique COOP de Chrome) : ceux-là restent ouverts, c'est le navigateur qui l'interdit.</p>
+
+    <p class="gwp-note">
+        Source des liens :
+        @if (Liens.SurPostgres)
+        {
+            <strong style="color:#7fd18f">PostgreSQL — base officielle (GIS-SV)</strong>
+        }
+        else
+        {
+            <strong style="color:#e8a33d">SQLite (repli local)</strong>
+            @if (!string.IsNullOrEmpty(Liens.ErreurPostgres))
+            {
+                <span style="color:#e74c3c"> — PostgreSQL injoignable : @Liens.ErreurPostgres</span>
+            }
+        }
+    </p>
 
     @foreach (var volet in Volets)
     {
@@ -40,17 +56,21 @@
                         <div class="gwp-grille" data-rangee="@rangee">
                             @foreach (var l in liens)
                             {
-                                <a class="gwp-btn" data-id="@l.Id" href="@l.Url" target="_blank" rel="noopener">
-                                    @l.Libelle
-                                    <small>@l.SousTitre</small>
+                                <div class="gwp-btn" data-id="@l.Id">
+                                    @* Le lien et les outils sont FRÈRES, pas imbriqués : un bouton placé dans
+                                       un <a> déclenchait la navigation vers le lien au lieu d'ouvrir l'éditeur. *@
+                                    <a class="gwp-lien" href="@l.Url" target="_blank" rel="noopener">
+                                        @l.Libelle
+                                        <small>@l.SousTitre</small>
+                                    </a>
                                     @if (enEdition)
                                     {
                                         <span class="gwp-outils">
-                                            <button @onclick="() => Editer(l)" @onclick:preventDefault @onclick:stopPropagation>✏️</button>
-                                            <button style="color:#e74c3c" @onclick="() => Supprimer(l.Id)" @onclick:preventDefault @onclick:stopPropagation>🗑</button>
+                                            <button @onclick="() => Editer(l)" title="Modifier ce lien">✏️</button>
+                                            <button style="color:#e74c3c" @onclick="() => Supprimer(l.Id)" title="Supprimer ce lien">🗑</button>
                                         </span>
                                     }
-                                </a>
+                                </div>
                             }
                             @if (enEdition)
                             {
@@ -161,7 +181,17 @@
             : $"{fermees} fenêtre(s) fermée(s).";
     }
 
-    private void BasculerEdition() => enEdition = !enEdition;
+    private void BasculerEdition()
+    {
+        // En repli, on n'ouvre pas l'edition : les ecritures partiraient dans le fichier de secours
+        // et divergeraient silencieusement de la base officielle.
+        if (!Liens.SurPostgres)
+        {
+            message = "Edition bloquee : la base PostgreSQL est injoignable. Vos modifications iraient dans un fichier local et ne seraient pas dans la base. Rien n'a ete modifie.";
+            return;
+        }
+        enEdition = !enEdition;
+    }
     private void Ajouter(string rangee)
     {
         lienEdite = new PanneauService.Lien { Rangee = rangee };
@@ -178,19 +208,54 @@
 
     private void Sauver()
     {
-        if (lienEdite == null || string.IsNullOrWhiteSpace(lienEdite.Libelle) || string.IsNullOrWhiteSpace(lienEdite.Url)) return;
-        Liens.Save(lienEdite, Math.Max(0, position - 1));
-        lienEdite = null;
-        tous = Liens.GetAll();
-       
+        if (lienEdite == null) return;
+
+        if (!Liens.SurPostgres)
+        {
+            message = "Enregistrement refuse : la base PostgreSQL est injoignable. Rien n'a ete ecrit.";
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(lienEdite.Libelle) || string.IsNullOrWhiteSpace(lienEdite.Url))
+        {
+            message = "Le libellé et l'URL sont obligatoires : rien n'a été enregistré.";
+            return;
+        }
+
+        try
+        {
+            Liens.Save(lienEdite, Math.Max(0, position - 1));
+            lienEdite = null;
+            tous = Liens.GetAll();
+            message = "Lien enregistré ✔";
+        }
+        catch (Exception ex)
+        {
+            message = "Échec de l'enregistrement : " + ex.Message;
+        }
     }
 
     private async Task Supprimer(long id)
     {
         var ok = await JS.InvokeAsync<bool>("confirm", "Voulez-vous vraiment supprimer ce lien ?");
         if (!ok) return;
-        Liens.Delete(id);
-        tous = Liens.GetAll();
+
+        if (!Liens.SurPostgres)
+        {
+            message = "Suppression refusee : la base PostgreSQL est injoignable. Rien n'a ete modifie.";
+            return;
+        }
+
+        try
+        {
+            Liens.Delete(id);
+            tous = Liens.GetAll();
+            message = "Lien supprimé ✔";
+        }
+        catch (Exception ex)
+        {
+            message = "Échec de la suppression : " + ex.Message;
+        }
     }
 
     // Bandes : BLEU = volet ministère, VERT = volet personnel.
