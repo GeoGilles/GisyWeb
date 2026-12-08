@@ -1,46 +1,196 @@
 @page "/carte"
 @using Microsoft.AspNetCore.Components.Web
 @inject AdresseCarte Adresse
+@inject NavigationManager Nav
 
-@* Le canevas : la bannière du site reste seule en haut, la carte occupe tout le reste.
-   L'entête du portail (.piv-entete, 95 px) est masqué par un décalage négatif : le visiteur
-   arrive directement sur la barre grise (ACCUEIL > GisyPortail + onglets).
-   Le paramètre « integre=1 » est transmis au portail : le jour où il masque lui-même son
-   entête, il suffira de mettre --cv-decalage à 0. *@
+@* Le canevas de la carte.
+   Une garde précède le cadre : la carte de travail est réservée aux membres, et l'accès se demande
+   comme au portail (validation par le service d'administration, 24 à 48 heures).
+   Le visiteur qui possède déjà un accès ouvre le cadre ; le portail applique alors SON contrôle
+   d'identité (authentification Windows / SSO), exactement comme s'il était ouvert directement.
+   Le paramètre « integre=1 » lui est transmis pour qu'il masque son propre entête. *@
 
 <PageTitle>Carte — Gisyweb</PageTitle>
 
 <style>
-    /* Pas de pied de page sous une carte plein écran. */
     ::deep .gw-footer { display: none !important; }
 
-    .cv-zone {
-        position: relative;
-        width: 100%;
-        height: calc(100vh - 59px);
-        overflow: hidden;
+    .cv-page {
+        min-height: calc(100vh - 59px);
         background: #0B2E22;
-        --cv-decalage: 95px; /* hauteur de l'entête du portail, à remettre à 0 s'il la masque lui-même */
+        color: #EAF3EE;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .cv-garde {
+        max-width: 680px;
+        width: 100%;
+        background: linear-gradient(160deg, #10382A 0%, #0B2E22 100%);
+        border: 1px solid rgba(212, 175, 55, .38);
+        border-radius: 14px;
+        padding: 38px 36px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+    }
+
+    .cv-garde-surtitre {
+        font-size: 12px;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: #D4AF37;
+        margin-bottom: 14px;
+    }
+
+    .cv-garde h1 {
+        font-size: 30px;
+        line-height: 1.25;
+        margin: 0 0 14px;
+        color: #FFFFFF;
+    }
+
+    .cv-garde p { color: #C7D8CF; line-height: 1.65; margin: 0 0 14px; font-size: 15px; }
+    .cv-garde .cv-delai { color: #D4AF37; font-weight: 600; }
+
+    .cv-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 6px; }
+
+    .cv-btn {
+        border: 0; border-radius: 8px; padding: 13px 22px; font-size: 15px;
+        font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+
+    .cv-btn-or { background: #D4AF37; color: #0B2E22; }
+    .cv-btn-or:hover { background: #E4C455; }
+    .cv-btn-ligne { background: transparent; color: #EAF3EE; border: 1px solid rgba(234, 243, 238, .35); }
+    .cv-btn-ligne:hover { border-color: #D4AF37; color: #D4AF37; }
+
+    .cv-form { margin-top: 24px; border-top: 1px solid rgba(212, 175, 55, .22); padding-top: 22px; }
+    .cv-form label { display: block; font-size: 13px; color: #A9C0B4; margin: 14px 0 6px; }
+    .cv-form input, .cv-form textarea {
+        width: 100%; padding: 11px 12px; border-radius: 7px; font-size: 14px; font-family: inherit;
+        background: rgba(255, 255, 255, .06); border: 1px solid rgba(234, 243, 238, .22); color: #FFFFFF;
+    }
+    .cv-form input:focus, .cv-form textarea:focus { outline: 2px solid #D4AF37; outline-offset: 1px; }
+    .cv-note { font-size: 13px; color: #93ABA0; margin-top: 12px; }
+
+    .cv-avis { margin-top: 18px; padding: 13px 15px; border-radius: 8px; font-size: 14px; }
+    .cv-avis-ok { background: rgba(76, 175, 120, .16); border: 1px solid rgba(76, 175, 120, .5); color: #BFE8CF; }
+    .cv-avis-err { background: rgba(200, 70, 70, .16); border: 1px solid rgba(200, 70, 70, .5); color: #F0C9C9; }
+
+    /* Le cadre de la carte : l'entête du portail (95 px) est masqué par un décalage négatif,
+       pour arriver directement sur la barre d'onglets. À remettre à 0 quand le portail
+       masquera lui-même son entête (paramètre integre=1). */
+    .cv-zone {
+        position: relative; width: 100%; height: calc(100vh - 59px);
+        overflow: hidden; background: #0B2E22; --cv-decalage: 95px;
     }
 
     .cv-zone iframe {
-        position: absolute;
-        top: calc(-1 * var(--cv-decalage));
-        left: 0;
-        width: 100%;
-        height: calc(100% + var(--cv-decalage));
-        border: none;
+        position: absolute; top: calc(-1 * var(--cv-decalage)); left: 0;
+        width: 100%; height: calc(100% + var(--cv-decalage)); border: none;
     }
 </style>
 
-<div class="cv-zone">
-    <iframe src="@UrlCarte" title="Carte du territoire" allow="geolocation; fullscreen"></iframe>
-</div>
+@if (!_carteOuverte)
+{
+    <div class="cv-page">
+        <div class="cv-garde">
+            <div class="cv-garde-surtitre">Accès réservé</div>
+            <h1>Cette section est réservée aux membres</h1>
+            <p>
+                La carte de travail montre les interventions, les couches et les références d'un territoire
+                en exploitation. Elle est ouverte aux personnes dont l'accès a été autorisé par le service
+                d'administration du portail.
+            </p>
+            <p>
+                Si vous avez déjà un accès, ouvrez la carte : le portail vous reconnaîtra automatiquement.
+                Sinon, demandez un accès ci-dessous.
+            </p>
+            <p class="cv-delai">Comptez de 24 à 48 heures ouvrables pour l'étude de la demande.</p>
+
+            <div class="cv-actions">
+                <button class="cv-btn cv-btn-or" @onclick="OuvrirCarte">J'ai déjà un accès — ouvrir la carte</button>
+                <button class="cv-btn cv-btn-ligne" @onclick="BasculerFormulaire">
+                    @(_formulaire ? "Masquer le formulaire" : "Demander un accès")
+                </button>
+            </div>
+
+            @if (_avis is not null)
+            {
+                <div class="cv-avis @(_avisOk ? "cv-avis-ok" : "cv-avis-err")">@_avis</div>
+            }
+
+            @if (_formulaire)
+            {
+                <form class="cv-form" method="post" action="/api/demande-acces">
+                    <input type="hidden" name="Type" value="acces-portail" />
+                    <input type="hidden" name="Page" value="/carte" />
+                    <label for="cv-nom">Nom et prénom *</label>
+                    <input id="cv-nom" name="Nom" required autocomplete="name" />
+                    <label for="cv-courriel">Courriel *</label>
+                    <input id="cv-courriel" name="Courriel" type="email" required autocomplete="email" />
+                    <label for="cv-org">Organisation</label>
+                    <input id="cv-org" name="Organisation" autocomplete="organization" />
+                    <label for="cv-fonction">Fonction</label>
+                    <input id="cv-fonction" name="Fonction" autocomplete="organization-title" />
+                    <label for="cv-msg">Ce que vous cherchez à faire</label>
+                    <textarea id="cv-msg" name="Message" rows="3"></textarea>
+                    <div class="cv-actions">
+                        <button class="cv-btn cv-btn-or" type="submit">Envoyer la demande</button>
+                    </div>
+                    <div class="cv-note">
+                        Votre demande est transmise au service d'administration. Vous recevrez une réponse par courriel.
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+}
+else
+{
+    <div class="cv-zone">
+        <iframe src="@UrlCarte" title="Carte du territoire" allow="geolocation; fullscreen"></iframe>
+    </div>
+}
 
 @code {
     /// <summary>Territoire demandé par le menu, ex. « ile-orleans ». Vide = carte par défaut.</summary>
     [SupplyParameterFromQuery(Name = "territoire")]
     public string? Territoire { get; set; }
+
+    /// <summary>Formulaire de demande visible.</summary>
+    private bool _formulaire;
+
+    /// <summary>Le cadre est affiché : le portail fait son propre contrôle d'identité.</summary>
+    private bool _carteOuverte;
+
+    private string? _avis;
+    private bool _avisOk;
+
+    protected override void OnInitialized()
+    {
+        var uri = new Uri(Nav.Uri);
+        var q = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+
+        if (q.TryGetValue("ouvrir", out var ouvrir) && ouvrir == "1")
+        {
+            _carteOuverte = true;
+        }
+
+        if (q.TryGetValue("demande", out var demande))
+        {
+            _avisOk = demande == "ok";
+            _avis = _avisOk
+                ? "Demande enregistrée. Le service d'administration l'étudiera sous 24 à 48 heures ouvrables."
+                : "La demande n'a pas pu être enregistrée. Vérifiez le nom et le courriel, puis réessayez.";
+            _formulaire = !_avisOk;
+        }
+    }
+
+    private void OuvrirCarte() => _carteOuverte = true;
+
+    private void BasculerFormulaire() => _formulaire = !_formulaire;
 
     private string UrlCarte
     {

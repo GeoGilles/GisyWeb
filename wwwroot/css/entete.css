@@ -283,3 +283,28 @@
         font-size: 0.88rem !important;
     }
 }
+
+/* Espace membre — pastille dorée à droite de la navigation, avant le cadenas. */
+.gw-nav-membre {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid rgba(212, 175, 55, .65);
+    border-radius: 999px;
+    color: #D4AF37 !important;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none !important;
+}
+
+.gw-nav-membre::before { content: "●"; font-size: 9px; line-height: 1; }
+
+.gw-nav-membre:hover {
+    background: rgba(212, 175, 55, .14);
+    border-color: #D4AF37;
+    color: #E4C455 !important;
+}
+
+@media (max-width: 900px) { .gw-nav-membre { display: none; } }
